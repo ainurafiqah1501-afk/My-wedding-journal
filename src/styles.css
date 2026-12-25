@@ -72,3 +72,16 @@ body{background:var(--ivory);color:var(--ink)}
  .record-card{padding:13px;border-radius:12px}
  .form-grid input,.form-grid select,.form-grid textarea{font-size:16px}
 }
+
+
+/* Dashboard and checklist quick-complete controls */
+.task-check,.record-task-check{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer}
+.task-check input,.record-task-check input{position:absolute;opacity:0;width:1px;height:1px}
+.task-checkmark,.record-task-check span{width:22px;height:22px;border:1.5px solid #b8c7bb;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:transparent;background:#fff;transition:all .18s ease}
+.task-check input:checked+.task-checkmark,.record-task-check input:checked+span{background:#064b3b;border-color:#064b3b;color:#fff}
+.task-check input:focus-visible+.task-checkmark,.record-task-check input:focus-visible+span{outline:3px solid rgba(6,75,59,.2);outline-offset:2px}
+.task-row-copy{min-width:0;flex:1}
+.task-row-copy b,.task-row-copy small{display:block}
+.task-row-copy small{margin-top:4px}
+.record-task-check{margin-right:10px}
+.task-row{align-items:center}
