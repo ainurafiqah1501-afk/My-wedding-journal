@@ -112,3 +112,28 @@ body,.main{background:var(--ivory);color:var(--ink)}
 @media(max-width:900px){.dashboard-layout{grid-template-columns:1fr}.dashboard-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-countdown,.dashboard-quote{min-height:145px}}
 @media(max-width:760px){.journal-dashboard .welcome{margin-bottom:15px}.journal-dashboard .welcome h1{font-size:31px}.wedding-banner{min-height:120px;padding:18px 19px}.wedding-banner h2{font-size:29px}.wedding-banner p{font-size:14px}.banner-flower{font-size:75px;margin-right:0}.dashboard-layout{grid-template-columns:1fr;gap:13px}.dashboard-main-column,.dashboard-side-column{gap:13px}.dashboard-stats{gap:7px}.dashboard-stat{min-height:78px;padding:10px 8px;gap:7px;flex-direction:column;align-items:flex-start}.dashboard-stat-icon{width:29px;height:29px}.dashboard-stat-icon svg{width:17px}.dashboard-stat b{font-size:22px}.dashboard-stat small{font-size:12px}.dashboard-upcoming,.dashboard-checklist-progress,.dashboard-quick,.dashboard-notes{padding:15px 13px}.dashboard-upcoming .panel-heading h3,.dashboard-checklist-progress .panel-heading h3,.dashboard-quick .panel-heading h3,.dashboard-notes .panel-heading h3{font-size:21px}.dashboard-task-row{gap:8px;padding:11px 0}.dashboard-task-copy b{font-size:15px}.dashboard-task-date{font-size:11px;padding:6px 7px}.category-progress-row{grid-template-columns:24px minmax(92px,1fr) minmax(55px,.9fr) 29px;gap:6px}.category-progress-row>b{font-size:13px}.category-progress-row>small{font-size:12px}.dashboard-side-column{grid-template-columns:1fr 1fr}.dashboard-countdown{grid-column:1/-1}.dashboard-countdown .count-number{font-size:43px}.dashboard-quote{min-height:130px}.quick-access-grid button{min-height:72px}.dashboard-notes{min-height:125px}}
 @media(max-width:390px){.dashboard-task-date{font-size:10px;padding:5px}.dashboard-task-copy b{font-size:14px}.category-progress-row{grid-template-columns:22px minmax(85px,1fr) minmax(45px,.8fr) 26px;gap:5px}.category-progress-row>b{font-size:12px}}
+
+/* Readability pass: deeper text contrast while keeping the soft English Garden palette */
+:root{--ink:#3f302c;--muted:#665750;--line:#e8ddd4}
+body,.main{color:#3f302c}
+.brand b,.brand-mark,.welcome h1,.page-heading h1,.panel h3,.card-top h3{color:#493630}
+.brand small,.nav-caption,.eyebrow,.crumb,.saved,.welcome p,.page-heading p,.section-label,.footer{color:#71635b}
+.nav-item{color:#554740}
+.nav-item:hover,.nav-item.active{color:#59443e}
+.couple-note,.couple-note b{color:#67574f}
+.stat-label,.stat-hint,.progress-stats,.record-copy span,.record-count,.form-grid label,.wide-label,.wide-field,.empty-state p{color:#6f625a}
+.progress-stats b{color:#4e5b45}
+.dashboard-task-copy b,.record-copy b,.category-progress-row>b{color:#3f302c}
+.dashboard-task-copy small,.dashboard-task-date,.category-progress-row>small{color:#665149}
+.dashboard-task-date{background:#f1e6df;border:1px solid #e7d6cd}
+.dashboard-notes p,.note-panel p,.note-sign{color:#685951}
+.text-link,.subtle-link{color:#69544e}
+.task-status,.record-meta{color:#665c54}
+.pill{color:#5e6253}
+.date-highlight{background:#f0e6d8;border-color:#dfcbb0;color:#654b32!important;font-weight:600}
+.searchbox,.searchbox input{color:#4e413b}
+.searchbox input::placeholder,.form-grid input::placeholder,.form-grid textarea::placeholder{color:#81736b;opacity:1}
+.icon-btn{color:#665951}
+.secondary{color:#59443e}
+.dashboard-stat small{color:#5e5049}
+.dashboard-quote h3{color:#604940}
