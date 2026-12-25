@@ -85,3 +85,52 @@ body{background:var(--ivory);color:var(--ink)}
 .task-row-copy small{margin-top:4px}
 .record-task-check{margin-right:10px}
 .task-row{align-items:center}
+
+/* Checklist category layout */
+.checklist-groups{display:grid;gap:22px}.checklist-category-group{min-width:0}.checklist-category-heading{display:flex;align-items:center;justify-content:space-between;padding:0 3px 10px;border-bottom:1px solid #e7e2d8;margin-bottom:10px}.checklist-category-heading h3{font:21px 'Cormorant Garamond',serif;font-weight:500;margin:0;color:#52644f}.checklist-category-heading span{font-size:10px;color:#969388}.record-remark,.task-remark{display:block;margin-top:5px;color:#8d8b80;font-size:11px;line-height:1.5;white-space:normal}.task-done{text-decoration:line-through;color:#929287!important}.checklist-category-group .record-card{align-items:flex-start}.checklist-category-group .record-copy{padding:2px 0}.category-field{display:flex;gap:8px;align-items:center}.category-field select{flex:1;min-width:0}.add-category{white-space:nowrap;border:1px solid #e1e4d9;background:#f1f2eb;color:#61745a;border-radius:7px;padding:10px 11px;font-size:11px}.add-category:hover{background:#e7ebdf}
+@media(max-width:760px){.category-field{align-items:stretch;flex-direction:column}.add-category{width:100%;padding:11px}.checklist-category-heading h3{font-size:19px}.record-remark{font-size:11px}}
+
+/* Important checklist dates */
+.date-highlight{display:inline-flex!important;align-items:center;width:max-content;max-width:100%;margin-top:7px!important;padding:5px 9px;border-radius:6px;background:#f3ead8;border:1px solid #e8d7b7;color:#80643b!important;font-size:10px!important;font-weight:700;letter-spacing:.15px;line-height:1.35}
+.checklist-category-group .date-highlight{margin-top:8px!important}
+
+
+/* Ainur's chosen earthy palette: cocoa, olive, sage, cream and warm sand */
+:root{
+  --forest:#664d3e;--forest-deep:#50392e;--sage:#8e9059;--sage-light:#e7e6ce;
+  --beige:#bfa38d;--champagne:#c5c698;--ivory:#f5f0c4;--paper:#fffdf2;--ink:#49382f;--muted:#716354;
+  color:var(--ink);background:var(--ivory);
+}
+body,.main{background:var(--ivory);color:var(--ink)}
+.sidebar{background:#eee9d6;border-color:#d9d0b8}
+.brand-mark,.monogram{color:var(--forest)}
+.brand-mark span,.monogram span{color:var(--sage)}
+.nav-item{color:#65564b}
+.nav-item:hover,.nav-item.active{background:#d8d8b4;color:#49382f}
+.nav-dot{background:var(--sage)}
+.topbar{background:rgba(255,253,242,.96);border-color:#ddd4bd}
+.welcome h1,.page-heading h1,.panel h3,.card-top h3{color:var(--forest)}
+.eyebrow,.nav-caption{color:#77754b}
+.countdown-card{background:linear-gradient(135deg,#50392e,#664d3e 65%,#8e705b);border-color:#765b48}
+.countdown-card:after{color:#c5c698}
+.progress-pct,.stat-value,.payment-row strong{color:var(--forest)}
+.progress-track{background:#e5dfc9}.progress-track div{background:linear-gradient(90deg,#664d3e,#8e9059)}
+.stat-icon,.record-symbol,.empty-icon{background:#e7e6ce;color:#664d3e}
+.primary{background:#664d3e;color:#fffdf2}.primary:hover{background:#50392e}
+.secondary{background:#e8e1cf;color:#50392e;border-color:#cfc3aa}
+.text-link,.subtle-link{color:#77713f}
+.record-card,.progress-card,.panel,.stat-card,.settings-card{border-color:#ddd3bd}
+.hantaran-tabs button.selected{background:#664d3e;border-color:#664d3e}
+.hantaran-totals b{color:#664d3e}
+.pill.completed,.pill.done,.pill.followed-up{background:#e4e5c9;color:#4e5130}
+.gate{background:radial-gradient(circle at top,#e5dfc1,#f5f0c4 55%)}
+.toast{background:#50392e}
+.preview-banner{background:#e8e1cf;border-color:#cfc3aa;color:#664d3e}
+.checklist-category-heading h3{color:#664d3e}
+.task-checkmark,.record-task-check span{border-color:#8e9059}
+.task-check input:checked+.task-checkmark,.record-task-check input:checked+span{background:#664d3e;border-color:#664d3e}
+/* Dates should read as deadlines at a glance, not tiny secondary text. */
+.date-highlight{display:inline-flex!important;align-items:center;width:max-content;max-width:100%;margin-top:9px!important;padding:8px 12px;border-radius:8px;background:#664d3e;border:1px solid #50392e;color:#fff8df!important;font-size:12px!important;font-weight:800;letter-spacing:.25px;line-height:1.35;box-shadow:0 2px 0 rgba(80,57,46,.14)}
+.task-row-copy .date-highlight{font-size:12px!important}
+.checklist-category-group .date-highlight{margin-top:9px!important}
+@media(max-width:760px){.date-highlight{font-size:12px!important;padding:8px 11px}.task-row-copy .date-highlight{font-size:12px!important}}
