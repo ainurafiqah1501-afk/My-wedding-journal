@@ -6,3 +6,69 @@
 /* Hantaran and payment dashboard refinements */
 .category-field{display:flex;gap:8px;align-items:center}.category-field select{flex:1;min-width:0}.add-category{border:1px solid #e2e2d8;background:#f1f1e9;color:#66765f;border-radius:6px;padding:9px 10px;font-size:10px;white-space:nowrap}.hantaran-summary{background:#fffefa;border:1px solid #ece8df;border-radius:10px;padding:15px;margin:-5px 0 18px}.hantaran-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.hantaran-tabs button{border:1px solid #e8e5dc;background:#faf9f5;color:#77786e;padding:8px 12px;border-radius:20px;font-size:10px}.hantaran-tabs button.selected{background:#65785f;color:white;border-color:#65785f}.hantaran-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hantaran-totals>div{padding:11px;background:#f5f4ee;border-radius:7px}.hantaran-totals small{display:block;color:#969388;font-size:9px;margin-bottom:6px}.hantaran-totals b{font:18px 'Cormorant Garamond';color:#50594b}.payment-panel{background:#fffefa}.payment-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #f0ede6;padding:12px 0}.payment-row div{min-width:0}.payment-row b{display:block;font-size:11px;font-weight:600}.payment-row small{display:block;color:#9b988d;font-size:9px;margin-top:4px}.payment-row strong{font:17px 'Cormorant Garamond';color:#65785f;white-space:nowrap}.note-lower{grid-template-columns:1fr;margin-top:15px}.note-lower .note-panel{min-height:0}
 @media(max-width:760px){.hantaran-totals{grid-template-columns:1fr 1fr}.hantaran-totals>div:last-child{grid-column:1/-1}.category-field{align-items:stretch;flex-direction:column}.add-category{align-self:flex-start}.payment-row{align-items:flex-start}}
+
+
+/* THE WEDDING JOURNAL · Forest Green / Sage / Beige / Champagne / Ivory */
+:root{
+  --forest:#173d30;--forest-deep:#102f25;--sage:#87977c;--sage-light:#e8ecdf;
+  --beige:#e8ddc9;--champagne:#c5a15d;--ivory:#f7f3ea;--paper:#fffdf8;--ink:#26352d;--muted:#77796e;
+  font-size:16px;
+  color:var(--ink);background:var(--ivory);
+}
+body{background:var(--ivory);color:var(--ink)}
+.sidebar{background:#f0ece2;border-color:#e0d7c6}
+.brand-mark,.monogram{color:var(--forest)}
+.brand-mark span,.monogram span{color:var(--champagne)}
+.nav-item{color:#5d685f;font-size:14px;padding:13px 14px;border-radius:10px}
+.nav-item:hover,.nav-item.active{background:#dfe6d9;color:var(--forest)}
+.nav-dot{background:var(--champagne)}
+.main{background:var(--ivory)}
+.topbar{background:rgba(255,253,248,.94);border-color:#e5ddcf}
+.content{padding-top:38px}
+.welcome h1,.page-heading h1{color:var(--forest);font-size:clamp(34px,4vw,42px)}
+.welcome p,.page-heading p{font-size:14px;color:#74766c}
+.eyebrow,.nav-caption{font-size:10px;letter-spacing:1.7px;color:#7b806f}
+.countdown-card{background:linear-gradient(135deg,var(--forest-deep),var(--forest) 65%,#365744);border:1px solid #315342;border-radius:16px}
+.countdown-card:after{color:#b8a06b;opacity:.24}
+.progress-card,.panel,.stat-card,.settings-card,.record-card{background:var(--paper);border-color:#e7dfd1;border-radius:14px;box-shadow:0 4px 18px rgba(48,54,42,.035)}
+.progress-pct,.stat-value,.payment-row strong{color:var(--forest)}
+.progress-track{height:9px;background:#e9e2d6}
+.progress-track div{background:linear-gradient(90deg,var(--forest),var(--sage))}
+.stat-icon,.record-symbol,.empty-icon{background:var(--sage-light);color:var(--forest)}
+.primary{background:var(--forest);color:#fff;border-radius:9px;font-size:13px;padding:12px 17px}
+.primary:hover{background:#245641}
+.secondary{background:#eee8dc;color:var(--forest);border-color:#e1d5c2;font-size:13px}
+.text-link,.subtle-link{color:#8a6b32;font-size:12px}
+.panel h3,.card-top h3{font-size:22px;color:var(--forest)}
+.stat-label,.stat-hint,.task-row small,.payment-row small{font-size:11px}
+.stat-value{font-size:25px}
+.task-row b,.payment-row b{font-size:13px}
+.task-row{padding:13px 0;border-color:#eee8dd}
+.record-copy b{font-size:14px}.record-copy span{font-size:12px}
+.record-meta{font-size:12px}
+.form-grid label,.wide-label,.wide-field{font-size:12px}
+.form-grid input,.form-grid select,.form-grid textarea,.wide-label textarea,.password-wrap input{font-size:14px;padding:12px;border-radius:8px}
+.category-field select{flex:1}
+.add-category{background:#eee8dc;color:var(--forest);border-color:#dfd3c0;font-size:12px;padding:10px 12px}
+.hantaran-summary{background:var(--paper);border-color:#e7dfd1;border-radius:14px}
+.hantaran-tabs button{font-size:12px;padding:10px 14px;background:#f4f0e7;border-color:#e7dfd1;color:#5d685f}
+.hantaran-tabs button.selected{background:var(--forest);border-color:var(--forest);color:white}
+.hantaran-totals>div{background:#f3eee4}.hantaran-totals b{color:var(--forest);font-size:21px}
+.pill{font-size:10px}.pill.completed,.pill.done,.pill.followed-up{background:#e5ecdf;color:var(--forest)}
+.gate{background:radial-gradient(circle at top,#e8e3d6,var(--ivory) 55%)}
+.gate-card{background:var(--paper);border-color:#e4dac9;border-radius:18px}
+.gate-card h1{color:var(--forest)}.gate-card h1 i{color:var(--sage)}
+.gate-copy{font-size:13px}.gate-card label{font-size:12px}
+.toast{background:var(--forest);font-size:13px}
+.preview-banner{background:#eee8dc;border-color:#e2d5bf;color:#725d35;font-size:12px}
+@media(max-width:760px){
+ .content{padding:24px 15px 30px}
+ .welcome h1{font-size:30px}.welcome p{font-size:13px}
+ .countdown-card,.progress-card{border-radius:15px}
+ .panel{padding:17px 16px}
+ .page-heading h1{font-size:34px}
+ .page-heading p{font-size:13px}
+ .nav-item{font-size:15px;padding:14px}
+ .record-card{padding:13px;border-radius:12px}
+ .form-grid input,.form-grid select,.form-grid textarea{font-size:16px}
+}
