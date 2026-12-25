@@ -22,8 +22,7 @@ const configs = {
   ], title:'title', subtitle:r=>`${r.category||'Uncategorised'} · ${r.assigned_to||'Unassigned'}`, status:'status' },
   Budget: { table:'expenses', singular:'expense', fields:[
     ['name','Expense name','text',true],['category','Category','text'],['vendor','Vendor','text'],
-    ['planned_amount','Planned amount (RM)','number'],['actual_amount','Actual amount (RM)','number'],
-    ['deposit_paid','Deposit paid (RM)','number'],['payment_due','Payment due','date'],['notes','Notes','textarea']
+    ['actual_amount','Actual cost (RM)','number'],['deposit_paid','Deposit paid (RM)','number'],['payment_due','Payment due','date'],['notes','Notes','textarea']
   ], title:'name', subtitle:r=>`${r.category||'Other'} · ${r.vendor||'No vendor'}` },
   Guests: { table:'guests', singular:'guest', fields:[
     ['name','Guest name','text',true],['phone','Contact number','text'],['group_name','Family / group','text'],
@@ -32,7 +31,7 @@ const configs = {
     ['rsvp_status','RSVP status','select',['Pending','Attending','Not Attending']],['notes','Notes','textarea']
   ], title:'name', subtitle:r=>`${r.group_name||'No group'} · ${r.rsvp_status||'Pending'}` },
   Vendors: { table:'vendors', singular:'vendor', fields:[
-    ['name','Vendor / company','text',true],['category','Vendor category','vendor-category'],['image_url','Vendor image URL','url'],
+    ['name','Vendor / company','text',true],['category','Vendor category','vendor-category'],['image_url','Vendor image','image'],
     ['agreed_price','Agreed price (RM)','number'],['phone','Phone number','text'],['whatsapp','WhatsApp number (optional)','text'],['notes','Notes','textarea']
   ], title:'name', subtitle:r=>`${r.category||'Other'} · ${r.phone||'No contact'}` },
   Payments: { table:'payments', singular:'payment', fields:[
@@ -83,6 +82,7 @@ function App(){
   const [query,setQuery] = useState('');
   const [busy,setBusy] = useState(false);
   const [notice,setNotice] = useState('');
+  const [pendingVendorRemoval,setPendingVendorRemoval] = useState(null);
   const [mobileNav,setMobileNav] = useState(false);
   const [demo,setDemo] = useState(true);
   const [hantaranSide,setHantaranSide] = useState('All');
@@ -149,25 +149,12 @@ function App(){
     if(result.error||result.data?.error)setNotice(result.data?.error||result.error?.message||'Unable to save details.');else{setWedding(result.data.data);setNotice('Wedding details saved.');}
   }
   async function toggleVendorExpense(vendor){
-    const expensesNow=records.expenses||[];
     if(vendor.expense_id){
-      const linked=expensesNow.find(x=>x.id===vendor.expense_id);
-      if(linked && Number(linked.deposit_paid||0)>0 && !confirm('This vendor already has a deposit recorded. Remove the linked expense anyway?')) return;
-      if(!confirm('Remove this vendor from Budget expenses?')) return;
-      if(demo){
-        setRecords(p=>({...p,expenses:(p.expenses||[]).filter(x=>x.id!==vendor.expense_id),vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:null}:x)}));
-      } else {
-        const token=sessionStorage.getItem('twj_token');
-        const del=await supabase.functions.invoke('wedding-data',{body:{token,action:'delete',table:'expenses',id:vendor.expense_id}});
-        if(del.error||del.data?.error){setNotice(del.data?.error||del.error?.message||'Unable to remove expense.');return;}
-        const upd=await supabase.functions.invoke('wedding-data',{body:{token,action:'update',table:'vendors',id:vendor.id,payload:{expense_id:null}}});
-        if(upd.error||upd.data?.error){setNotice(upd.data?.error||upd.error?.message||'Unable to update vendor.');return;}
-        await loadAll();
-      }
-      setNotice('Vendor removed from Budget.');setTimeout(()=>setNotice(''),2500);return;
+      setPendingVendorRemoval(vendor);
+      return;
     }
     const amount=Number(vendor.agreed_price||0);
-    const expensePayload={name:vendor.name,category:vendor.category||'Other',vendor:vendor.name,planned_amount:amount,actual_amount:amount,deposit_paid:0,notes:'Added from Vendors. Edit actual cost and deposit in Budget.',vendor_id:vendor.id};
+    const expensePayload={name:vendor.name,category:vendor.category||'Other',vendor:vendor.name,actual_amount:amount,deposit_paid:0,notes:'Added from Vendors. Edit actual cost and deposit in Budget.',vendor_id:vendor.id};
     if(demo){
       const expenseId=crypto.randomUUID();
       setRecords(p=>({...p,expenses:[{...expensePayload,id:expenseId,created_at:new Date().toISOString()},...(p.expenses||[])],vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:expenseId}:x)}));
@@ -182,7 +169,23 @@ function App(){
     }
     setNotice('Vendor added to Budget expenses.');setTimeout(()=>setNotice(''),2500);
   }
-  async function toggleTask(task){
+  async function confirmVendorRemoval(){
+    const vendor=pendingVendorRemoval;
+    if(!vendor)return;
+    setBusy(true);
+    if(demo){
+      setRecords(p=>({...p,expenses:(p.expenses||[]).filter(x=>x.id!==vendor.expense_id),vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:null}:x)}));
+    } else {
+      const token=sessionStorage.getItem('twj_token');
+      const del=await supabase.functions.invoke('wedding-data',{body:{token,action:'delete',table:'expenses',id:vendor.expense_id}});
+      if(del.error||del.data?.error){setBusy(false);setNotice(del.data?.error||del.error?.message||'Unable to remove expense.');return;}
+      const upd=await supabase.functions.invoke('wedding-data',{body:{token,action:'update',table:'vendors',id:vendor.id,payload:{expense_id:null}}});
+      if(upd.error||upd.data?.error){setBusy(false);setNotice(upd.data?.error||upd.error?.message||'Unable to update vendor.');return;}
+      await loadAll();
+    }
+    setBusy(false);setPendingVendorRemoval(null);setNotice('Vendor removed from Budget.');setTimeout(()=>setNotice(''),2500);
+  }
+    async function toggleTask(task){
     const nextStatus = task.status === 'Completed' ? 'Not Started' : 'Completed';
     if(demo){
       setRecords(p=>({...p,tasks:(p.tasks||[]).map(t=>t.id===task.id?{...t,status:nextStatus}:t)}));
@@ -228,10 +231,11 @@ function App(){
         {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
         {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} checklistCategories={checklistCategories} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense}/>:null}
         {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} allBudgetRows={expenses} budgetLimit={Number(wedding.budget||0)} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense}/>:null}
-        {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme'],['budget','Estimated total budget (RM)','number']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
+        {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
       </div>
       <footer className="footer">MADE WITH CARE <Heart size={12}/> FOR AINUR & AFIQ <span>·</span> THE WEDDING JOURNAL</footer>
     </main>
+    {pendingVendorRemoval&&<div className="modal-backdrop" onClick={()=>setPendingVendorRemoval(null)}><div className="confirm-modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><span className="eyebrow">UPDATE YOUR EXPENSES</span><h2>Remove from Budget?</h2><p><b>{pendingVendorRemoval.name}</b> will stay in your Vendor Catalogue, but its linked expense will be removed from Budget.</p>{Number((records.expenses||[]).find(x=>x.id===pendingVendorRemoval.expense_id)?.deposit_paid||0)>0&&<p className="confirm-warning">A deposit has already been recorded for this vendor. Removing it will also remove that linked payment record.</p>}<div className="modal-actions"><button className="secondary" type="button" onClick={()=>setPendingVendorRemoval(null)}>Keep vendor</button><button className="primary" type="button" disabled={busy} onClick={confirmVendorRemoval}>{busy?'Removing…':'Remove expense'}</button></div></div></div>}
     {editing!==null&&configs[page]&&<div className="modal-backdrop" onClick={()=>setEditing(null)}><form className="edit-modal" onSubmit={saveRecord} onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">{editing==='new'?'ADD TO YOUR JOURNAL':'UPDATE YOUR JOURNAL'}</span><h2>{editing==='new'?'Add '+configs[page].singular:'Edit '+configs[page].singular}</h2></div><button type="button" className="icon-btn" onClick={()=>setEditing(null)}><X/></button></div><div className="form-grid">{configs[page].fields.map(([key,label,type,extra])=><Field key={key} field={key} label={label} type={type} extra={extra} value={form[key]??''} onChange={v=>setForm(p=>({...p,[key]:v}))} customCategories={customCategories} onAddCategory={name=>setCustomCategories(p=>p.includes(name)?p:[...p,name])} checklistCategories={checklistCategories} onAddChecklistCategory={name=>setChecklistCategories(p=>p.includes(name)?p:[...p,name])} vendorCategories={vendorCategories} onAddVendorCategory={name=>setVendorCategories(p=>p.includes(name)?p:[...p,name])}/>)}</div><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setEditing(null)}>Cancel</button><button className="primary" disabled={busy}>{busy?'Saving…':'Save '+configs[page].singular}</button></div></form></div>}
   </div>
 }
@@ -240,9 +244,30 @@ function Field({field,label,type,extra,value,onChange,customCategories=[],onAddC
   if(type==='vendor-category'){const defaults=['Venue','Catering','Photography & Videography','Makeup & Hairdo','Attire','Pelamin & Decoration','Florist','Door Gifts','Emcee & Entertainment','PA System','Transport','Others'];const options=[...defaults,...vendorCategories.filter(x=>!defaults.includes(x))];return <ChecklistCategoryField label={label} value={value} onChange={onChange} options={options} onAdd={onAddVendorCategory}/>;}
   if(type==='checklist-category'){const defaults=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];const options=[...defaults,...checklistCategories.filter(x=>!defaults.includes(x))];return <ChecklistCategoryField label={label} value={value} onChange={onChange} options={options} onAdd={onAddChecklistCategory}/>;}
   if(type==='category'){const defaults=['Accessories','Beauty & skincare','Clothing','Desserts & food','Electronics','Flowers','Personalised gifts','Prayer items','Shoes & bags','Sweets','Others'];return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{[...defaults,...customCategories.filter(x=>!defaults.includes(x))].map(x=><option key={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>{const name=window.prompt('New category name');if(name?.trim()){onAddCategory(name.trim());onChange(name.trim())}}}>+ Add Category</button></div></label>;}
+  if(type==='image')return <ImageField label={label} value={value} onChange={onChange}/>;
   if(type==='textarea')return <label className="wide-field">{label}<textarea value={value} onChange={e=>onChange(e.target.value)} rows="3"/></label>;
   if(type==='select')return <label>{label}<select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select…</option>{extra.map(x=><option key={x}>{x}</option>)}</select></label>;
   return <label>{label}<input type={type||'text'} required={Boolean(extra===true)} value={value} onChange={e=>onChange(type==='number'?(e.target.value===''?'':Number(e.target.value)):e.target.value)}/></label>;
+}
+
+function ImageField({label,value,onChange}){
+  const [mode,setMode]=useState(value?.startsWith('data:image/')?'upload':'url');
+  const [error,setError]=useState('');
+  async function handleFile(file){
+    if(!file)return;
+    if(!file.type.startsWith('image/')){setError('Please choose an image file.');return;}
+    setError('');
+    try{
+      const bitmap=await createImageBitmap(file);
+      const max=1000,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+      const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+      onChange(canvas.toDataURL('image/jpeg',0.72));setMode('upload');
+    }catch{
+      const reader=new FileReader();reader.onload=()=>onChange(String(reader.result||''));reader.onerror=()=>setError('Unable to read this image. Try another file.');reader.readAsDataURL(file);
+    }
+  }
+  return <div className="image-field wide-field"><span className="field-label">{label}</span><div className="image-source-tabs"><button type="button" className={mode==='upload'?'selected':''} onClick={()=>{setMode('upload');setError('')}}><Upload size={14}/> Insert image</button><button type="button" className={mode==='url'?'selected':''} onClick={()=>{setMode('url');setError('')}}><ExternalLink size={14}/> Paste image URL</button></div>{mode==='upload'?<label className="image-upload-box"><Upload size={20}/><b>Choose from your phone or device</b><small>JPG, PNG or WEBP. Image will be resized automatically.</small><input type="file" accept="image/*" onChange={e=>handleFile(e.target.files?.[0])}/></label>:<input aria-label="Vendor image URL" type="url" placeholder="Paste image link here (https://...)" value={value?.startsWith('data:image/')?'':value||''} onChange={e=>onChange(e.target.value)}/ >}{error&&<small className="image-field-error">{error}</small>}{value&&<div className="image-field-preview"><img src={value} alt="Vendor preview"/><div><b>Image preview</b><button type="button" className="secondary" onClick={()=>onChange('')}>Remove image</button></div></div>}</div>;
 }
 
 function ChecklistCategoryField({label,value,onChange,options,onAdd}){
@@ -298,23 +323,18 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
   </section>
 }
 
-function BudgetOverview({rows,budgetLimit}){
-  const planned=rows.reduce((sum,r)=>sum+Number(r.planned_amount||0),0);
+function BudgetOverview({rows}){
   const actual=rows.reduce((sum,r)=>sum+Number(r.actual_amount||0),0);
   const paid=rows.reduce((sum,r)=>sum+Number(r.deposit_paid||0),0);
   const outstanding=rows.reduce((sum,r)=>sum+Math.max(0,Number(r.actual_amount||0)-Number(r.deposit_paid||0)),0);
-  const remaining=budgetLimit>0?budgetLimit-actual:null;
-  const grouped=Object.values(rows.reduce((acc,r)=>{const key=r.category||'Other';if(!acc[key])acc[key]={category:key,planned:0,actual:0};acc[key].planned+=Number(r.planned_amount||0);acc[key].actual+=Number(r.actual_amount||0);return acc;},{})).sort((a,b)=>b.actual-a.actual);
+  const grouped=Object.values(rows.reduce((acc,r)=>{const key=r.category||'Other';if(!acc[key])acc[key]={category:key,actual:0};acc[key].actual+=Number(r.actual_amount||0);return acc;},{})).sort((a,b)=>b.actual-a.actual);
   return <div className="budget-overview">
     <div className="budget-summary-grid">
-      <div className="budget-summary-card"><small>Estimated Budget</small><b>{budgetLimit>0?money(budgetLimit):'Not set'}</b><span>From wedding settings</span></div>
-      <div className="budget-summary-card"><small>Planned Expenses</small><b>{money(planned)}</b><span>Based on your estimates</span></div>
       <div className="budget-summary-card"><small>Actual Spending</small><b>{money(actual)}</b><span>Recorded actual costs</span></div>
       <div className="budget-summary-card"><small>Paid So Far</small><b>{money(paid)}</b><span>Deposits / payments entered</span></div>
       <div className="budget-summary-card budget-summary-accent"><small>Outstanding Balance</small><b>{money(outstanding)}</b><span>Actual cost minus paid</span></div>
     </div>
-    {budgetLimit>0&&<div className="budget-limit-panel"><div><span>Budget remaining</span><b className={remaining<0?'over-budget':''}>{money(remaining)}</b></div><div className="budget-limit-track"><span style={{width:`${Math.min(100,Math.max(0,actual/budgetLimit*100))}%`}}/></div><small>{Math.round(actual/budgetLimit*100)}% of overall budget used</small></div>}
-    <div className="budget-category-panel"><div className="panel-heading"><h3>Spending by Category</h3><span>{grouped.length} {grouped.length===1?'category':'categories'}</span></div>{grouped.length?grouped.map(item=><div className="budget-category-row" key={item.category}><div><b>{item.category}</b><small>Planned {money(item.planned)}</small></div><div className="budget-category-bar"><span style={{width:`${Math.min(100,actual?item.actual/actual*100:0)}%`}}/></div><strong>{money(item.actual)}</strong></div>):<p className="budget-empty-note">Add your first expense to see the category breakdown.</p>}</div>
+    <div className="budget-category-panel"><div className="panel-heading"><h3>Spending by Category</h3><span>{grouped.length} {grouped.length===1?'category':'categories'}</span></div>{grouped.length?grouped.map(item=><div className="budget-category-row" key={item.category}><div><b>{item.category}</b></div><div className="budget-category-bar"><span style={{width:`${Math.min(100,actual?item.actual/actual*100:0)}%`}}/></div><strong>{money(item.actual)}</strong></div>):<p className="budget-empty-note">Add your first expense to see the category breakdown.</p>}</div>
   </div>;
 }
 
@@ -326,10 +346,10 @@ function ModulePage({page,config,rows,allBudgetRows=[],budgetLimit=0,query,setQu
   const displayedRows=page==='Hantaran'&&hantaranSide!=='All'?rows.filter(r=>r.side===hantaranSide):rows;
   const sideTotal=side=>rows.filter(r=>r.side===side).reduce((sum,r)=>sum+Number(r.quantity||1)*Number(r.unit_price||0),0);
   return <section><PageHeading kicker="YOUR WEDDING, YOUR WAY" title={page} desc={descriptions[page]} action={<button className="primary" onClick={onAdd}><Plus size={17}/> Add {config.singular}</button>}/>
-    {page==='Budget'&&<BudgetOverview rows={allBudgetRows} budgetLimit={budgetLimit}/>}
+    {page==='Budget'&&<BudgetOverview rows={allBudgetRows}/>}
     {page==='Hantaran'&&<div className="hantaran-summary"><div className="hantaran-tabs">{['All','Pihak Lelaki','Pihak Perempuan'].map(side=><button key={side} className={hantaranSide===side?'selected':''} onClick={()=>setHantaranSide(side)}>{side}</button>)}</div><div className="hantaran-totals"><div><small>Total Pihak Lelaki</small><b>{money(sideTotal('Pihak Lelaki'))}</b></div><div><small>Total Pihak Perempuan</small><b>{money(sideTotal('Pihak Perempuan'))}</b></div><div><small>Combined Total</small><b>{money(sideTotal('Pihak Lelaki')+sideTotal('Pihak Perempuan'))}</b></div></div></div>}<div className="module-toolbar"><div className="searchbox"><Search size={16}/><input placeholder={`Search ${page.toLowerCase()}…`} value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{total} {total===1?'record':'records'}</span></div>
     {displayedRows.length===0?<div className="empty-state"><div className="empty-icon"><Flower2 size={28}/></div><h3>Nothing here just yet</h3><p>Your {config.singular} details will live here. Start with one small step.</p><button className="secondary" onClick={onAdd}><Plus size={16}/> Add your first {config.singular}</button></div>:
-    page==='Checklist'?<div className="checklist-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="checklist-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category&&r.status==='Completed').length}/{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} done</span></div><div className="record-list">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="record-card" key={row.id}><div className="record-main"><label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label><div className="record-copy"><b className={row.status==='Completed'?'task-done':''}>{row.title||'Untitled'}</b><span>By {row.assigned_to||'Both'}</span>{row.due_date&&<span className="date-highlight">Due {dateLabel(row.due_date)}</span>}{row.notes&&<small className="record-remark">{row.notes}</small>}</div></div><div className="record-meta"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div></section>)}</div>:page==='Vendors'?<div className="vendor-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="vendor-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} vendors</span></div><div className="vendor-card-grid">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="vendor-card" key={row.id}><div className="vendor-card-photo">{row.image_url?<img src={row.image_url} alt={row.name} loading="lazy"/>:<div className="vendor-photo-placeholder"><Store size={28}/><span>Vendor photo</span></div>}</div><div className="vendor-card-body"><div className="vendor-card-title"><h3>{row.name}</h3><span>{money(row.agreed_price||0)}</span></div>{row.phone&&<p className="vendor-phone">{row.phone}</p>}{row.notes&&<p className="vendor-notes">{row.notes}</p>}<div className="vendor-shortcuts">{row.phone&&<a href={`tel:${String(row.phone).replace(/[^+0-9]/g,'')}`}><Phone size={14}/> Call</a>}{(row.whatsapp||row.phone)&&<a href={`https://wa.me/${String(row.whatsapp||row.phone).replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer"><MessageCircle size={14}/> WhatsApp</a>}<button type="button" onClick={()=>onEdit(row)}><Pencil size={14}/> Edit</button></div><label className="vendor-expense-toggle"><input type="checkbox" checked={Boolean(row.expense_id)} onChange={()=>onToggleVendorExpense(row)}/><span>{row.expense_id?'Added to Expenses':'Add to Expenses'}</span></label></div></article>)}</div></section>)}</div>:page==='Budget'?<div className="budget-record-list">{displayedRows.map(row=>{const planned=Number(row.planned_amount||0),actual=Number(row.actual_amount||0),paid=Number(row.deposit_paid||0),remaining=Math.max(0,actual-paid);const status=actual<=0?'Not priced':paid>=actual?'Fully paid':paid>0?'Partially paid':'Unpaid';return <article className="budget-record-card" key={row.id}><div className="budget-record-top"><div><span className="budget-category-label">{row.category||'Other'}</span><h3>{row.name||'Untitled expense'}</h3><p>{row.vendor||'Vendor not assigned'}{row.payment_due?` · Due ${dateLabel(row.payment_due)}`:''}</p></div><span className={`pill ${status.toLowerCase().replaceAll(' ','-')}`}>{status}</span></div><div className="budget-record-values"><div><small>Planned</small><b>{money(planned)}</b></div><div><small>Actual</small><b>{money(actual)}</b></div><div><small>Paid</small><b>{money(paid)}</b></div><div><small>Balance</small><b>{money(remaining)}</b></div></div>{row.notes&&<p className="budget-record-note">{row.notes}</p>}<div className="budget-record-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>})}</div>:<div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'||page==='Payments'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Inspiration'?<Images/>:page==='Documents'?<FileText/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
+    page==='Checklist'?<div className="checklist-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="checklist-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category&&r.status==='Completed').length}/{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} done</span></div><div className="record-list">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="record-card" key={row.id}><div className="record-main"><label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label><div className="record-copy"><b className={row.status==='Completed'?'task-done':''}>{row.title||'Untitled'}</b><span>By {row.assigned_to||'Both'}</span>{row.due_date&&<span className="date-highlight">Due {dateLabel(row.due_date)}</span>}{row.notes&&<small className="record-remark">{row.notes}</small>}</div></div><div className="record-meta"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div></section>)}</div>:page==='Vendors'?<div className="vendor-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="vendor-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} vendors</span></div><div className="vendor-card-grid">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="vendor-card" key={row.id}><div className="vendor-card-photo">{row.image_url?<img src={row.image_url} alt={row.name} loading="lazy" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('image-failed')}}/>:<div className="vendor-photo-placeholder"><Store size={28}/><span>Vendor photo</span></div>}</div><div className="vendor-card-body"><div className="vendor-card-title"><h3>{row.name}</h3><span>{money(row.agreed_price||0)}</span></div>{row.phone&&<p className="vendor-phone">{row.phone}</p>}{row.notes&&<p className="vendor-notes">{row.notes}</p>}<div className="vendor-shortcuts">{row.phone&&<a href={`tel:${String(row.phone).replace(/[^+0-9]/g,'')}`}><Phone size={14}/> Call</a>}{(row.whatsapp||row.phone)&&<a href={`https://wa.me/${String(row.whatsapp||row.phone).replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer"><MessageCircle size={14}/> WhatsApp</a>}<button type="button" onClick={()=>onEdit(row)}><Pencil size={14}/> Edit</button></div><label className="vendor-expense-toggle"><input type="checkbox" checked={Boolean(row.expense_id)} onChange={()=>onToggleVendorExpense(row)}/><span>{row.expense_id?'Added to Expenses':'Add to Expenses'}</span></label></div></article>)}</div></section>)}</div>:page==='Budget'?<div className="budget-record-list">{displayedRows.map(row=>{const actual=Number(row.actual_amount||0),paid=Number(row.deposit_paid||0),remaining=Math.max(0,actual-paid);const status=actual<=0?'Not priced':paid>=actual?'Fully paid':paid>0?'Partially paid':'Unpaid';return <article className="budget-record-card" key={row.id}><div className="budget-record-top"><div><span className="budget-category-label">{row.category||'Other'}</span><h3>{row.name||'Untitled expense'}</h3><p>{row.vendor||'Vendor not assigned'}{row.payment_due?` · Due ${dateLabel(row.payment_due)}`:''}</p></div><span className={`pill ${status.toLowerCase().replaceAll(' ','-')}`}>{status}</span></div><div className="budget-record-values budget-record-values-three"><div><small>Actual Cost</small><b>{money(actual)}</b></div><div><small>Deposit Paid</small><b>{money(paid)}</b></div><div><small>Balance</small><b>{money(remaining)}</b></div></div>{row.notes&&<p className="budget-record-note">{row.notes}</p>}<div className="budget-record-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>})}</div>:<div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'||page==='Payments'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Inspiration'?<Images/>:page==='Documents'?<FileText/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
   </section>
 }
 export default App;
