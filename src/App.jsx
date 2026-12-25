@@ -193,7 +193,7 @@ function App(){
       <div className="content">
         {notice&&<div className="toast">{notice}<button onClick={()=>setNotice('')}><X size={14}/></button></div>}
         {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
-        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask}/>:null}
+        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} checklistCategories={checklistCategories} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask}/>:null}
         {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask}/>:null}
         {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme'],['budget','Estimated total budget (RM)','number']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
       </div>
@@ -204,23 +204,31 @@ function App(){
 }
 
 function Field({field,label,type,extra,value,onChange,customCategories=[],onAddCategory=()=>{},checklistCategories=[],onAddChecklistCategory=()=>{}}){
-  if(type==='checklist-category'){const defaults=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];const options=[...defaults,...checklistCategories.filter(x=>!defaults.includes(x))];return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{options.map(x=><option key={x} value={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>{const name=window.prompt('Add a checklist category');if(name?.trim()){onAddChecklistCategory(name.trim());onChange(name.trim())}}}>+ Add category</button></div></label>;}
+  if(type==='checklist-category'){const defaults=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];const options=[...defaults,...checklistCategories.filter(x=>!defaults.includes(x))];return <ChecklistCategoryField label={label} value={value} onChange={onChange} options={options} onAdd={onAddChecklistCategory}/>;}
   if(type==='category'){const defaults=['Accessories','Beauty & skincare','Clothing','Desserts & food','Electronics','Flowers','Personalised gifts','Prayer items','Shoes & bags','Sweets','Others'];return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{[...defaults,...customCategories.filter(x=>!defaults.includes(x))].map(x=><option key={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>{const name=window.prompt('New category name');if(name?.trim()){onAddCategory(name.trim());onChange(name.trim())}}}>+ Add Category</button></div></label>;}
   if(type==='textarea')return <label className="wide-field">{label}<textarea value={value} onChange={e=>onChange(e.target.value)} rows="3"/></label>;
   if(type==='select')return <label>{label}<select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select…</option>{extra.map(x=><option key={x}>{x}</option>)}</select></label>;
   return <label>{label}<input type={type||'text'} required={Boolean(extra===true)} value={value} onChange={e=>onChange(type==='number'?(e.target.value===''?'':Number(e.target.value)):e.target.value)}/></label>;
 }
 
+function ChecklistCategoryField({label,value,onChange,options,onAdd}){
+  const [adding,setAdding]=useState(false);
+  const [draft,setDraft]=useState('');
+  const add=()=>{const name=draft.trim();if(!name)return;onAdd(name);onChange(name);setDraft('');setAdding(false);};
+  return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{options.map(x=><option key={x} value={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>setAdding(v=>!v)}>{adding?'Cancel':'+ Add category'}</button></div>{adding&&<div className="inline-category-add"><input aria-label="New checklist category" placeholder="Enter category name" value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();add();}}}/><button type="button" className="primary" disabled={!draft.trim()} onClick={add}>Add</button></div>}</label>;
+}
+
 function PageHeading({kicker,title,desc,action}){return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
-function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
+function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
   const nextTasks=tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due_date||'9999').localeCompare(b.due_date||'9999')).slice(0,4);
   const completed=tasks.filter(t=>t.status==='Completed').length;
-  const categories=['Venue & Setup','Attire & Beauty','Hantaran & Gifts','Vendors & Services','Guests & Invitations'];
+  const defaultChecklistCategories=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];
+  const categories=[...new Set([...defaultChecklistCategories,...checklistCategories,...tasks.map(t=>t.category).filter(Boolean)])];
   const categoryRows=categories.map(category=>{
     const aliases=category==='Venue & Setup'?['Venue & Setup','Venue & Ceremony']:category==='Vendors & Services'?['Vendors & Services','Vendors']: [category];
     const rows=tasks.filter(t=>aliases.includes(t.category));
     return {category,done:rows.filter(t=>t.status==='Completed').length,total:rows.length};
-  }).filter(x=>x.total>0);
+  });
   const weddingDate=wedding.wedding_date?new Date(`${wedding.wedding_date}T00:00:00`).toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Add your wedding date in Settings';
   const quick=[['Checklist',CheckSquare],['Budget',Wallet],['Guest List',Users],['Hantaran',Gift]];
   return <section className="journal-dashboard">
@@ -243,7 +251,7 @@ function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposit
         </div>
         <div className="panel dashboard-checklist-progress">
           <div className="panel-heading"><h3>Checklist Progress</h3><button className="subtle-link" onClick={()=>onGo('Checklist')}>View Checklist <ArrowUpRight size={15}/></button></div>
-          {categoryRows.length?categoryRows.map((item,i)=><div className="category-progress-row" key={item.category}><span className="category-progress-icon">{i===0?<CalendarDays size={21}/>:i===1?<Flower2 size={21}/>:i===2?<Gift size={21}/>:i===3?<Store size={21}/>:<Users size={21}/>}</span><b>{item.category}</b><div className="category-progress-track"><span style={{width:`${item.total?item.done/item.total*100:0}%`}}/></div><small>{item.done} / {item.total}</small></div>):<EmptyMini text="Your category progress will appear once tasks are added."/>}
+          {categoryRows.map((item,i)=><div className="category-progress-row" key={item.category}><span className="category-progress-icon">{item.category.includes('Venue')||item.category.includes('Ceremony')?<CalendarDays size={21}/>:item.category.includes('Attire')||item.category.includes('Beauty')?<Flower2 size={21}/>:item.category.includes('Hantaran')||item.category.includes('Gift')?<Gift size={21}/>:item.category.includes('Vendor')||item.category.includes('Food')?<Store size={21}/>:item.category.includes('Guest')?<Users size={21}/>:<CheckSquare size={21}/>}</span><b>{item.category}</b><div className="category-progress-track"><span style={{width:`${item.total?item.done/item.total*100:0}%`}}/></div><small>{item.done} / {item.total}</small></div>)}
         </div>
       </div>
       <aside className="dashboard-side-column">
