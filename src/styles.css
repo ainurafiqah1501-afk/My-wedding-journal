@@ -94,43 +94,21 @@ body{background:var(--ivory);color:var(--ink)}
 .date-highlight{display:inline-flex!important;align-items:center;width:max-content;max-width:100%;margin-top:7px!important;padding:5px 9px;border-radius:6px;background:#f3ead8;border:1px solid #e8d7b7;color:#80643b!important;font-size:10px!important;font-weight:700;letter-spacing:.15px;line-height:1.35}
 .checklist-category-group .date-highlight{margin-top:8px!important}
 
-
-/* Ainur's chosen earthy palette: cocoa, olive, sage, cream and warm sand */
-:root{
-  --forest:#664d3e;--forest-deep:#50392e;--sage:#8e9059;--sage-light:#e7e6ce;
-  --beige:#bfa38d;--champagne:#c5c698;--ivory:#f5f0c4;--paper:#fffdf2;--ink:#49382f;--muted:#716354;
-  color:var(--ink);background:var(--ivory);
-}
+/* ROYAL HEIRLOOM-inspired soft wedding palette and editorial dashboard */
+:root{--ivory:#f8f4ed;--paper:#fffdfa;--ink:#493a35;--muted:#897c75;--sage:#a7b29a;--sage-deep:#77866d;--blush:#d9c2bd;--blush-deep:#ad8988;--lavender:#c9bdcb;--gold:#b99d76;--line:#eee5dc}
 body,.main{background:var(--ivory);color:var(--ink)}
-.sidebar{background:#eee9d6;border-color:#d9d0b8}
-.brand-mark,.monogram{color:var(--forest)}
-.brand-mark span,.monogram span{color:var(--sage)}
-.nav-item{color:#65564b}
-.nav-item:hover,.nav-item.active{background:#d8d8b4;color:#49382f}
-.nav-dot{background:var(--sage)}
-.topbar{background:rgba(255,253,242,.96);border-color:#ddd4bd}
-.welcome h1,.page-heading h1,.panel h3,.card-top h3{color:var(--forest)}
-.eyebrow,.nav-caption{color:#77754b}
-.countdown-card{background:linear-gradient(135deg,#50392e,#664d3e 65%,#8e705b);border-color:#765b48}
-.countdown-card:after{color:#c5c698}
-.progress-pct,.stat-value,.payment-row strong{color:var(--forest)}
-.progress-track{background:#e5dfc9}.progress-track div{background:linear-gradient(90deg,#664d3e,#8e9059)}
-.stat-icon,.record-symbol,.empty-icon{background:#e7e6ce;color:#664d3e}
-.primary{background:#664d3e;color:#fffdf2}.primary:hover{background:#50392e}
-.secondary{background:#e8e1cf;color:#50392e;border-color:#cfc3aa}
-.text-link,.subtle-link{color:#77713f}
-.record-card,.progress-card,.panel,.stat-card,.settings-card{border-color:#ddd3bd}
-.hantaran-tabs button.selected{background:#664d3e;border-color:#664d3e}
-.hantaran-totals b{color:#664d3e}
-.pill.completed,.pill.done,.pill.followed-up{background:#e4e5c9;color:#4e5130}
-.gate{background:radial-gradient(circle at top,#e5dfc1,#f5f0c4 55%)}
-.toast{background:#50392e}
-.preview-banner{background:#e8e1cf;border-color:#cfc3aa;color:#664d3e}
-.checklist-category-heading h3{color:#664d3e}
-.task-checkmark,.record-task-check span{border-color:#8e9059}
-.task-check input:checked+.task-checkmark,.record-task-check input:checked+span{background:#664d3e;border-color:#664d3e}
-/* Dates should read as deadlines at a glance, not tiny secondary text. */
-.date-highlight{display:inline-flex!important;align-items:center;width:max-content;max-width:100%;margin-top:9px!important;padding:8px 12px;border-radius:8px;background:#664d3e;border:1px solid #50392e;color:#fff8df!important;font-size:12px!important;font-weight:800;letter-spacing:.25px;line-height:1.35;box-shadow:0 2px 0 rgba(80,57,46,.14)}
-.task-row-copy .date-highlight{font-size:12px!important}
-.checklist-category-group .date-highlight{margin-top:9px!important}
-@media(max-width:760px){.date-highlight{font-size:12px!important;padding:8px 11px}.task-row-copy .date-highlight{font-size:12px!important}}
+.sidebar{background:#f5f0e9;border-color:#e9ded5}.brand-mark,.monogram{color:#806a64}.brand-mark span,.monogram span{color:var(--blush-deep)}
+.nav-item{color:#776963}.nav-item:hover,.nav-item.active{background:#e8dedb;color:#735b59}.nav-dot{background:var(--sage-deep)}
+.topbar{background:#fbf8f3;border-color:var(--line)}.welcome h1,.page-heading h1{color:#59443e}.welcome p,.page-heading p{color:#887b74}.eyebrow,.nav-caption{color:#9a8981}
+.panel,.progress-card,.stat-card,.settings-card,.record-card{background:var(--paper);border-color:var(--line);box-shadow:0 3px 12px rgba(92,69,58,.045)}
+.primary{background:var(--sage-deep);color:#fff;border-radius:9px}.primary:hover{background:#68785f}.secondary{background:#eee8e2;color:#725d58;border-color:#e5d9d1}.text-link,.subtle-link{color:#8a706e}.stat-icon,.record-symbol,.empty-icon{background:#edf0e8;color:#78866e}.progress-track{background:#eee8e2}.progress-track div{background:linear-gradient(90deg,#a7b29a,#c5cbb8)}
+.countdown-card{background:linear-gradient(135deg,#a98d8c,#c4aaa6 65%,#d9c6c0);border:1px solid #d6c0bb;color:#fff;border-radius:15px}.countdown-card:after{color:#f4e7df;opacity:.32}.eyebrow.light,.count-label,.count-bottom{color:#fff8f2}.count-bottom{border-color:#ddc9c4}
+.pill.completed,.pill.done,.pill.followed-up{background:#e9eee5;color:#687b60}.pill.urgent,.pill.unpaid{background:#f4e8e5;color:#9d7774}.gate{background:radial-gradient(circle at top,#eee5e0,var(--ivory) 55%)}.gate-card{background:var(--paper);border-color:var(--line)}.gate-card h1{color:#59443e}.toast{background:#77866d}.preview-banner{background:#f0e9e4;border-color:#e5d8d0;color:#806a64}
+.journal-dashboard .welcome{margin-bottom:18px}.journal-dashboard .welcome h1{font-size:36px}.wedding-banner{min-height:145px;border-radius:15px;margin:0 0 18px;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:linear-gradient(110deg,#eadbd6 0%,#f2e8df 53%,#d9c6c1 100%);border:1px solid #e5d5cf;box-shadow:0 3px 12px rgba(92,69,58,.04)}.wedding-banner-copy{position:relative;z-index:1}.wedding-banner h2{font:italic 34px 'Cormorant Garamond',serif;color:#674f49;margin:8px 0 5px}.wedding-banner p{font:16px 'Cormorant Garamond',serif;color:#745d56;margin:0}.banner-flower{font-size:100px;line-height:1;color:#fff9f1;opacity:.58;margin-right:4%;text-shadow:0 2px 10px #ad898833}
+.dashboard-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.85fr);gap:16px;align-items:start}.dashboard-main-column,.dashboard-side-column{display:grid;gap:15px;min-width:0}.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dashboard-stat{min-width:0;min-height:88px;padding:14px 12px;border:1px solid var(--line);border-radius:13px;background:#fffdfa;display:flex;align-items:center;gap:11px;box-shadow:0 3px 12px rgba(92,69,58,.04)}.dashboard-stat-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.dashboard-stat b{font:27px 'Cormorant Garamond',serif;color:#57443e;display:block;line-height:1.05}.dashboard-stat small{display:block;color:#81736d;font:13px 'Cormorant Garamond',serif;margin-top:4px}.stat-total .dashboard-stat-icon{background:#f2e8db;color:#a98b67}.stat-complete .dashboard-stat-icon{background:#e9eee4;color:#7c8c70}.stat-todo .dashboard-stat-icon{background:#f4e7e4;color:#ad8580}
+.dashboard-upcoming,.dashboard-checklist-progress,.dashboard-quick,.dashboard-notes{padding:17px 18px;border-radius:14px}.dashboard-upcoming .panel-heading,.dashboard-checklist-progress .panel-heading,.dashboard-quick .panel-heading,.dashboard-notes .panel-heading{margin-bottom:9px}.dashboard-upcoming .panel-heading h3,.dashboard-checklist-progress .panel-heading h3,.dashboard-quick .panel-heading h3,.dashboard-notes .panel-heading h3{font:23px 'Cormorant Garamond',serif;color:#59443e}.dashboard-task-row{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 2px;border-top:1px solid #f0e9e2}.dashboard-task-copy{flex:1;min-width:0}.dashboard-task-copy b{display:block;font:16px 'Cormorant Garamond',serif;font-weight:600;color:#443833;overflow-wrap:anywhere}.dashboard-task-copy small{display:block;color:#9a8981;font-size:10px;margin-top:4px;line-height:1.4}.dashboard-task-date{flex:none;color:#876e68;background:#f4e9e5;border-radius:9px;padding:7px 9px;font:13px 'Cormorant Garamond',serif;white-space:nowrap}.dashboard-task-row .task-checkmark{width:20px;height:20px;border-color:#b8b9a4;border-radius:5px}.dashboard-task-row .task-check input:checked+.task-checkmark{background:#87957b;border-color:#87957b}
+.category-progress-row{display:grid;grid-template-columns:28px minmax(105px,1fr) minmax(75px,1.2fr) 34px;gap:9px;align-items:center;padding:12px 1px;border-top:1px solid #f0e9e2}.category-progress-icon{color:#a8877e;display:grid;place-items:center}.category-progress-row:nth-child(even) .category-progress-icon{color:#89977c}.category-progress-row>b{font:15px 'Cormorant Garamond',serif;font-weight:600;color:#4f403a}.category-progress-track{height:10px;border-radius:20px;background:#eee7df;overflow:hidden}.category-progress-track span{height:100%;display:block;border-radius:20px;background:#b4a6b2}.category-progress-row:nth-child(even) .category-progress-track span{background:#a8b29a}.category-progress-row>small{font:13px 'Cormorant Garamond',serif;text-align:right;color:#66564f}
+.dashboard-countdown{min-height:155px;padding:20px 22px;background:linear-gradient(135deg,#b89d91,#d7c3b5 70%,#e9dcd0);border-color:#e0cfc3}.dashboard-countdown .count-number{font-size:49px;margin-top:6px}.dashboard-countdown .count-bottom{font-size:10px;margin-top:10px;padding-top:9px}.quick-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-access-grid button{border:1px solid #eee3da;border-radius:12px;background:#fcf8f3;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#92776f}.quick-access-grid button:nth-child(even){color:#9a8b68}.quick-access-grid button span{font:15px 'Cormorant Garamond',serif;color:#59483f}.quick-access-grid button:hover{background:#f4ece6;border-color:#dfcfc5}.dashboard-notes p{font:14px 'Cormorant Garamond',serif;color:#887970;line-height:1.55;margin:5px 0 2px}.dashboard-quote{min-height:145px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#f2e9e3;border:1px solid #eadbd3}.dashboard-quote .quote-mark{color:#b99b91}.dashboard-quote h3{font:italic 21px 'Cormorant Garamond',serif;color:#765d57}.dashboard-quote h3 i{color:#9a827b}
+@media(max-width:900px){.dashboard-layout{grid-template-columns:1fr}.dashboard-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-countdown,.dashboard-quote{min-height:145px}}
+@media(max-width:760px){.journal-dashboard .welcome{margin-bottom:15px}.journal-dashboard .welcome h1{font-size:31px}.wedding-banner{min-height:120px;padding:18px 19px}.wedding-banner h2{font-size:29px}.wedding-banner p{font-size:14px}.banner-flower{font-size:75px;margin-right:0}.dashboard-layout{grid-template-columns:1fr;gap:13px}.dashboard-main-column,.dashboard-side-column{gap:13px}.dashboard-stats{gap:7px}.dashboard-stat{min-height:78px;padding:10px 8px;gap:7px;flex-direction:column;align-items:flex-start}.dashboard-stat-icon{width:29px;height:29px}.dashboard-stat-icon svg{width:17px}.dashboard-stat b{font-size:22px}.dashboard-stat small{font-size:12px}.dashboard-upcoming,.dashboard-checklist-progress,.dashboard-quick,.dashboard-notes{padding:15px 13px}.dashboard-upcoming .panel-heading h3,.dashboard-checklist-progress .panel-heading h3,.dashboard-quick .panel-heading h3,.dashboard-notes .panel-heading h3{font-size:21px}.dashboard-task-row{gap:8px;padding:11px 0}.dashboard-task-copy b{font-size:15px}.dashboard-task-date{font-size:11px;padding:6px 7px}.category-progress-row{grid-template-columns:24px minmax(92px,1fr) minmax(55px,.9fr) 29px;gap:6px}.category-progress-row>b{font-size:13px}.category-progress-row>small{font-size:12px}.dashboard-side-column{grid-template-columns:1fr 1fr}.dashboard-countdown{grid-column:1/-1}.dashboard-countdown .count-number{font-size:43px}.dashboard-quote{min-height:130px}.quick-access-grid button{min-height:72px}.dashboard-notes{min-height:125px}}
+@media(max-width:390px){.dashboard-task-date{font-size:10px;padding:5px}.dashboard-task-copy b{font-size:14px}.category-progress-row{grid-template-columns:22px minmax(85px,1fr) minmax(45px,.8fr) 26px;gap:5px}.category-progress-row>b{font-size:12px}}
