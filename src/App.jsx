@@ -75,7 +75,7 @@ const today = new Date();
 const dateLabel = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : 'Date not set';
 
 function App(){
-  const [authenticated,setAuthenticated] = useState(false);
+  const [authenticated,setAuthenticated] = useState(true);
   const [password,setPassword] = useState('');
   const [authError,setAuthError] = useState('');
   const [page,setPage] = useState('Overview');
@@ -87,13 +87,13 @@ function App(){
   const [busy,setBusy] = useState(false);
   const [notice,setNotice] = useState('');
   const [mobileNav,setMobileNav] = useState(false);
-  const [demo,setDemo] = useState(!isConfigured);
+  const [demo,setDemo] = useState(true);
   const [hantaranSide,setHantaranSide] = useState('All');
   const [customCategories,setCustomCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_hantaran_categories')||'[]')}catch{return []}});
 
   useEffect(()=>{ if(!isConfigured) return; const saved=sessionStorage.getItem('twj_access')==='yes'; setAuthenticated(saved); },[]);
-  useEffect(()=>{ if(authenticated && isConfigured) loadAll(); },[authenticated]);
-  useEffect(()=>{ if(authenticated && isConfigured){const timer=setInterval(()=>loadAll(),25000);return ()=>clearInterval(timer);} },[authenticated]);
+  useEffect(()=>{ if(authenticated && isConfigured && !demo) loadAll(); },[authenticated,demo]);
+  useEffect(()=>{ if(authenticated && isConfigured && !demo){const timer=setInterval(()=>loadAll(),25000);return ()=>clearInterval(timer);} },[authenticated,demo]);
   useEffect(()=>{ if(demo){localStorage.setItem('twj_demo_records',JSON.stringify(records));localStorage.setItem('twj_demo_wedding',JSON.stringify(wedding));} },[records,wedding,demo]);
   useEffect(()=>{localStorage.setItem('twj_hantaran_categories',JSON.stringify(customCategories));},[customCategories]);
   async function loadAll(){
