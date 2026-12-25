@@ -17,10 +17,9 @@ const nav = [
 
 const configs = {
   Checklist: { table:'tasks', singular:'task', fields:[
-    ['title','Task name','text',true],['category','Category','text'],['assigned_to','Assigned to','select',['Ainur','Afiq','Both']],
-    ['priority','Priority','select',['Low','Medium','High','Urgent']],['status','Status','select',['Not Started','In Progress','Completed','On Hold']],
-    ['due_date','Due date','date'],['description','Description','textarea'],['notes','Notes','textarea']
-  ], title:'title', subtitle:r=>`${r.category||'Other'} · ${r.assigned_to||'Unassigned'}`, status:'status' },
+    ['title','Task','text',true],['assigned_to','Do by','select',['Ainur','Afiq','Both']],
+    ['due_date','Due date','date'],['notes','Remark','textarea']
+  ], title:'title', subtitle:r=>`${r.assigned_to||'Unassigned'} · ${r.due_date||'No due date'}`, status:'status' },
   Budget: { table:'expenses', singular:'expense', fields:[
     ['name','Expense name','text',true],['category','Category','text'],['vendor','Vendor','text'],
     ['planned_amount','Planned amount (RM)','number'],['actual_amount','Actual amount (RM)','number'],
@@ -147,6 +146,22 @@ function App(){
     const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:'save-settings',payload:wedding}});
     if(result.error||result.data?.error)setNotice(result.data?.error||result.error?.message||'Unable to save details.');else{setWedding(result.data.data);setNotice('Wedding details saved.');}
   }
+  async function toggleTask(task){
+    const nextStatus = task.status === 'Completed' ? 'Not Started' : 'Completed';
+    if(demo){
+      setRecords(p=>({...p,tasks:(p.tasks||[]).map(t=>t.id===task.id?{...t,status:nextStatus}:t)}));
+      return;
+    }
+    const result = await supabase.functions.invoke('wedding-data',{body:{
+      token:sessionStorage.getItem('twj_token'),action:'update',table:'tasks',id:task.id,
+      payload:{status:nextStatus}
+    }});
+    if(result.error||result.data?.error){
+      setNotice(result.data?.error||result.error?.message||'Unable to update task.');
+      return;
+    }
+    await loadAll();
+  }
   const all=(table)=>records[table]||[];
   const tasks=all('tasks'), guests=all('guests'), expenses=all('expenses'), payments=all('payments');
   const completed=tasks.filter(t=>t.status==='Completed').length;
@@ -175,8 +190,8 @@ function App(){
       <div className="content">
         {notice&&<div className="toast">{notice}<button onClick={()=>setNotice('')}><X size={14}/></button></div>}
         {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
-        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo}/>:null}
-        {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide}/>:null}
+        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask}/>:null}
+        {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask}/>:null}
         {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme'],['budget','Estimated total budget (RM)','number']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
       </div>
       <footer className="footer">MADE WITH CARE <Heart size={12}/> FOR AINUR & AFIQ <span>·</span> THE WEDDING JOURNAL</footer>
@@ -193,7 +208,7 @@ function Field({field,label,type,extra,value,onChange,customCategories=[],onAddC
 }
 
 function PageHeading({kicker,title,desc,action}){return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
-function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposits,balance,guests,attending,pending,onGo}){
+function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
   const nextTasks=tasks.filter(t=>t.status!=='Completed').slice(0,4);
   const upcomingPayments=payments.filter(p=>Number(p.total_amount||0)>Number(p.amount_paid||0)).sort((a,b)=>(a.due_date||'9999').localeCompare(b.due_date||'9999')).slice(0,4);
   const planned=expenses.reduce((s,x)=>s+Number(x.planned_amount||0),0);
@@ -203,13 +218,13 @@ function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposit
       <div className="progress-card"><div className="card-top"><div><div className="eyebrow">THE BIG PICTURE</div><h3>Our planning progress</h3></div><span className="progress-pct">{progress}%</span></div><div className="progress-track"><div style={{width:`${progress}%`}}/></div><div className="progress-stats"><span><b>{tasks.filter(t=>t.status==='Completed').length}</b> completed</span><span><b>{tasks.filter(t=>t.status!=='Completed').length}</b> to go</span></div><button className="text-link" onClick={()=>onGo('Checklist')}>View checklist <ArrowUpRight size={15}/></button></div></div>
     <div className="section-label"><span>YOUR WEDDING AT A GLANCE</span><i/></div>
     <div className="stat-grid"><Stat icon={Wallet} label="Actual expenses" value={money(actual)} hint={`${money(deposits)} deposits paid`}/><Stat icon={CircleDollarSign} label="Remaining payments" value={money(balance)} hint={`${money(planned)} planned so far`}/><Stat icon={Users} label="Confirmed attendance" value={attending} hint={`${pending} RSVPs pending`}/><Stat icon={CheckSquare} label="Tasks in progress" value={tasks.filter(t=>t.status==='In Progress').length} hint={`${tasks.length} total tasks`}/></div>
-    <div className="lower-grid"><div className="panel"><div className="panel-heading"><div><div className="eyebrow">NEXT ON THE LIST</div><h3>Little things to do</h3></div><button className="subtle-link" onClick={()=>onGo('Checklist')}>See all <ChevronRight size={15}/></button></div>{nextTasks.length?nextTasks.map(t=><div className="task-row" key={t.id}><span className={`task-bullet ${t.priority?.toLowerCase()||''}`}/><div><b>{t.title}</b><small>{t.category||'Wedding task'} · {t.due_date?dateLabel(t.due_date):'No deadline'}</small></div><span className="task-status">{t.status||'Not Started'}</span></div>):<EmptyMini text="Your next little steps will appear here."/>}</div>
+    <div className="lower-grid"><div className="panel"><div className="panel-heading"><div><div className="eyebrow">NEXT ON THE LIST</div><h3>Little things to do</h3></div><button className="subtle-link" onClick={()=>onGo('Checklist')}>See all <ChevronRight size={15}/></button></div>{nextTasks.length?nextTasks.map(t=><div className="task-row" key={t.id}><label className="task-check"><input type="checkbox" checked={t.status==='Completed'} onChange={()=>onToggleTask(t)} aria-label={`Mark ${t.title} complete`}/><span className="task-checkmark"><Check size={13}/></span></label><div className="task-row-copy"><b>{t.title}</b><small>{t.assigned_to||'Both'} · {t.due_date?dateLabel(t.due_date):'No deadline'}</small></div><span className="task-status">{t.status||'Not Started'}</span></div>):<EmptyMini text="Your next little steps will appear here."/>}</div>
       <div className="panel payment-panel"><div className="panel-heading"><div><div className="eyebrow">KEEP AN EYE ON</div><h3>Upcoming payments</h3></div><button className="subtle-link" onClick={()=>onGo('Payments')}>See all <ChevronRight size={15}/></button></div>{upcomingPayments.length?upcomingPayments.map(p=><div className="payment-row" key={p.id}><div><b>{p.title}</b><small>{p.vendor||'Payment'} · {p.due_date?dateLabel(p.due_date):'No due date'}</small></div><strong>{money(Math.max(0,Number(p.total_amount||0)-Number(p.amount_paid||0)))}</strong></div>):<EmptyMini text="No outstanding payments yet."/>}</div></div><div className="lower-grid note-lower"><div className="panel note-panel"><div className="eyebrow">A NOTE TO REMEMBER</div><div className="quote-mark">“</div><h3>It's not just a day.<br/><i>It's the beginning.</i></h3><p>Keep the planning gentle. The best details are the ones that feel like you.</p><div className="note-sign">WITH LOVE, YOUR JOURNAL <Heart size={13}/></div></div></div>
   </section>
 }
 function Stat({icon:Icon,label,value,hint}){return <div className="stat-card"><div className="stat-icon"><Icon size={18}/></div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-hint">{hint}</div></div>}
 function EmptyMini({text}){return <div className="empty-mini">{text}</div>}
-function ModulePage({page,config,rows,query,setQuery,onAdd,onEdit,onDelete,hantaranSide,setHantaranSide}){
+function ModulePage({page,config,rows,query,setQuery,onAdd,onEdit,onDelete,hantaranSide,setHantaranSide,onToggleTask}){
   const descriptions={Checklist:'All the little steps that bring the big day together.',Budget:'Keep every ringgit in view, from first quote to final payment.',Guests:'A thoughtful list of everyone you want by your side.',Vendors:'The people helping make your day happen.',Payments:'Deposits, instalments and the final little balances.',Hantaran:'Every tray, detail and finishing touch, in one place.',Timeline:'Give every moment of the day its own place.',Inspiration:'Collect the colours, textures and ideas that feel like you.',Documents:'Keep important wedding paperwork close at hand.','Gift wishlist':'A little registry of things you would both love.'};
   const total=rows.length;
   const displayedRows=page==='Hantaran'&&hantaranSide!=='All'?rows.filter(r=>r.side===hantaranSide):rows;
@@ -217,7 +232,7 @@ function ModulePage({page,config,rows,query,setQuery,onAdd,onEdit,onDelete,hanta
   return <section><PageHeading kicker="YOUR WEDDING, YOUR WAY" title={page} desc={descriptions[page]} action={<button className="primary" onClick={onAdd}><Plus size={17}/> Add {config.singular}</button>}/>
     {page==='Hantaran'&&<div className="hantaran-summary"><div className="hantaran-tabs">{['All','Pihak Lelaki','Pihak Perempuan'].map(side=><button key={side} className={hantaranSide===side?'selected':''} onClick={()=>setHantaranSide(side)}>{side}</button>)}</div><div className="hantaran-totals"><div><small>Total Pihak Lelaki</small><b>{money(sideTotal('Pihak Lelaki'))}</b></div><div><small>Total Pihak Perempuan</small><b>{money(sideTotal('Pihak Perempuan'))}</b></div><div><small>Combined Total</small><b>{money(sideTotal('Pihak Lelaki')+sideTotal('Pihak Perempuan'))}</b></div></div></div>}<div className="module-toolbar"><div className="searchbox"><Search size={16}/><input placeholder={`Search ${page.toLowerCase()}…`} value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{total} {total===1?'record':'records'}</span></div>
     {displayedRows.length===0?<div className="empty-state"><div className="empty-icon"><Flower2 size={28}/></div><h3>Nothing here just yet</h3><p>Your {config.singular} details will live here. Start with one small step.</p><button className="secondary" onClick={onAdd}><Plus size={16}/> Add your first {config.singular}</button></div>:
-    <div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'||page==='Payments'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Inspiration'?<Images/>:page==='Documents'?<FileText/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
+    <div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main">{page==='Checklist'&&<label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label>}<div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'||page==='Payments'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Inspiration'?<Images/>:page==='Documents'?<FileText/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
   </section>
 }
 export default App;
