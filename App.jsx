@@ -1,0 +1,242 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Heart, LayoutDashboard, CheckSquare, Wallet, Users, Store, CreditCard,
+  Gift, Images, CalendarDays, FileText, Settings, Lock, Plus, Search,
+  ChevronRight, Menu, X, Bell, ArrowUpRight, Clock3, Check, CircleDollarSign,
+  Flower2, Sparkles, Trash2, Pencil, Upload, ExternalLink, LogOut, Loader2
+} from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { isConfigured, supabase } from './supabase';
+
+const nav = [
+  ['Overview', LayoutDashboard], ['Checklist', CheckSquare], ['Budget', Wallet],
+  ['Guests', Users], ['Vendors', Store], ['Payments', CreditCard],
+  ['Hantaran', Gift], ['Timeline', CalendarDays], ['Inspiration', Images],
+  ['Documents', FileText], ['Gift wishlist', Heart], ['Settings', Settings]
+];
+
+const configs = {
+  Checklist: { table:'tasks', singular:'task', fields:[
+    ['title','Task','text',true],['category','Category','checklist-category'],
+    ['assigned_to','Do by','select',['Ainur','Afiq','Both']],['due_date','Due date','date'],['notes','Remark','textarea']
+  ], title:'title', subtitle:r=>`${r.category||'Uncategorised'} · ${r.assigned_to||'Unassigned'}`, status:'status' },
+  Budget: { table:'expenses', singular:'expense', fields:[
+    ['name','Expense name','text',true],['category','Category','text'],['vendor','Vendor','text'],
+    ['planned_amount','Planned amount (RM)','number'],['actual_amount','Actual amount (RM)','number'],
+    ['deposit_paid','Deposit paid (RM)','number'],['payment_due','Payment due','date'],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>`${r.category||'Other'} · ${r.vendor||'No vendor'}` },
+  Guests: { table:'guests', singular:'guest', fields:[
+    ['name','Guest name','text',true],['phone','Contact number','text'],['group_name','Family / group','text'],
+    ['category','Guest category','text'],['plus_ones','Accompanying guests','number'],
+    ['invitation_status','Invitation status','select',['Not Sent','Sent','Confirmed']],
+    ['rsvp_status','RSVP status','select',['Pending','Attending','Not Attending']],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>`${r.group_name||'No group'} · ${r.rsvp_status||'Pending'}` },
+  Vendors: { table:'vendors', singular:'vendor', fields:[
+    ['name','Vendor / company','text',true],['category','Category','text'],['contact_person','Contact person','text'],
+    ['phone','Phone number','text'],['whatsapp','WhatsApp number','text'],['email','Email','email'],
+    ['quoted_price','Quoted price (RM)','number'],['agreed_price','Agreed price (RM)','number'],
+    ['booking_status','Booking status','select',['Considering','Contacted','Booked','Cancelled']],
+    ['payment_status','Payment status','select',['Unpaid','Deposit Paid','Partially Paid','Fully Paid']],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>`${r.category||'Other'} · ${r.phone||'No contact'}` },
+  Payments: { table:'payments', singular:'payment', fields:[
+    ['title','Payment title','text',true],['vendor','Vendor / recipient','text'],['total_amount','Total agreed amount (RM)','number'],
+    ['deposit_amount','Deposit amount (RM)','number'],['amount_paid','Amount paid (RM)','number'],
+    ['due_date','Payment due date','date'],['paid_date','Actual payment date','date'],
+    ['method','Payment method','text'],['status','Payment status','select',['Unpaid','Deposit Paid','Partially Paid','Fully Paid']],['notes','Notes','textarea']
+  ], title:'title', subtitle:r=>`${r.vendor||'No vendor'} · ${r.status||'Unpaid'}` },
+  Hantaran: { table:'hantaran_items', singular:'hantaran item', fields:[
+    ['side','Side','select',['Pihak Lelaki','Pihak Perempuan']],['name','Item name','text',true],['category','Category','category'],
+    ['quantity','Quantity','number'],['unit_price','Price per item (RM)','number'],
+    ['status','Status','select',['Belum beli','Dah beli','Done']],['description','Description','textarea'],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>`${r.side||''} · Qty ${r.quantity||1}` },
+  Timeline: { table:'timeline_events', singular:'event', fields:[
+    ['title','Event title','text',true],['event_date','Date','date'],['start_time','Start time','time'],['end_time','End time','time'],
+    ['location','Location','text'],['person_in_charge','Person in charge','select',['Ainur','Afiq','Both']],
+    ['status','Status','select',['Planned','Confirmed','Completed']],['description','Description','textarea'],['notes','Notes','textarea']
+  ], title:'title', subtitle:r=>`${r.event_date||'Date not set'} · ${r.start_time||''}` },
+  Inspiration: { table:'inspirations', singular:'inspiration', fields:[
+    ['title','Title','text',true],['category','Category','text'],['image_url','Image URL','url'],
+    ['description','Description','textarea'],['notes','Notes','textarea']
+  ], title:'title', subtitle:r=>r.category||'Inspiration' },
+  Documents: { table:'documents', singular:'document', fields:[
+    ['name','Document name','text',true],['category','Category','text'],['file_url','File URL','url'],
+    ['description','Description','textarea'],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>r.category||'Other document' },
+  'Gift wishlist': { table:'gifts', singular:'gift', fields:[
+    ['name','Gift name','text',true],['category','Category','text'],['product_url','Product link','url'],
+    ['image_url','Product image URL','url'],['price','Price (RM)','number'],['variation','Option / variation','text'],
+    ['status','Gift status','select',['Available','Reserved','Purchased','Received']],['reserved_by','Reserved by','select',['Ainur','Afiq','Both']],
+    ['description','Description','textarea'],['notes','Notes','textarea']
+  ], title:'name', subtitle:r=>`${r.category||'Gift'} · ${r.status||'Available'}` }
+};
+
+const money = n => new Intl.NumberFormat('en-MY',{style:'currency',currency:'MYR',maximumFractionDigits:2}).format(Number(n||0));
+const today = new Date();
+const dateLabel = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : 'Date not set';
+
+function App(){
+  const [authenticated,setAuthenticated] = useState(true);
+  const [password,setPassword] = useState('');
+  const [authError,setAuthError] = useState('');
+  const [page,setPage] = useState('Overview');
+  const [records,setRecords] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_demo_records')||'{}')}catch{return {}}});
+  const [wedding,setWedding] = useState(()=>{try{return {title:'The Wedding of Ainur & Afiq',bride_name:'Ainur',groom_name:'Afiq',wedding_date:'',venue:'',budget:0,theme:'Balairung Kasih',...JSON.parse(localStorage.getItem('twj_demo_wedding')||'{}')}}catch{return {title:'The Wedding of Ainur & Afiq',bride_name:'Ainur',groom_name:'Afiq',wedding_date:'',venue:'',budget:0,theme:'Balairung Kasih'}}});
+  const [editing,setEditing] = useState(null);
+  const [form,setForm] = useState({});
+  const [query,setQuery] = useState('');
+  const [busy,setBusy] = useState(false);
+  const [notice,setNotice] = useState('');
+  const [mobileNav,setMobileNav] = useState(false);
+  const [demo,setDemo] = useState(true);
+  const [hantaranSide,setHantaranSide] = useState('All');
+  const [customCategories,setCustomCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_hantaran_categories')||'[]')}catch{return []}});
+  const [checklistCategories,setChecklistCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_checklist_categories')||'[]')}catch{return []}});
+
+  // Temporary preview access: login will be restored after the dashboard is verified.
+  useEffect(()=>{ setAuthenticated(true); },[]);
+  useEffect(()=>{ if(authenticated && isConfigured && !demo) loadAll(); },[authenticated,demo]);
+  useEffect(()=>{ if(authenticated && isConfigured && !demo){const timer=setInterval(()=>loadAll(),25000);return ()=>clearInterval(timer);} },[authenticated,demo]);
+  useEffect(()=>{ if(demo){localStorage.setItem('twj_demo_records',JSON.stringify(records));localStorage.setItem('twj_demo_wedding',JSON.stringify(wedding));} },[records,wedding,demo]);
+  useEffect(()=>{localStorage.setItem('twj_hantaran_categories',JSON.stringify(customCategories));},[customCategories]);
+  useEffect(()=>{localStorage.setItem('twj_checklist_categories',JSON.stringify(checklistCategories));},[checklistCategories]);
+  async function loadAll(){
+    const tables=Object.values(configs).map(c=>c.table);
+    const token=sessionStorage.getItem('twj_token');
+    const results=await Promise.all(tables.map(table=>supabase.functions.invoke('wedding-data',{body:{token,action:'list',table}})));
+    const failed=results.find(r=>r.error||r.data?.error);
+    if(failed){setNotice(failed.data?.error||failed.error?.message||'Unable to load wedding data.');return;}
+    const next={}; results.forEach((r,i)=>{next[tables[i]]=r.data?.data||[];});
+    const w=await supabase.functions.invoke('wedding-data',{body:{token,action:'get-settings'}});
+    if(w.data?.data) setWedding(w.data.data);
+    setRecords(next);
+  }
+  async function login(e){
+    e.preventDefault(); setAuthError('');
+    if(!isConfigured){ if(password.trim()){setAuthenticated(true);setDemo(true);sessionStorage.setItem('twj_access','yes');}else setAuthError('Enter any text to preview the interface. Preview access is not secure.'); return; }
+    setBusy(true);
+    const {data,error}=await supabase.functions.invoke('wedding-access',{body:{password}});
+    setBusy(false);
+    if(error||!data?.token){setAuthError('Unable to verify access. Check your password and try again.');return;}
+    sessionStorage.setItem('twj_access','yes'); sessionStorage.setItem('twj_token',data.token); setAuthenticated(true);
+  }
+  function logout(){sessionStorage.removeItem('twj_access');sessionStorage.removeItem('twj_token');setAuthenticated(false);setPassword('');}
+  function openAdd(){setEditing('new');setForm({});}
+  function openEdit(row){setEditing(row.id);setForm({...row});}
+  async function saveRecord(e){
+    e.preventDefault(); const c=configs[page]; if(!c)return;
+    const payload={...form}; delete payload.id; delete payload.created_at; delete payload.updated_at;
+    if(demo){
+      const list=records[c.table]||[];
+      const item={...payload,id:editing==='new'?crypto.randomUUID():editing,created_at:new Date().toISOString()};
+      setRecords(p=>({...p,[c.table]:editing==='new'?[item,...list]:list.map(x=>x.id===editing?item:x)}));
+    } else {
+      setBusy(true);
+      const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:editing==='new'?'insert':'update',table:c.table,id:editing==='new'?undefined:editing,payload}});
+      setBusy(false); if(result.error||result.data?.error){setNotice(result.data?.error||result.error?.message||'Unable to save.');return;}
+      await loadAll();
+    }
+    setEditing(null);setForm({});setNotice(`${c.singular[0].toUpperCase()+c.singular.slice(1)} saved.`);setTimeout(()=>setNotice(''),2800);
+  }
+  async function removeRecord(id){
+    if(!confirm('Delete this record? This cannot be undone.'))return;
+    const c=configs[page];
+    if(demo)setRecords(p=>({...p,[c.table]:(p[c.table]||[]).filter(x=>x.id!==id)}));
+    else {const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:'delete',table:c.table,id}});if(result.error||result.data?.error){setNotice(result.data?.error||result.error?.message||'Unable to delete.');return;}await loadAll();}
+  }
+  async function saveSettings(e){
+    e.preventDefault();
+    if(demo){setNotice('Settings updated in this preview.');return;}
+    const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:'save-settings',payload:wedding}});
+    if(result.error||result.data?.error)setNotice(result.data?.error||result.error?.message||'Unable to save details.');else{setWedding(result.data.data);setNotice('Wedding details saved.');}
+  }
+  async function toggleTask(task){
+    const nextStatus = task.status === 'Completed' ? 'Not Started' : 'Completed';
+    if(demo){
+      setRecords(p=>({...p,tasks:(p.tasks||[]).map(t=>t.id===task.id?{...t,status:nextStatus}:t)}));
+      return;
+    }
+    const result = await supabase.functions.invoke('wedding-data',{body:{
+      token:sessionStorage.getItem('twj_token'),action:'update',table:'tasks',id:task.id,
+      payload:{status:nextStatus}
+    }});
+    if(result.error||result.data?.error){
+      setNotice(result.data?.error||result.error?.message||'Unable to update task.');
+      return;
+    }
+    await loadAll();
+  }
+  const all=(table)=>records[table]||[];
+  const tasks=all('tasks'), guests=all('guests'), expenses=all('expenses'), payments=all('payments');
+  const completed=tasks.filter(t=>t.status==='Completed').length;
+  const progress=tasks.length?Math.round(completed/tasks.length*100):0;
+  const actual=expenses.reduce((s,x)=>s+Number(x.actual_amount||0),0);
+  const deposits=expenses.reduce((s,x)=>s+Number(x.deposit_paid||0),0);
+  const balance=payments.length?payments.reduce((s,x)=>s+Math.max(0,Number(x.total_amount||0)-Number(x.amount_paid||0)),0):expenses.reduce((s,x)=>s+Math.max(0,Number(x.actual_amount||0)-Number(x.deposit_paid||0)),0);
+  const attending=guests.filter(g=>g.rsvp_status==='Attending').reduce((s,g)=>s+1+Number(g.plus_ones||0),0);
+  const pending=guests.filter(g=>!g.rsvp_status||g.rsvp_status==='Pending').length;
+  const days=wedding.wedding_date?Math.ceil((new Date(`${wedding.wedding_date}T00:00:00`)-today)/(1000*60*60*24)):null;
+  const filtered=useMemo(()=>{const c=configs[page];if(!c)return[];return all(c.table).filter(r=>JSON.stringify(r).toLowerCase().includes(query.toLowerCase()));},[records,page,query]);
+  const navTo=p=>{setPage(p);setQuery('');setEditing(null);setMobileNav(false);};
+
+  if(!authenticated) return <div className="gate"><div className="gate-card"><div className="monogram">A <span>&</span> A</div><div className="eyebrow">A PRIVATE WEDDING JOURNAL</div><h1>Every little detail,<br/><i>one beautiful story.</i></h1><p className="gate-copy">A shared space for Ainur & Afiq to plan the day that becomes a lifetime.</p><form onSubmit={login}><label>Workspace password</label><div className="password-wrap"><Lock size={17}/><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" autoFocus/></div>{authError&&<p className="error">{authError}</p>}<button className="primary full" disabled={busy}>{busy?<Loader2 className="spin"/>:'Enter our journal'} <ChevronRight size={17}/></button></form><div className="gate-foot"><Heart size={13}/> MADE FOR TWO, KEPT FOREVER</div></div></div>;
+
+  return <div className="app-shell">
+    <aside className={`sidebar ${mobileNav?'show':''}`}>
+      <div className="brand"><div className="brand-mark">A<span>&</span>A</div><div><b>The Wedding Journal</b><small>AINUR & AFIQ</small></div><button className="icon-btn close-nav" onClick={()=>setMobileNav(false)}><X/></button></div>
+      <div className="nav-caption">YOUR WEDDING SPACE</div>
+      <nav>{nav.map(([name,Icon])=><button key={name} className={`nav-item ${page===name?'active':''}`} onClick={()=>navTo(name)}><Icon size={17}/><span>{name}</span>{page===name&&<span className="nav-dot"/>}</button>)}</nav>
+      <div className="sidebar-bottom"><div className="couple-note"><Heart size={15}/><span>Planning a lifetime<br/><b>one detail at a time.</b></span></div><button className="nav-item logout" onClick={logout}><LogOut size={17}/>Lock journal</button></div>
+    </aside>
+    {mobileNav&&<div className="scrim" onClick={()=>setMobileNav(false)}/>}
+    <main className="main">
+      <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobileNav(true)}><Menu/></button><div className="crumb">THE WEDDING JOURNAL <span>/</span> {page.toUpperCase()}</div><div className="top-actions"><span className="saved"><span/> {demo?'Preview mode':'Connected'}</span><button className="avatar" title="Ainur & Afiq">A<span>&</span>A</button></div></header>
+      <div className="content">
+        {notice&&<div className="toast">{notice}<button onClick={()=>setNotice('')}><X size={14}/></button></div>}
+        {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
+        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask}/>:null}
+        {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask}/>:null}
+        {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme'],['budget','Estimated total budget (RM)','number']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
+      </div>
+      <footer className="footer">MADE WITH CARE <Heart size={12}/> FOR AINUR & AFIQ <span>·</span> THE WEDDING JOURNAL</footer>
+    </main>
+    {editing!==null&&configs[page]&&<div className="modal-backdrop" onClick={()=>setEditing(null)}><form className="edit-modal" onSubmit={saveRecord} onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">{editing==='new'?'ADD TO YOUR JOURNAL':'UPDATE YOUR JOURNAL'}</span><h2>{editing==='new'?'Add '+configs[page].singular:'Edit '+configs[page].singular}</h2></div><button type="button" className="icon-btn" onClick={()=>setEditing(null)}><X/></button></div><div className="form-grid">{configs[page].fields.map(([key,label,type,extra])=><Field key={key} field={key} label={label} type={type} extra={extra} value={form[key]??''} onChange={v=>setForm(p=>({...p,[key]:v}))} customCategories={customCategories} onAddCategory={name=>setCustomCategories(p=>p.includes(name)?p:[...p,name])} checklistCategories={checklistCategories} onAddChecklistCategory={name=>setChecklistCategories(p=>p.includes(name)?p:[...p,name])}/>)}</div><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setEditing(null)}>Cancel</button><button className="primary" disabled={busy}>{busy?'Saving…':'Save '+configs[page].singular}</button></div></form></div>}
+  </div>
+}
+
+function Field({field,label,type,extra,value,onChange,customCategories=[],onAddCategory=()=>{},checklistCategories=[],onAddChecklistCategory=()=>{}}){
+  if(type==='checklist-category'){const defaults=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];const options=[...defaults,...checklistCategories.filter(x=>!defaults.includes(x))];return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{options.map(x=><option key={x} value={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>{const name=window.prompt('Add a checklist category');if(name?.trim()){onAddChecklistCategory(name.trim());onChange(name.trim())}}}>+ Add category</button></div></label>;}
+  if(type==='category'){const defaults=['Accessories','Beauty & skincare','Clothing','Desserts & food','Electronics','Flowers','Personalised gifts','Prayer items','Shoes & bags','Sweets','Others'];return <label>{label}<div className="category-field"><select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select category…</option>{[...defaults,...customCategories.filter(x=>!defaults.includes(x))].map(x=><option key={x}>{x}</option>)}</select><button type="button" className="add-category" onClick={()=>{const name=window.prompt('New category name');if(name?.trim()){onAddCategory(name.trim());onChange(name.trim())}}}>+ Add Category</button></div></label>;}
+  if(type==='textarea')return <label className="wide-field">{label}<textarea value={value} onChange={e=>onChange(e.target.value)} rows="3"/></label>;
+  if(type==='select')return <label>{label}<select value={value} onChange={e=>onChange(e.target.value)}><option value="">Select…</option>{extra.map(x=><option key={x}>{x}</option>)}</select></label>;
+  return <label>{label}<input type={type||'text'} required={Boolean(extra===true)} value={value} onChange={e=>onChange(type==='number'?(e.target.value===''?'':Number(e.target.value)):e.target.value)}/></label>;
+}
+
+function PageHeading({kicker,title,desc,action}){return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
+function Dashboard({wedding,days,progress,tasks,expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
+  const nextTasks=tasks.filter(t=>t.status!=='Completed').slice(0,4);
+  const upcomingPayments=payments.filter(p=>Number(p.total_amount||0)>Number(p.amount_paid||0)).sort((a,b)=>(a.due_date||'9999').localeCompare(b.due_date||'9999')).slice(0,4);
+  const planned=expenses.reduce((s,x)=>s+Number(x.planned_amount||0),0);
+  return <section>
+    <div className="welcome"><div><div className="eyebrow">A LITTLE HELLO, YOU TWO</div><h1>{wedding.title||'The Wedding of Ainur & Afiq'}</h1><p>Your story is taking shape, one thoughtful detail at a time.</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
+    <div className="hero-grid"><div className="countdown-card"><div className="eyebrow light">COUNTING DOWN TO FOREVER</div><div className="count-number">{days===null?'—':Math.max(0,days)}</div><div className="count-label">{days===null?'SET YOUR WEDDING DATE':'DAYS TO GO'}</div><div className="count-bottom"><span>{wedding.wedding_date?new Date(`${wedding.wedding_date}T00:00:00`).toLocaleDateString('en-MY',{day:'numeric',month:'long',year:'numeric'}):'Your date is waiting to be written'}</span><Heart size={16}/></div></div>
+      <div className="progress-card"><div className="card-top"><div><div className="eyebrow">THE BIG PICTURE</div><h3>Our planning progress</h3></div><span className="progress-pct">{progress}%</span></div><div className="progress-track"><div style={{width:`${progress}%`}}/></div><div className="progress-stats"><span><b>{tasks.filter(t=>t.status==='Completed').length}</b> completed</span><span><b>{tasks.filter(t=>t.status!=='Completed').length}</b> to go</span></div><button className="text-link" onClick={()=>onGo('Checklist')}>View checklist <ArrowUpRight size={15}/></button></div></div>
+    <div className="section-label"><span>YOUR WEDDING AT A GLANCE</span><i/></div>
+    <div className="stat-grid"><Stat icon={Wallet} label="Actual expenses" value={money(actual)} hint={`${money(deposits)} deposits paid`}/><Stat icon={CircleDollarSign} label="Remaining payments" value={money(balance)} hint={`${money(planned)} planned so far`}/><Stat icon={Users} label="Confirmed attendance" value={attending} hint={`${pending} RSVPs pending`}/><Stat icon={CheckSquare} label="Tasks in progress" value={tasks.filter(t=>t.status==='In Progress').length} hint={`${tasks.length} total tasks`}/></div>
+    <div className="lower-grid"><div className="panel"><div className="panel-heading"><div><div className="eyebrow">NEXT ON THE LIST</div><h3>Little things to do</h3></div><button className="subtle-link" onClick={()=>onGo('Checklist')}>See all <ChevronRight size={15}/></button></div>{nextTasks.length?nextTasks.map(t=><div className="task-row" key={t.id}><label className="task-check"><input type="checkbox" checked={t.status==='Completed'} onChange={()=>onToggleTask(t)} aria-label={`Mark ${t.title} complete`}/><span className="task-checkmark"><Check size={13}/></span></label><div className="task-row-copy"><b>{t.title}</b><small>{t.category||'Uncategorised'} · {t.assigned_to||'Both'} · {t.due_date?dateLabel(t.due_date):'No deadline'}</small>{t.notes&&<small className="task-remark">{t.notes}</small>}</div></div>):<EmptyMini text="Your next little steps will appear here."/>}</div>
+      <div className="panel payment-panel"><div className="panel-heading"><div><div className="eyebrow">KEEP AN EYE ON</div><h3>Upcoming payments</h3></div><button className="subtle-link" onClick={()=>onGo('Payments')}>See all <ChevronRight size={15}/></button></div>{upcomingPayments.length?upcomingPayments.map(p=><div className="payment-row" key={p.id}><div><b>{p.title}</b><small>{p.vendor||'Payment'} · {p.due_date?dateLabel(p.due_date):'No due date'}</small></div><strong>{money(Math.max(0,Number(p.total_amount||0)-Number(p.amount_paid||0)))}</strong></div>):<EmptyMini text="No outstanding payments yet."/>}</div></div><div className="lower-grid note-lower"><div className="panel note-panel"><div className="eyebrow">A NOTE TO REMEMBER</div><div className="quote-mark">“</div><h3>It's not just a day.<br/><i>It's the beginning.</i></h3><p>Keep the planning gentle. The best details are the ones that feel like you.</p><div className="note-sign">WITH LOVE, YOUR JOURNAL <Heart size={13}/></div></div></div>
+  </section>
+}
+function Stat({icon:Icon,label,value,hint}){return <div className="stat-card"><div className="stat-icon"><Icon size={18}/></div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-hint">{hint}</div></div>}
+function EmptyMini({text}){return <div className="empty-mini">{text}</div>}
+function ModulePage({page,config,rows,query,setQuery,onAdd,onEdit,onDelete,hantaranSide,setHantaranSide,onToggleTask}){
+  const descriptions={Checklist:'All the little steps that bring the big day together.',Budget:'Keep every ringgit in view, from first quote to final payment.',Guests:'A thoughtful list of everyone you want by your side.',Vendors:'The people helping make your day happen.',Payments:'Deposits, instalments and the final little balances.',Hantaran:'Every tray, detail and finishing touch, in one place.',Timeline:'Give every moment of the day its own place.',Inspiration:'Collect the colours, textures and ideas that feel like you.',Documents:'Keep important wedding paperwork close at hand.','Gift wishlist':'A little registry of things you would both love.'};
+  const total=rows.length;
+  const displayedRows=page==='Hantaran'&&hantaranSide!=='All'?rows.filter(r=>r.side===hantaranSide):rows;
+  const sideTotal=side=>rows.filter(r=>r.side===side).reduce((sum,r)=>sum+Number(r.quantity||1)*Number(r.unit_price||0),0);
+  return <section><PageHeading kicker="YOUR WEDDING, YOUR WAY" title={page} desc={descriptions[page]} action={<button className="primary" onClick={onAdd}><Plus size={17}/> Add {config.singular}</button>}/>
+    {page==='Hantaran'&&<div className="hantaran-summary"><div className="hantaran-tabs">{['All','Pihak Lelaki','Pihak Perempuan'].map(side=><button key={side} className={hantaranSide===side?'selected':''} onClick={()=>setHantaranSide(side)}>{side}</button>)}</div><div className="hantaran-totals"><div><small>Total Pihak Lelaki</small><b>{money(sideTotal('Pihak Lelaki'))}</b></div><div><small>Total Pihak Perempuan</small><b>{money(sideTotal('Pihak Perempuan'))}</b></div><div><small>Combined Total</small><b>{money(sideTotal('Pihak Lelaki')+sideTotal('Pihak Perempuan'))}</b></div></div></div>}<div className="module-toolbar"><div className="searchbox"><Search size={16}/><input placeholder={`Search ${page.toLowerCase()}…`} value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{total} {total===1?'record':'records'}</span></div>
+    {displayedRows.length===0?<div className="empty-state"><div className="empty-icon"><Flower2 size={28}/></div><h3>Nothing here just yet</h3><p>Your {config.singular} details will live here. Start with one small step.</p><button className="secondary" onClick={onAdd}><Plus size={16}/> Add your first {config.singular}</button></div>:
+    page==='Checklist'?<div className="checklist-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="checklist-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category&&r.status==='Completed').length}/{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} done</span></div><div className="record-list">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="record-card" key={row.id}><div className="record-main"><label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label><div className="record-copy"><b className={row.status==='Completed'?'task-done':''}>{row.title||'Untitled'}</b><span>By {row.assigned_to||'Both'}{row.due_date?` · Due ${dateLabel(row.due_date)}`:''}</span>{row.notes&&<small className="record-remark">{row.notes}</small>}</div></div><div className="record-meta"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div></section>)}</div>:<div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'||page==='Payments'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Inspiration'?<Images/>:page==='Documents'?<FileText/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
+  </section>
+}
+export default App;
