@@ -145,3 +145,44 @@ body,.main{color:#3f302c}
 .inline-category-add .primary{padding:9px 15px;white-space:nowrap}
 .category-progress-row>small{white-space:nowrap}
 @media(max-width:760px){.inline-category-add{gap:7px}.inline-category-add input{font-size:12px;padding:10px}.inline-category-add .primary{padding:10px 12px}}
+
+/* Budget module: English Garden Romance */
+.budget-overview{display:grid;gap:14px;margin:0 0 20px}
+.budget-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.budget-summary-card{min-width:0;padding:15px 14px;background:var(--paper,#fffefa);border:1px solid var(--line,#e7dfd1);border-radius:13px;box-shadow:0 3px 12px rgba(92,69,58,.045)}
+.budget-summary-card small{display:block;color:#66564d;font-size:10px;font-weight:600;line-height:1.4;min-height:28px}
+.budget-summary-card b{display:block;color:#49372f;font:600 20px 'Cormorant Garamond',serif;margin:5px 0;overflow-wrap:anywhere}
+.budget-summary-card span{display:block;color:#79685e;font-size:9px;line-height:1.45}
+.budget-summary-accent{background:#f1eee6;border-color:#d9d4c2}
+.budget-limit-panel,.budget-category-panel{background:var(--paper,#fffefa);border:1px solid var(--line,#e7dfd1);border-radius:13px;padding:16px 18px;box-shadow:0 3px 12px rgba(92,69,58,.04)}
+.budget-limit-panel>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#5b4a41;font-size:11px}
+.budget-limit-panel>div:first-child b{font:600 19px 'Cormorant Garamond',serif;color:#4b392f}
+.budget-limit-panel>div:first-child b.over-budget{color:#a45f58}
+.budget-limit-track,.budget-category-bar{height:8px;border-radius:99px;background:#eee9df;overflow:hidden}
+.budget-limit-track{margin:11px 0 7px}
+.budget-limit-track span,.budget-category-bar span{display:block;height:100%;border-radius:99px;background:#89977e}
+.budget-limit-panel>small{font-size:9px;color:#74665d}
+.budget-category-panel .panel-heading{margin-bottom:12px}
+.budget-category-panel .panel-heading h3{font:22px 'Cormorant Garamond',serif;color:#49372f}
+.budget-category-panel .panel-heading>span{font-size:10px;color:#75665d}
+.budget-category-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(80px,1.3fr) auto;gap:13px;align-items:center;padding:10px 0;border-top:1px solid #eee9e1}
+.budget-category-row>div:first-child b{display:block;color:#4d3c33;font-size:11px;font-weight:600}
+.budget-category-row>div:first-child small{display:block;color:#77685e;font-size:9px;margin-top:3px}
+.budget-category-row strong{font:600 15px 'Cormorant Garamond',serif;color:#49372f;white-space:nowrap}
+.budget-category-bar{height:7px}
+.budget-category-bar span{background:#b88f88}
+.budget-empty-note{font-size:11px;color:#75665d;padding:9px 0;margin:0}
+.budget-record-list{display:grid;gap:10px}
+.budget-record-card{position:relative;padding:15px 16px 12px;background:var(--paper,#fffefa);border:1px solid var(--line,#e7dfd1);border-radius:13px;box-shadow:0 3px 12px rgba(92,69,58,.04)}
+.budget-record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.budget-category-label{display:inline-block;color:#65765e;background:#edf0e7;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:600}
+.budget-record-top h3{font:600 18px 'Cormorant Garamond',serif;color:#49372f;margin:7px 0 3px}
+.budget-record-top p{font-size:10px;color:#74645b;margin:0}
+.budget-record-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #eee9e1}
+.budget-record-values small{display:block;color:#75665d;font-size:9px;margin-bottom:4px}
+.budget-record-values b{display:block;color:#49372f;font-size:11px;font-weight:650;overflow-wrap:anywhere}
+.budget-record-note{font-size:10px;line-height:1.5;color:#6e5d54;background:#f7f3ed;border-radius:7px;padding:8px 10px;margin:10px 0 0}
+.budget-record-actions{display:flex;justify-content:flex-end;margin-top:5px}
+.pill.not-priced{background:#f1eee8;color:#75665d}
+@media(max-width:900px){.budget-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.budget-summary-card{padding:12px}.budget-summary-card b{font-size:18px}.budget-category-row{grid-template-columns:minmax(90px,1fr) minmax(65px,1fr) auto;gap:8px}.budget-record-values{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.budget-record-top{gap:8px}.budget-record-top h3{font-size:17px}.budget-record-card{padding:13px}.budget-record-top .pill{font-size:8px}}
