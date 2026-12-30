@@ -241,3 +241,7 @@ body,.main{color:#3f302c}
 .guest-pax-count{margin-left:auto;color:#596c55;font:600 22px 'Cormorant Garamond',serif;white-space:nowrap}
 .guest-pax-count small{font:600 10px Inter,sans-serif;color:#76685e}
 @media(max-width:760px){.guest-summary-grid-simple,.guest-card-grid-simple{grid-template-columns:1fr}}
+
+/* Guest List category grouping */
+.guest-category-groups{display:grid;gap:22px;margin-top:8px}.guest-category-group{min-width:0}.guest-category-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;border-bottom:1px solid var(--line,#e7dfd1);margin-bottom:12px}.guest-category-heading h3{margin:0;color:var(--ink,#49372f);font:600 20px 'Cormorant Garamond',serif}.guest-category-heading span{color:var(--muted,#76685e);font-size:11px;text-align:right}.guest-card-simple .guest-card-name span{font-size:11px}
+@media(max-width:760px){.guest-category-heading{align-items:flex-start;flex-direction:column;gap:4px}.guest-category-heading span{text-align:left}}
