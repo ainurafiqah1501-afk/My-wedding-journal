@@ -2646,3 +2646,138 @@ button{line-height:1.35}
 .vendor-card-title h3,.confirm-modal h2,.empty-state h3,.modal-head h2{font-family:var(--font-display);line-height:1.2}
 .vendor-phone,.vendor-notes,.vendor-shortcuts a,.vendor-shortcuts button,.vendor-expense-toggle,.task-row small{font-family:var(--font-ui);line-height:1.45}
 @media(max-width:600px){:root{--type-body:.84rem;--type-meta:.75rem;--type-label:.6875rem}.page-heading{margin-bottom:22px}.content{line-height:1.45}}
+
+/* ==========================================================
+   THE WEDDING JOURNAL | APPROVED TYPOGRAPHY SYSTEM
+   Shared hierarchy for every tab, desktop and mobile.
+   Display: Cormorant Garamond. UI/body: Manrope.
+   ========================================================== */
+:root {
+  --wj-font-display: 'Cormorant Garamond', Georgia, serif;
+  --wj-font-body: 'Manrope', Arial, sans-serif;
+  --wj-size-page: 42px;
+  --wj-size-section: 28px;
+  --wj-size-card: 19px;
+  --wj-size-body: 14px;
+  --wj-size-meta: 12px;
+  --wj-size-number: 30px;
+}
+
+/* One readable body face across all tabs and controls. */
+body, #root, .app-shell, .content,
+button, input, textarea, select, option {
+  font-family: var(--wj-font-body) !important;
+}
+.content {
+  font-size: var(--wj-size-body);
+  line-height: 1.55;
+}
+
+/* Page titles */
+.welcome h1, .page-heading h1, .content > h1,
+.page-title, .guest-page-title {
+  font-family: var(--wj-font-display) !important;
+  font-size: var(--wj-size-page) !important;
+  font-weight: 500 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+}
+.welcome p, .page-heading p, .page-description,
+.content > .page-intro, .guest-list-heading p {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-body) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Section and card headings */
+.content h2, .panel-heading h3, .card-top h3,
+.budget-category-panel h2, .guest-list-heading h2,
+.checklist-full-heading h2, .checklist-dashboard-heading h2,
+.dashboard-todo-title, .dashboard-section h2 {
+  font-family: var(--wj-font-display) !important;
+  font-size: var(--wj-size-section) !important;
+  font-weight: 500 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.01em !important;
+}
+.content h3, .budget-expense-group-heading,
+.checklist-category-title, .vendor-card-title h3,
+.hantaran-simple-heading h3, .gift-wishlist-body h3 {
+  font-family: var(--wj-font-display) !important;
+  font-size: var(--wj-size-card) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+}
+
+/* Descriptions and supporting copy: identical rhythm throughout. */
+.content p, .content li, .content label,
+.budget-empty-note, .budget-record-note,
+.guest-card-name span, .guest-card-meta, .guest-notes,
+.vendor-phone, .vendor-notes, .task-row small,
+.dashboard-task-copy small, .checklist-task-copy small,
+.hantaran-empty-side, .gift-wishlist-body p {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-body) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Labels, metadata and captions. */
+.eyebrow, .section-label, .nav-caption,
+.stat-label, .stat-hint, .progress-stats,
+.record-copy span, .record-meta, .pill,
+.budget-summary-card small, .budget-record-values small,
+.dashboard-overall-labels, .dashboard-task-date,
+.checklist-category-count, .checklist-dashboard-labels,
+.guest-record-count, .form-hint {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-meta) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+/* Main figures and prices share a consistent display treatment. */
+.stat-value, .count-number, .progress-pct,
+.budget-summary-card b, .checklist-dashboard-stat-number,
+.dashboard-stat-number, .dashboard-countdown-number {
+  font-family: var(--wj-font-display) !important;
+  font-size: var(--wj-size-number) !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.budget-record-values b, .budget-category-top,
+.budget-category-metrics, .guest-card-name h3,
+.guest-card-simple .guest-card-name h3,
+.guest-card-row, .vendor-card-title,
+.checklist-task-copy b, .dashboard-task-copy b {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-body) !important;
+  line-height: 1.45 !important;
+}
+
+/* Forms and actions remain clean and consistent. */
+button, .primary, .secondary, .text-link, .subtle-link,
+.journal-link-button, .nav-item, .form-grid input,
+.form-grid select, .form-grid textarea, .searchbox input {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-body) !important;
+  line-height: 1.4 !important;
+}
+input::placeholder, textarea::placeholder {
+  font-family: var(--wj-font-body) !important;
+  font-size: var(--wj-size-body) !important;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --wj-size-page: 38px;
+    --wj-size-section: 25px;
+    --wj-size-card: 18px;
+    --wj-size-body: 14px;
+    --wj-size-meta: 12px;
+    --wj-size-number: 29px;
+  }
+}
