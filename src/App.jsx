@@ -103,6 +103,74 @@ function App(){
     localStorage.setItem('twj_starter_pack_v1','yes');
   },[]);
 
+  // Rich, realistic-looking sample content for the design review. All entries are
+  // clearly marked as preview data and stored only in this browser's demo state.
+  useEffect(()=>{
+    if(localStorage.getItem('twj_realistic_preview_v1')) return;
+    const id=(prefix,n)=>`${prefix}-demo-${n}`;
+    const demoGuests=[
+      ['Ayah & Mak Groom','Family Belah Ayah Groom',2],['Pak Long sekeluarga','Family Belah Ayah Groom',5],['Mak Long sekeluarga','Family Belah Ayah Groom',4],['Tok & Wan','Family Belah Ayah Groom',2],
+      ['Ayah & Mak Bride','Family Belah Ibu Bride',2],['Pak Ngah sekeluarga','Family Belah Ibu Bride',6],['Mak Su sekeluarga','Family Belah Ibu Bride',5],['Sepupu-sepupu','Family Belah Ibu Bride',8],
+      ['Keluarga Afiq','Family Belah Ibu Groom',7],['Keluarga sebelah ayah Afiq','Family Belah Ayah Groom',6],
+      ['Kawan universiti Ainur','Friends Bride',12],['Kawan kerja Ainur','Colleagues Bride',8],['Kawan Afiq','Friends Groom',10],['Rakan sekerja Afiq','Colleagues Groom',7],
+      ['Jiran & kenalan keluarga','Others',10],['VIP / jemputan khas','Others',4]
+    ].map(([name,category,estimated_pax],i)=>({id:id('guest',i+1),name,category,estimated_pax,created_at:new Date().toISOString()}));
+    const demoVendors=[
+      ['Seri Anggun Bridal','Attire & Bridal',1850,'0123456701','Akad and reception outfits, fitting completed.'],
+      ['Mawar Makeup Studio','Makeup Artist',950,'0123456702','Makeup trial completed. Final look confirmed.'],
+      ['Laman Seri Events','Venue & Decor',6800,'0123456703','Hall booking confirmed. Deposit paid.'],
+      ['Dapur Bonda Catering','Catering',12500,'0123456704','Menu tasting completed. Estimated 500 pax.'],
+      ['Lensa Kita Photography','Photography & Videography',2800,'0123456705','Package booked. Shot list shared.'],
+      ['Manis Beradab Pelamin','Decor & Pelamin',3200,'0123456706','Theme: ivory, burgundy and antique gold.'],
+      ['KadKita Studio','Invitation & Printing',380,'0123456707','Digital invitation approved; welcome signage pending.'],
+      ['Hantaran by Nura','Hantaran',650,'0123456708','Tray styling and delivery arranged.'],
+      ['Seri Wangi Doorgift','Door Gifts',1250,'0123456709','Sample approved. Production in progress.'],
+      ['Afiq Transport','Transport',450,'0123456710','Family transport schedule drafted.']
+    ].map(([name,category,agreed_price,phone,notes],i)=>({id:id('vendor',i+1),name,category,agreed_price,phone,website:'',notes,expense_id:null,created_at:new Date().toISOString()}));
+    const demoExpenses=[
+      ['Venue booking deposit','Venue & Decor','Laman Seri Events',6800,2000],['Catering booking deposit','Catering','Dapur Bonda Catering',12500,2500],['Photographer deposit','Photography & Videography','Lensa Kita Photography',2800,800],['Bridal package','Attire & Bridal','Seri Anggun Bridal',1850,500],['Makeup artist','Makeup Artist','Mawar Makeup Studio',950,300],['Pelamin deposit','Decor & Pelamin','Manis Beradab Pelamin',3200,1000],['Digital invitation & signage','Invitation & Printing','KadKita Studio',380,380],['Hantaran trays','Hantaran','Hantaran by Nura',650,250],['Doorgift sample','Door Gifts','Seri Wangi Doorgift',1250,250],['Family transport','Transport','Afiq Transport',450,0]
+    ].map(([name,category,vendor,actual_amount,deposit_paid],i)=>({id:id('expense',i+1),name,category,vendor,actual_amount,deposit_paid,payment_due:'2027-02-15',notes:'DEMO PREVIEW · Sample planning record',created_at:new Date().toISOString()}));
+    const demoTimeline=[
+      ['Book reception venue','Pre-Wedding','Venue & Setup','2026-11-15','Completed'],['Complete marriage course','Pre-Wedding','Documents & Nikah','2026-12-05','Completed'],['Confirm bridal package','Pre-Wedding','Attire & Beauty','2026-12-12','Completed'],['Book photographer','Pre-Wedding','Photography & Media','2026-12-18','Completed'],['Send digital invitations','Pre-Wedding','Guests & Invitations','2027-01-10','Completed'],['Finalise guest estimate','Pre-Wedding','Guests & Invitations','2027-01-20','Ongoing'],['Final outfit fitting','Pre-Wedding','Attire & Beauty','2027-02-06','Planned'],['Final caterer headcount','Pre-Wedding','Food & Catering','2027-02-12','Planned'],['Akad nikah','Wedding Day','Akad Nikah','2027-03-20','Planned'],['Wedding reception','Wedding Day','Reception','2027-03-21','Planned'],['Collect wedding photos and video','Post-Wedding','Post-Wedding','2027-04-25','Planned']
+    ].map(([title,phase,category,event_date,status],i)=>({id:id('event',i+1),title,phase,category,event_date,start_time:i===8?'09:00':i===9?'12:00':'10:00',end_time:'',location:'Laman Seri Events',person_in_charge:'Both',status,description:'DEMO PREVIEW · Sample wedding plan',created_at:new Date().toISOString()}));
+    const demoHantaran=[['Sejadah premium',180,'Pihak Lelaki'],['Al-Quran & rehal',160,'Pihak Lelaki'],['Perfume',350,'Pihak Lelaki'],['Jam tangan',850,'Pihak Lelaki'],[' kasut / aksesori',220,'Pihak Perempuan'],['Telekung',190,'Pihak Perempuan'],['Dulang manisan',120,'Pihak Perempuan'],['Skincare set',280,'Pihak Perempuan']].map(([name,amount,side],i)=>({id:id('hantaran',i+1),name,amount,side,product_url:'',created_at:new Date().toISOString()}));
+    const demoGifts=[['Air fryer',299],['Dinner set',180],['Bedding set',220],['Voucher home appliance',300],['Prayer mat set',120]].map(([name,price],i)=>({id:id('gift',i+1),name,price,notes:'DEMO PREVIEW · Gift wishlist idea',product_url:'',created_at:new Date().toISOString()}));
+    setRecords(prev=>{
+      const existingTasks=prev.tasks||[];
+      const taskUpdates={
+        'Decide wedding concept and overall theme':['Completed','2026-10-20'],
+        'Confirm akad nikah and reception dates':['Completed','2026-11-01'],
+        'Set overall wedding budget':['Completed','2026-11-03'],
+        'Create vendor shortlist':['Completed','2026-11-08'],
+        'Confirm venue booking and deposit':['Completed','2026-11-15'],
+        'Book makeup artist':['Completed','2026-12-12'],
+        'Confirm photography package':['Completed','2026-12-18'],
+        'Design digital invitation':['Completed','2026-12-28'],
+        'Prepare invitation wording':['Completed','2026-12-26'],
+        'Finalise guest groups and estimated pax':['Completed','2027-01-05'],
+        'Attend first outfit fitting':['Completed','2026-12-20'],
+        'Attend food tasting':['Completed','2026-12-22'],
+        'Confirm venue booking and deposit':['Completed','2026-11-15'],
+        'Check parking, toilets and prayer space':['Completed','2026-11-18'],
+        'Prepare invitation wording':['Completed','2026-12-26'],
+        'Finalise guest groups and estimated pax':['Completed','2027-01-05'],
+        'Confirm final pax with caterer':['Not Started','2027-02-12'],
+        'Attend final outfit fitting':['Not Started','2027-02-06'],
+        'Prepare a wedding-day contact list':['Not Started','2027-03-10'],
+        'Confirm akad ceremony flow':['Not Started','2027-03-12'],
+        'Confirm reception programme and emcee script':['Not Started','2027-03-13'],
+        'Prepare rings, mas kahwin and documents':['Not Started','2027-03-16'],
+        'Pack wedding-day outfits and accessories':['Not Started','2027-03-18']
+      };
+      const tasks=existingTasks.map(t=>taskUpdates[t.title]?{...t,status:taskUpdates[t.title][0],due_date:taskUpdates[t.title][1],notes:t.notes||'DEMO PREVIEW · Sample completed task'}:t);
+      const addMissing=(current,seed)=>{const keys=new Set(current.map(x=>String(x.name||x.title||'').toLowerCase()));return [...current,...seed.filter(x=>!keys.has(String(x.name||x.title||'').toLowerCase()))]};
+      const expenses=addMissing(prev.expenses||[],demoExpenses).map(e=>{const match=demoVendors.find(v=>v.name===e.vendor);return match?{...e,vendor_id:match.id}:e;});
+      const vendors=addMissing(prev.vendors||[],demoVendors).map(v=>{const match=expenses.find(e=>e.vendor===v.name);return match?{...v,expense_id:match.id}:v;});
+      return {...prev,tasks,guests:addMissing(prev.guests||[],demoGuests),vendors,expenses,timeline_events:addMissing(prev.timeline_events||[],demoTimeline),hantaran_items:addMissing(prev.hantaran_items||[],demoHantaran),gifts:addMissing(prev.gifts||[],demoGifts)};
+    });
+    localStorage.setItem('twj_realistic_preview_v1','yes');
+  },[]);
+
   async function loadAll(){
     const tables=Object.values(configs).map(c=>c.table);
     const token=sessionStorage.getItem('twj_token');
