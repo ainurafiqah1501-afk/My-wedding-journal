@@ -422,3 +422,31 @@ body,.main{color:#3f302c}
 .timeline-state-unscheduled .timeline-event-body small{color:#81786C!important}
 .timeline-state-upcoming .timeline-dot,
 .timeline-state-unscheduled .timeline-dot{background:#B9B1A2!important;box-shadow:0 0 0 1px #DED6C9!important}
+
+/* Refined compact typography and aligned actions */
+.timeline-event-body b{font-size:14px!important;font-weight:600!important;line-height:1.4}
+.timeline-event-person-row,.checklist-person-row{display:flex;align-items:center;gap:8px;min-width:0}
+.timeline-event-person-row>span,.checklist-person-row>span{font-size:11px;color:var(--muted,#81786c);line-height:1.4}
+.timeline-event-person-row .timeline-event-actions,.checklist-person-row .record-meta{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px}
+.timeline-event-person-row .icon-btn,.checklist-person-row .icon-btn{width:27px;height:27px;min-width:27px;padding:5px}
+.timeline-event-bottom{display:none!important}
+.checklist-person-row{width:100%}
+.checklist-person-row .record-meta{color:#665c54}
+.hantaran-simple-heading h3{font-family:var(--font-heading,'Cormorant Garamond',Georgia,serif)!important;font-size:1.2rem!important;font-weight:500!important;letter-spacing:0!important}
+.hantaran-simple-heading strong{font-size:1rem!important;font-weight:550!important;color:var(--ink,#49372f)}
+.hantaran-simple-row{grid-template-columns:minmax(0,1fr) auto!important;gap:10px;padding:12px 0!important}
+.hantaran-simple-row>div:first-child{gap:5px}
+.hantaran-simple-row>div:first-child>b{font-size:.94rem;font-weight:500;color:var(--ink,#49372f)}
+.hantaran-simple-row>strong{font-size:.94rem;font-weight:500;color:var(--ink,#49372f)}
+.hantaran-side-actions{display:flex;align-items:center;justify-content:flex-end;gap:18px;border-top:1px solid var(--line,#e8e1d9);margin-top:8px;padding-top:10px}
+.hantaran-side-actions button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;color:var(--muted,#81786c);font:500 .78rem Inter,sans-serif;cursor:pointer}
+.hantaran-side-actions button.danger-text,.hantaran-manage-item .danger-text{color:#9b625b}
+.hantaran-manage-modal{width:min(100%,460px);max-height:min(82vh,680px);overflow:auto;background:var(--surface,#fffefa);border:1px solid var(--line,#e8e1d9);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(40,32,24,.18)}
+.hantaran-manage-modal .modal-head p{margin:5px 0 0;color:var(--muted,#81786c);font-size:.86rem}
+.hantaran-manage-items{display:grid;gap:8px;margin:16px 0}
+.hantaran-manage-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--line,#e8e1d9);border-radius:11px;background:#FBF8F1;color:var(--ink,#49372f);text-align:left;cursor:pointer}
+.hantaran-manage-item>span:first-child{display:grid;gap:3px}
+.hantaran-manage-item b{font-size:.9rem;font-weight:550}
+.hantaran-manage-item small{font-size:.78rem;color:var(--muted,#81786c)}
+.hantaran-manage-item>span:last-child{font-size:.78rem;color:var(--forest,#52634e);white-space:nowrap}
+@media(max-width:560px){.timeline-event-body b{font-size:14px!important}.timeline-event-person-row .icon-btn,.checklist-person-row .icon-btn{width:25px;height:25px;min-width:25px}.hantaran-simple-side{padding:15px}.hantaran-manage-modal{padding:16px}}
