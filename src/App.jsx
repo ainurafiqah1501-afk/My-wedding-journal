@@ -306,7 +306,7 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
   const countdown=days===null?null:Math.max(0,days);
   const pct=tasks.length?Math.round(completed/tasks.length*100):0;
   const quick=[['Checklist',CheckSquare],['Budget',Wallet],['Guest List',Users],['Hantaran',Gift]];
-  return <section className="journal-dashboard dashboard-v2">
+  return <section id="wj-dashboard-v3" className="journal-dashboard dashboard-v2">
     <div className="welcome dashboard-welcome"><div><div className="eyebrow">THE WEDDING JOURNAL</div><h1>Dashboard</h1><p>Ainur & Afiq · Our wedding journey ♡</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
     <div className="wedding-banner dashboard-wedding-banner"><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
     <div className="dashboard-section"><div className="dashboard-section-heading"><h2>Our Progress</h2><span>{pct}% complete</span></div>

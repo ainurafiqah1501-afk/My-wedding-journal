@@ -952,3 +952,277 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
   .dashboard-v2 .dashboard-checklist-progress .panel-heading h3 { font-size:23px!important; }
   .dashboard-v2 .dashboard-budget-total { align-items:flex-start!important; }
 }
+
+
+/* WJ DASHBOARD V3: one scoped source of truth for dashboard layout. */
+#wj-dashboard-v3 { width:100%; min-width:0; }
+
+/* Countdown banner: the global wedding-banner is a flex row. Stack its content here. */
+#wj-dashboard-v3 .dashboard-wedding-banner {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:24px 26px!important;
+  overflow:hidden!important;
+  background:#382C28!important;
+  border:1px solid #C49A42!important;
+  border-radius:18px!important;
+  color:#FFF8E8!important;
+}
+#wj-dashboard-v3 .dashboard-banner-top {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:12px!important; color:#C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-wedding-banner h2 {
+  display:block!important; margin:15px 0 3px!important;
+  color:#FFF8E8!important; font:500 34px/1.08 'Cormorant Garamond',Georgia,serif!important;
+  overflow-wrap:anywhere!important;
+}
+#wj-dashboard-v3 .dashboard-wedding-banner>p {
+  display:block!important; margin:0!important; color:#E9DCC7!important;
+  font:14px/1.4 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-feature {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important; gap:16px!important;
+  margin-top:18px!important; padding-top:15px!important;
+  border-top:1px solid #8C713C!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-feature>div:first-child { min-width:0!important; }
+#wj-dashboard-v3 .dashboard-countdown-number {
+  color:#FFF8E8!important; font:500 50px/.98 Manrope,Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important; letter-spacing:-.045em!important;
+  white-space:nowrap!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-number small {
+  color:#E9DCC7!important; font:13px/1.2 Manrope,Arial,sans-serif!important;
+  letter-spacing:0!important; margin-left:8px!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-feature p {
+  color:#E9DCC7!important; font:12px/1.4 Manrope,Arial,sans-serif!important;
+  margin:5px 0 0!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-units {
+  display:grid!important; grid-template-columns:repeat(3,minmax(54px,1fr))!important;
+  gap:7px!important; min-width:0!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-units>div {
+  min-width:0!important; padding:9px 7px!important; gap:3px!important;
+  background:#4B3930!important; border-radius:9px!important; text-align:center!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-units b {
+  color:#FFF8E8!important; font:600 21px/1.1 Manrope,Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-units small {
+  color:#C49A42!important; font:600 9px/1.2 Manrope,Arial,sans-serif!important;
+  letter-spacing:.06em!important;
+}
+#wj-dashboard-v3 .dashboard-countdown-emblem {
+  display:none!important;
+}
+
+/* Summary cards: keep the two coloured cards together, then a single wide To Do card. */
+#wj-dashboard-v3 .dashboard-section { margin:20px 0!important; }
+#wj-dashboard-v3 .dashboard-section-heading {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:10px!important; margin-bottom:12px!important;
+}
+#wj-dashboard-v3 .dashboard-section-heading h2 {
+  margin:0!important; color:#382C28!important;
+  font:500 31px/1.1 'Cormorant Garamond',Georgia,serif!important;
+}
+#wj-dashboard-v3 .dashboard-section-heading>span {
+  flex:none!important; padding:8px 13px!important; border:1px solid #C49A42!important;
+  border-radius:30px!important; background:#E9DCC7!important; color:#713744!important;
+  font:13px/1.2 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-stats-editorial {
+  display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+#wj-dashboard-v3 .dashboard-stat {
+  position:relative!important; display:flex!important; flex-direction:column!important;
+  align-items:flex-start!important; gap:10px!important; min-width:0!important;
+  min-height:166px!important; padding:17px!important; border-radius:18px!important;
+  box-shadow:none!important;
+}
+#wj-dashboard-v3 .dashboard-stat .dashboard-stat-icon {
+  display:grid!important; place-items:center!important; width:46px!important; height:46px!important;
+  flex:none!important; border-radius:14px!important;
+  background:rgba(255,248,232,.13)!important; color:#C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-stat-index {
+  position:absolute!important; top:17px!important; right:17px!important;
+  color:rgba(255,248,232,.65)!important; font:12px/1 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-stat>div:not(.dashboard-stat-icon) { min-width:0!important; }
+#wj-dashboard-v3 .dashboard-stat b {
+  display:block!important; color:#FFF8E8!important;
+  font:600 42px/1.05 Manrope,Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important; letter-spacing:-.045em!important;
+}
+#wj-dashboard-v3 .dashboard-stat small {
+  display:block!important; margin-top:4px!important; color:#FFF8E8!important;
+  font:600 15px/1.25 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-stat em {
+  display:block!important; margin-top:5px!important; color:#E9DCC7!important;
+  font:12px/1.3 Manrope,Arial,sans-serif!important; font-style:normal!important;
+}
+#wj-dashboard-v3 .stat-total { background:#713744!important; border:1px solid #713744!important; }
+#wj-dashboard-v3 .stat-complete { background:#24483D!important; border:1px solid #24483D!important; }
+#wj-dashboard-v3 .stat-todo {
+  grid-column:1/-1!important; min-height:144px!important; padding:17px 18px!important;
+  gap:10px!important; background:#E9DCC7!important; border:1px solid #C49A42!important;
+}
+#wj-dashboard-v3 .stat-todo .dashboard-stat-icon { background:#FFF8E8!important; color:#A17B32!important; }
+#wj-dashboard-v3 .stat-todo .dashboard-stat-index { color:#78665C!important; }
+#wj-dashboard-v3 .stat-todo b { color:#382C28!important; font-size:38px!important; }
+#wj-dashboard-v3 .stat-todo small { color:#382C28!important; }
+#wj-dashboard-v3 .dashboard-todo-top,
+#wj-dashboard-v3 .dashboard-todo-summary,
+#wj-dashboard-v3 .dashboard-overall-labels {
+  display:flex!important; align-items:center!important; justify-content:space-between!important; width:100%!important;
+}
+#wj-dashboard-v3 .dashboard-todo-summary>span {
+  align-self:flex-end!important; padding-bottom:4px!important;
+  color:#78665C!important; font:13px/1.2 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-overall-track {
+  width:100%!important; height:8px!important; background:#D4C3A6!important;
+  border-radius:20px!important; overflow:hidden!important;
+}
+#wj-dashboard-v3 .dashboard-overall-track span {
+  display:block!important; height:100%!important; border-radius:20px!important; background:#24483D!important;
+}
+#wj-dashboard-v3 .dashboard-overall-labels small {
+  color:#78665C!important; font:12px/1.2 Manrope,Arial,sans-serif!important;
+}
+
+/* Upcoming tasks: same type size throughout, tight consistent rows and simple outline checkbox. */
+#wj-dashboard-v3 .dashboard-content-grid { display:grid!important; grid-template-columns:1fr!important; gap:16px!important; }
+#wj-dashboard-v3 .dashboard-upcoming,
+#wj-dashboard-v3 .dashboard-checklist-progress {
+  width:100%!important; min-width:0!important; padding:18px!important;
+  background:#E9DCC7!important; border:1px solid #C49A42!important;
+  border-radius:18px!important; color:#382C28!important;
+}
+#wj-dashboard-v3 .dashboard-upcoming .panel-heading,
+#wj-dashboard-v3 .dashboard-checklist-progress .panel-heading {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:10px!important; margin:0 0 5px!important; padding:0 0 12px!important;
+  border-bottom:1px solid #C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-upcoming .panel-heading h3,
+#wj-dashboard-v3 .dashboard-checklist-progress .panel-heading h3 {
+  margin:0!important; color:#382C28!important;
+  font:500 27px/1.15 'Cormorant Garamond',Georgia,serif!important;
+}
+#wj-dashboard-v3 .dashboard-upcoming .subtle-link,
+#wj-dashboard-v3 .dashboard-checklist-progress .subtle-link {
+  display:inline-flex!important; align-items:center!important; gap:4px!important;
+  padding:0!important; color:#713744!important; background:transparent!important;
+  border:0!important; white-space:nowrap!important; font:500 13px/1.2 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-task-row {
+  display:grid!important; grid-template-columns:26px minmax(0,1fr) auto!important;
+  align-items:center!important; gap:11px!important; min-width:0!important;
+  padding:11px 0!important; border-top:1px solid #D4C3A6!important;
+}
+#wj-dashboard-v3 .dashboard-task-row:first-of-type { border-top:0!important; }
+#wj-dashboard-v3 .dashboard-task-copy { min-width:0!important; }
+#wj-dashboard-v3 .dashboard-task-copy b {
+  display:block!important; color:#382C28!important;
+  font:600 16px/1.35 Manrope,Arial,sans-serif!important; overflow-wrap:anywhere!important;
+}
+#wj-dashboard-v3 .dashboard-task-copy small {
+  display:block!important; margin-top:4px!important; color:#78665C!important;
+  font:12px/1.3 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-task-date {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  max-width:104px!important; min-height:32px!important; padding:5px 8px!important;
+  color:#713744!important; background:#FFF8E8!important; border:1px solid #D4C3A6!important;
+  border-radius:10px!important; white-space:nowrap!important;
+  font:12px/1.2 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-task-row .task-check {
+  display:grid!important; place-items:center!important; width:24px!important; height:24px!important;
+  margin:0!important; padding:0!important; position:relative!important;
+}
+#wj-dashboard-v3 .dashboard-task-row .task-checkmark {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  width:23px!important; height:23px!important; border:2px solid #713744!important;
+  border-radius:5px!important; background:transparent!important; color:transparent!important;
+  box-shadow:none!important;
+}
+#wj-dashboard-v3 .dashboard-task-row .task-check input:checked+.task-checkmark {
+  background:transparent!important; border-color:#713744!important; color:#713744!important;
+}
+#wj-dashboard-v3 .dashboard-task-row .task-checkmark svg { width:14px!important; height:14px!important; }
+
+/* Checklist: icon/name/count on one line, full-width bar below it. */
+#wj-dashboard-v3 .dashboard-checklist-progress .category-progress-row {
+  display:block!important; min-width:0!important; padding:12px 0!important;
+  border-top:1px solid #D4C3A6!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress .category-progress-row:first-of-type { border-top:0!important; }
+#wj-dashboard-v3 .category-progress-heading {
+  display:grid!important; grid-template-columns:28px minmax(0,1fr) auto!important;
+  align-items:center!important; gap:10px!important; min-width:0!important; margin:0 0 7px!important;
+}
+#wj-dashboard-v3 .category-progress-icon { display:grid!important; place-items:center!important; color:#713744!important; }
+#wj-dashboard-v3 .category-progress-row.emerald .category-progress-icon { color:#24483D!important; }
+#wj-dashboard-v3 .category-progress-heading b {
+  min-width:0!important; color:#382C28!important;
+  font:600 15px/1.25 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .category-progress-heading small {
+  color:#78665C!important; text-align:right!important; white-space:nowrap!important;
+  font:13px/1.2 Manrope,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .category-progress-track {
+  display:block!important; width:100%!important; height:8px!important;
+  margin:0!important; background:#D4C3A6!important; border-radius:20px!important; overflow:hidden!important;
+}
+#wj-dashboard-v3 .category-progress-track span { display:block!important; height:100%!important; border-radius:20px!important; }
+#wj-dashboard-v3 .category-progress-row.burgundy .category-progress-track span { background:#713744!important; }
+#wj-dashboard-v3 .category-progress-row.emerald .category-progress-track span { background:#24483D!important; }
+
+/* Budget contrast and readable figures. */
+#wj-dashboard-v3 .dashboard-budget-snapshot { background:#382C28!important; border:1px solid #C49A42!important; border-radius:18px!important; padding:19px!important; color:#FFF8E8!important; }
+#wj-dashboard-v3 .dashboard-budget-snapshot .panel-heading { border-bottom:1px solid #8C713C!important; padding-bottom:12px!important; }
+#wj-dashboard-v3 .dashboard-budget-snapshot .panel-heading h3 { color:#FFF8E8!important; font:500 27px/1.15 'Cormorant Garamond',Georgia,serif!important; }
+#wj-dashboard-v3 .dashboard-budget-snapshot .subtle-link { color:#C49A42!important; }
+#wj-dashboard-v3 .dashboard-budget-total span { color:#C49A42!important; }
+#wj-dashboard-v3 .dashboard-budget-total b,
+#wj-dashboard-v3 .dashboard-budget-pair b { color:#FFF8E8!important; font:600 24px/1.2 Manrope,Arial,sans-serif!important; font-variant-numeric:tabular-nums!important; }
+#wj-dashboard-v3 .dashboard-budget-pair>div { background:#4B3930!important; border-radius:10px!important; padding:12px!important; }
+#wj-dashboard-v3 .dashboard-budget-pair small { color:#E9DCC7!important; font:12px/1.3 Manrope,Arial,sans-serif!important; }
+
+@media(max-width:600px) {
+  #wj-dashboard-v3 .dashboard-wedding-banner { padding:19px!important; }
+  #wj-dashboard-v3 .dashboard-wedding-banner h2 { font-size:29px!important; }
+  #wj-dashboard-v3 .dashboard-countdown-feature { grid-template-columns:minmax(0,1fr)!important; gap:13px!important; }
+  #wj-dashboard-v3 .dashboard-countdown-units { grid-template-columns:repeat(3,minmax(0,1fr))!important; width:100%!important; }
+  #wj-dashboard-v3 .dashboard-countdown-number { font-size:43px!important; }
+  #wj-dashboard-v3 .dashboard-stat { min-height:154px!important; padding:15px!important; }
+  #wj-dashboard-v3 .dashboard-stat b { font-size:38px!important; }
+  #wj-dashboard-v3 .stat-todo { min-height:138px!important; }
+  #wj-dashboard-v3 .dashboard-upcoming,
+  #wj-dashboard-v3 .dashboard-checklist-progress { padding:15px!important; }
+  #wj-dashboard-v3 .dashboard-upcoming .panel-heading h3,
+  #wj-dashboard-v3 .dashboard-checklist-progress .panel-heading h3 { font-size:24px!important; }
+  #wj-dashboard-v3 .dashboard-task-row { grid-template-columns:24px minmax(0,1fr) auto!important; gap:9px!important; padding:9px 0!important; }
+  #wj-dashboard-v3 .dashboard-task-date { max-width:94px!important; padding:5px 6px!important; font-size:11px!important; }
+  #wj-dashboard-v3 .dashboard-task-copy b { font-size:15px!important; }
+  #wj-dashboard-v3 .dashboard-task-copy small { font-size:11px!important; }
+  #wj-dashboard-v3 .category-progress-heading { grid-template-columns:25px minmax(0,1fr) auto!important; gap:8px!important; }
+  #wj-dashboard-v3 .category-progress-heading b { font-size:14px!important; }
+  #wj-dashboard-v3 .category-progress-heading small { font-size:12px!important; }
+  #wj-dashboard-v3 .dashboard-budget-total { flex-wrap:wrap!important; }
+  #wj-dashboard-v3 .dashboard-budget-total b { font-size:25px!important; }
+}
