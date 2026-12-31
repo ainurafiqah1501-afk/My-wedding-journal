@@ -53,6 +53,11 @@ function App(){
   const [page,setPage] = useState('Overview');
   const [records,setRecords] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_demo_records')||'{}')}catch{return {}}});
   const [wedding,setWedding] = useState(()=>{try{return {title:'The Wedding of Ainur & Afiq',bride_name:'Ainur',groom_name:'Afiq',wedding_date:'',venue:'',budget:0,theme:'Balairung Kasih',...JSON.parse(localStorage.getItem('twj_demo_wedding')||'{}')}}catch{return {title:'The Wedding of Ainur & Afiq',bride_name:'Ainur',groom_name:'Afiq',wedding_date:'',venue:'',budget:0,theme:'Balairung Kasih'}}});
+  const [bannerImage,setBannerImage] = useState(()=>localStorage.getItem('twj_banner_image')||'');
+  const [bannerZoom,setBannerZoom] = useState(()=>Number(localStorage.getItem('twj_banner_zoom')||100));
+  const [bannerX,setBannerX] = useState(()=>Number(localStorage.getItem('twj_banner_x')||50));
+  const [bannerY,setBannerY] = useState(()=>Number(localStorage.getItem('twj_banner_y')||50));
+
   const [editing,setEditing] = useState(null);
   const [form,setForm] = useState({});
   const [query,setQuery] = useState('');
@@ -156,6 +161,24 @@ function App(){
     }
     setBusy(false);setPendingVendorDelete(null);setNotice('Vendor deleted from catalogue. Existing Budget expense was kept.');setTimeout(()=>setNotice(''),3000);
   }
+  function handleBannerUpload(e){
+    const file=e.target.files?.[0];if(!file)return;
+    if(!file.type.startsWith('image/')){setNotice('Please choose an image file.');return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const image=new Image();
+      image.onload=()=>{
+        const scale=Math.min(1,1600/image.width,1000/image.height);
+        const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+        canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+        const data=canvas.toDataURL('image/jpeg',0.82);
+        try{localStorage.setItem('twj_banner_image',data);setBannerImage(data);setNotice('Banner image updated on this device.');}
+        catch{setNotice('Image is too large for browser storage. Please choose a smaller image.');}
+      };
+      image.onerror=()=>setNotice('Unable to read this image.');image.src=reader.result;
+    };reader.readAsDataURL(file);
+  }
+  function resetBannerPosition(){setBannerZoom(100);setBannerX(50);setBannerY(50);localStorage.setItem('twj_banner_zoom','100');localStorage.setItem('twj_banner_x','50');localStorage.setItem('twj_banner_y','50');}
   async function saveSettings(e){
     e.preventDefault();
     if(demo){setNotice('Settings updated in this preview.');return;}
@@ -245,7 +268,19 @@ function App(){
         {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
         {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} checklistCategories={checklistCategories} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense}/>:null}
         {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} allBudgetRows={expenses} budgetLimit={Number(wedding.budget||0)} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense} onDeleteVendor={vendor=>setPendingVendorDelete(vendor)}/>:null}
-        {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
+        {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><div className="banner-image-settings">
+          <div><span className="eyebrow">DASHBOARD BANNER</span><h3>Balairung Kasih background</h3><p>Upload a photo and adjust its zoom and position. The banner frame stays fixed. Image is saved in this browser only.</p></div>
+          <label className="banner-upload-control">Choose background image<input type="file" accept="image/*" onChange={handleBannerUpload}/></label>
+          {bannerImage&&<div className="banner-adjust-controls">
+            <label>Zoom <strong>{bannerZoom}%</strong><input type="range" min="100" max="220" value={bannerZoom} onChange={e=>{const v=Number(e.target.value);setBannerZoom(v);localStorage.setItem('twj_banner_zoom',String(v));}}/></label>
+            <label>Horizontal position <strong>{bannerX}%</strong><input type="range" min="0" max="100" value={bannerX} onChange={e=>{const v=Number(e.target.value);setBannerX(v);localStorage.setItem('twj_banner_x',String(v));}}/></label>
+            <label>Vertical position <strong>{bannerY}%</strong><input type="range" min="0" max="100" value={bannerY} onChange={e=>{const v=Number(e.target.value);setBannerY(v);localStorage.setItem('twj_banner_y',String(v));}}/></label>
+            <button type="button" className="secondary" onClick={resetBannerPosition}>Reset image position</button>
+            <button type="button" className="secondary" onClick={()=>{localStorage.removeItem('twj_banner_image');setBannerImage('');setNotice('Banner background removed.');}}>Remove image</button>
+            <div className="banner-settings-preview" style={{backgroundImage:`linear-gradient(rgba(56,44,40,.72),rgba(56,44,40,.78)),url("${bannerImage}")`,backgroundSize:`${bannerZoom}% auto`,backgroundPosition:`${bannerX}% ${bannerY}%`,backgroundRepeat:'no-repeat'}}><span>Live preview · Balairung Kasih</span></div>
+          </div>}
+        </div>
+        <label className="wide-label">Additional notes<textarea value={wedding.notes||''} onChange={e=>setWedding(p=>({...p,notes:e.target.value}))}/></label><button className="primary">Save wedding details <Check size={16}/></button></form></section>:null}
       </div>
       <footer className="footer">MADE WITH CARE <Heart size={12}/> FOR AINUR & AFIQ <span>·</span> THE WEDDING JOURNAL</footer>
     </main>
@@ -314,7 +349,7 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
   const quick=[['Checklist',CheckSquare],['Budget',Wallet],['Guest List',Users],['Hantaran',Gift]];
   return <section id="wj-dashboard-v3" className="journal-dashboard dashboard-v2">
     <div className="welcome dashboard-welcome"><div><div className="eyebrow">THE WEDDING JOURNAL</div><h1>Dashboard</h1><p>Ainur & Afiq · Our wedding journey ♡</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
-    <div className="wedding-banner dashboard-wedding-banner"><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
+    <div className={`wedding-banner dashboard-wedding-banner${bannerImage?' has-custom-background':''}`} style={bannerImage?{backgroundImage:`linear-gradient(rgba(56,44,40,.72),rgba(56,44,40,.78)),url("${bannerImage}")`,backgroundSize:`${bannerZoom}% auto`,backgroundPosition:`${bannerX}% ${bannerY}%`,backgroundRepeat:'no-repeat'}:undefined}><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
     <div className="dashboard-section dashboard-progress-section">
       <div className="dashboard-section-heading">
         <h2>Our Progress</h2>
