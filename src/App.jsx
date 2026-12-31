@@ -432,15 +432,33 @@ function TimelineEvent({row,state,onEdit,onDelete}){const labels={'completed':'C
 function GuestList({rows,onEdit,onDelete}){
   const estimatedTotal=rows.reduce((sum,row)=>sum+Math.max(0,Number(row.estimated_pax||0)),0);
   const groups=Object.entries(rows.reduce((acc,row)=>{const category=row.category||'Uncategorised';(acc[category]??=[]).push(row);return acc;},{})).sort(([a],[b])=>a.localeCompare(b));
-  return <div className="guest-module guest-module-simple">
-    <div className="guest-summary-grid guest-summary-grid-simple">
-      <div className="guest-summary-card"><small>Guest / Group Entries</small><b>{rows.length}</b><span>Names added to your list</span></div>
-      <div className="guest-summary-card guest-attending"><small>Estimated Guests</small><b>{estimatedTotal}</b><span>Total expected attendance</span></div>
-    </div>
-    <div className="guest-list-heading"><div><h2>Guest List</h2><p>Organise your people by family, friends or any category you create.</p></div><span>{estimatedTotal} estimated pax</span></div>
-    {rows.length===0?<div className="empty-state"><div className="empty-icon"><Users size={27}/></div><h3>No guests added yet</h3><p>Add a family, group or individual name, choose a category and estimate how many people may attend.</p></div>:<div className="guest-category-groups">{groups.map(([category,items])=><section className="guest-category-group" key={category}><div className="guest-category-heading"><h3>{category}</h3><span>{items.length} {items.length===1?'entry':'entries'} · {items.reduce((sum,row)=>sum+Math.max(0,Number(row.estimated_pax||0)),0)} pax</span></div><div className="guest-card-grid guest-card-grid-simple">{items.map(row=><article className="guest-card guest-card-simple" key={row.id}>
-      <div className="guest-card-top"><div className="guest-avatar"><Users size={18}/></div><div className="guest-card-name"><h3>{row.name||'Unnamed guest'}</h3><span>{row.category||'Uncategorised'}</span></div><strong className="guest-pax-count">{Math.max(0,Number(row.estimated_pax||0))} <small>pax</small></strong><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit guest"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete guest"><Trash2 size={15}/></button></div>
-    </article>)}</div></section>)}</div>}
+  return <div className="guest-module guest-module-refined">
+    <section className="guest-estimated-card">
+      <small>Estimated Guests</small>
+      <b>{estimatedTotal}</b>
+      <span>Total expected attendance</span>
+    </section>
+    <section className="guest-category-summary">
+      <h3>Guests by Category</h3>
+      {groups.length?groups.map(([category,items])=>{
+        const pax=items.reduce((sum,row)=>sum+Math.max(0,Number(row.estimated_pax||0)),0);
+        const percentage=estimatedTotal?Math.round(pax/estimatedTotal*1000)/10:0;
+        return <div className="guest-category-summary-row" key={category}>
+          <div className="guest-category-summary-top"><b>{category}</b><strong>{pax} pax</strong></div>
+          <div className="guest-category-summary-bottom"><div className="guest-category-summary-track"><span style={{width:`${percentage}%`}}/></div><small>{percentage}%</small></div>
+        </div>;
+      }):<p className="guest-summary-empty">Guest categories will appear here once you add entries.</p>}
+    </section>
+    <div className="guest-list-heading"><div><h2>Guest List</h2><p>Organise your people by family, friends or any category you create.</p></div></div>
+    {rows.length===0?<div className="empty-state"><div className="empty-icon"><Users size={27}/></div><h3>No guests added yet</h3><p>Add a family, group or individual name, choose a category and estimate how many people may attend.</p></div>:<div className="guest-category-groups">{groups.map(([category,items])=>{
+      const pax=items.reduce((sum,row)=>sum+Math.max(0,Number(row.estimated_pax||0)),0);
+      return <section className="guest-category-group" key={category}>
+        <div className="guest-category-heading"><h3>{category}</h3><strong>{pax} pax</strong></div>
+        <div className="guest-card-grid guest-card-grid-simple">{items.map(row=><article className="guest-card guest-card-simple" key={row.id}>
+          <div className="guest-card-top"><div className="guest-avatar"><Users size={17}/></div><div className="guest-card-name"><h3>{row.name||'Unnamed guest'}</h3></div><strong className="guest-pax-count">{Math.max(0,Number(row.estimated_pax||0))} <small>pax</small></strong><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit guest" aria-label={`Edit ${row.name||'guest'}`}><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete guest" aria-label={`Delete ${row.name||'guest'}`}><Trash2 size={15}/></button></div>
+        </article>)}</div>
+      </section>;
+    })}</div>}
   </div>
 }
 
