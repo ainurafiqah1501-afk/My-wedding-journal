@@ -1435,3 +1435,87 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
   #wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-percent strong { font-size:23px!important; }
   #wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-number { font-size:36px!important; }
 }
+
+
+/* Dashboard section rhythm: clear breathing room between independent panels */
+#wj-dashboard-v3 .dashboard-content-grid {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:22px!important;
+  margin:22px 0 0!important;
+  align-items:start!important;
+}
+#wj-dashboard-v3 .dashboard-upcoming,
+#wj-dashboard-v3 .dashboard-checklist-progress {
+  margin:0!important;
+  min-width:0!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress {
+  padding:20px!important;
+  border-radius:20px!important;
+  background:#E9DCC7!important;
+  border:1px solid #C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress .panel-heading {
+  margin:0 0 14px!important;
+  padding:0 0 13px!important;
+  border-bottom:1px solid #C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress .category-progress-row {
+  padding:13px 0!important;
+  margin:0!important;
+  border-top:1px solid rgba(120,102,92,.16)!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress .category-progress-row:first-of-type {
+  border-top:0!important;
+}
+#wj-dashboard-v3 .dashboard-checklist-progress .category-progress-heading {
+  margin:0 0 8px!important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot {
+  display:block!important;
+  margin:24px 0 0!important;
+  padding:22px!important;
+  border-radius:20px!important;
+  box-sizing:border-box!important;
+  background:#382C28!important;
+  border:1px solid #C49A42!important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot .panel-heading {
+  margin:0 0 18px!important;
+  padding:0 0 14px!important;
+  border-bottom:1px solid rgba(196,154,66,.65)!important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-total {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:0 0 18px!important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  margin:0!important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair>div {
+  min-width:0!important;
+  padding:15px!important;
+  border-radius:14px!important;
+  background:#4B352D!important;
+}
+@media(max-width:600px) {
+  #wj-dashboard-v3 .dashboard-content-grid { gap:18px!important; margin-top:18px!important; }
+  #wj-dashboard-v3 .dashboard-checklist-progress { padding:17px!important; }
+  #wj-dashboard-v3 .dashboard-checklist-progress .category-progress-row { padding:12px 0!important; }
+  #wj-dashboard-v3 .dashboard-budget-snapshot { margin-top:22px!important; padding:18px!important; }
+  #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-total {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:10px!important;
+  }
+  #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-total b { grid-column:1; }
+  #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-total svg { grid-column:2; grid-row:1/3; }
+  #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair { gap:10px!important; }
+  #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair>div { padding:13px!important; }
+}
