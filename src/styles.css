@@ -450,3 +450,13 @@ body,.main{color:#3f302c}
 .hantaran-manage-item small{font-size:.78rem;color:var(--muted,#81786c)}
 .hantaran-manage-item>span:last-child{font-size:.78rem;color:var(--forest,#52634e);white-space:nowrap}
 @media(max-width:560px){.timeline-event-body b{font-size:14px!important}.timeline-event-person-row .icon-btn,.checklist-person-row .icon-btn{width:25px;height:25px;min-width:25px}.hantaran-simple-side{padding:15px}.hantaran-manage-modal{padding:16px}}
+
+
+/* Final navigation and vendor card refinements */
+.vendor-card{grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto}
+.vendor-card-photo{grid-column:1;grid-row:1;width:116px;height:116px;aspect-ratio:1/1}
+.vendor-card-body{grid-column:2;grid-row:1;min-width:0}
+.vendor-card-footer{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid var(--line,#e8e1d9);min-width:0}
+.vendor-icon-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;min-width:0}
+.vendor-expense-toggle{margin:0;padding:0;border:0;white-space:nowrap;flex:none}
+@media(max-width:560px){.vendor-card{grid-template-columns:104px minmax(0,1fr)}.vendor-card-photo{width:104px;height:104px}.vendor-card-footer{padding:9px 10px;gap:7px}.vendor-icon-actions{gap:5px}.vendor-icon-actions a,.vendor-icon-actions button{width:30px;height:30px;min-width:30px}.vendor-expense-toggle{font-size:10px;gap:5px}.vendor-expense-toggle input{width:15px;height:15px}}
