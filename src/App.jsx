@@ -407,7 +407,7 @@ function BudgetOverview({rows}){
   const grouped=Object.values(rows.reduce((acc,r)=>{const key=r.category||'Other';if(!acc[key])acc[key]={category:key,actual:0};acc[key].actual+=Number(r.actual_amount||0);return acc;},{})).sort((a,b)=>b.actual-a.actual);
   return <div className="budget-overview">
     <div className="budget-summary-grid">
-      <div className="budget-summary-card"><small>Actual Spending</small><b>{money(actual)}</b><span>Recorded actual costs</span></div>
+      <div className="budget-summary-card budget-summary-primary"><small>Actual Spending</small><b>{money(actual)}</b><span>Recorded actual costs</span></div>
       <div className="budget-summary-card"><small>Paid So Far</small><b>{money(paid)}</b><span>Deposits / payments entered</span></div>
       <div className="budget-summary-card budget-summary-accent"><small>Outstanding Balance</small><b>{money(outstanding)}</b><span>Actual cost minus paid</span></div>
     </div>
