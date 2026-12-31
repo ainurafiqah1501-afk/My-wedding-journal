@@ -2600,3 +2600,21 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
 .guest-module-refined .guest-card-top .icon-btn{width:29px!important;height:29px!important;min-width:29px!important;padding:5px!important;color:#713744!important}
 .guest-module-refined .guest-card-top .icon-btn.danger{color:#713744!important}
 @media(max-width:600px){.guest-module-refined{gap:15px!important}.guest-estimated-card{padding:14px 16px!important}.guest-category-summary{padding:14px 15px!important;gap:11px!important}.guest-module-refined .guest-category-groups{gap:18px!important}.guest-module-refined .guest-category-heading h3{font-size:18px!important}.guest-module-refined .guest-card-simple{padding:7px 1px!important}.guest-module-refined .guest-card-top{gap:8px!important}}
+
+/* Final typography refinements: prices, guest names and dashboard budget snapshot */
+.budget-category-top > strong {
+  font: 600 17px/1.2 'Cormorant Garamond', Georgia, serif !important;
+}
+.budget-record-values b {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+.guest-card-name h3,
+.guest-card-simple .guest-card-name h3 {
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+}
+#wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-total b {
+  font: 600 17px/1.2 'Cormorant Garamond', Georgia, serif !important;
+  font-variant-numeric: tabular-nums !important;
+}
