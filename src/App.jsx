@@ -335,9 +335,8 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
           <div className="dashboard-stat stat-todo">
             <div className="dashboard-todo-top">
               <div className="dashboard-todo-title"><Clock3 size={20}/><b>Tasks To Do</b></div>
-              <div className="dashboard-todo-percent"><strong>{100-pct}%</strong><small>Remaining</small></div>
+              <strong className="dashboard-todo-count">{remaining}</strong>
             </div>
-            <div className="dashboard-todo-number">{remaining}</div>
             <div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div>
             <div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div>
           </div>

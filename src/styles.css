@@ -1519,3 +1519,76 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
   #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair { gap:10px!important; }
   #wj-dashboard-v3 .dashboard-budget-snapshot .dashboard-budget-pair>div { padding:13px!important; }
 }
+
+
+/* Tasks To Do: icon + label left, task count right on the same row */
+#wj-dashboard-v3 .dashboard-progress-section .stat-todo {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  padding:16px 18px!important;
+  min-height:0!important;
+  background:#E9DCC7!important;
+  border:0!important;
+  border-radius:16px!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-top {
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  gap:12px!important;
+  margin:0!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-title {
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-width:0!important;
+  color:#A17B32!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-title b {
+  color:#382C28!important;
+  font:650 16px/1.25 Inter,Arial,sans-serif!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-count {
+  flex:none!important;
+  margin:0!important;
+  color:#382C28!important;
+  font:700 30px/1 Inter,Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-number,
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-todo-percent {
+  display:none!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-overall-track {
+  width:100%!important;
+  height:8px!important;
+  margin:0!important;
+  background:#D4C3A6!important;
+  border-radius:99px!important;
+  overflow:hidden!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-overall-track span {
+  display:block!important;
+  height:100%!important;
+  background:#24483D!important;
+  border-radius:99px!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-overall-labels {
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:0!important;
+}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-overall-labels small {
+  color:#78665C!important;
+  font:400 12px/1.25 Inter,Arial,sans-serif!important;
+}
