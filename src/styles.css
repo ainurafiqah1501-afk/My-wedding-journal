@@ -460,3 +460,47 @@ body,.main{color:#3f302c}
 .vendor-icon-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;min-width:0}
 .vendor-expense-toggle{margin:0;padding:0;border:0;white-space:nowrap;flex:none}
 @media(max-width:560px){.vendor-card{grid-template-columns:104px minmax(0,1fr)}.vendor-card-photo{width:104px;height:104px}.vendor-card-footer{padding:9px 10px;gap:7px}.vendor-icon-actions{gap:5px}.vendor-icon-actions a,.vendor-icon-actions button{width:30px;height:30px;min-width:30px}.vendor-expense-toggle{font-size:10px;gap:5px}.vendor-expense-toggle input{width:15px;height:15px}}
+
+/* Balairung Kasih: Royal Songket palette */
+:root{
+  --ivory:#FFF8E8;
+  --paper:#FFFCF4;
+  --surface:#FFFCF4;
+  --ink:#382C28;
+  --muted:#75665D;
+  --forest:#24483D;
+  --sage:#879A83;
+  --sage-deep:#24483D;
+  --blush:#D8B7A9;
+  --blush-deep:#A85B50;
+  --gold:#C49A42;
+  --line:#E9DEC9;
+}
+body{background:#FFF8E8;color:#382C28}
+.sidebar{background:#F6EEDC;border-color:#E5D7BC}
+.brand-mark,.nav-item.active,.text-link,.subtle-link{color:#24483D}
+.nav-item.active{background:#E8E0C9}
+.topbar{background:#FFFCF4;border-color:#E9DEC9}
+.welcome h1,.page-heading h1,.panel h3,.card-top h3{color:#382C28}
+.primary,.countdown-card{background:#24483D}
+.primary:hover{background:#19392F}
+.secondary{background:#F2E8D3;color:#713744;border-color:#E2D3B8}
+.stat-icon,.record-symbol,.empty-icon{background:#F0E6CF;color:#713744}
+.progress-track{background:#EDE3D1}
+.progress-track div{background:linear-gradient(90deg,#C49A42,#24483D)}
+.pill{background:#F1E8D5;color:#713744}
+.pill.completed,.pill.done,.pill.followed-up,.pill.fully-paid,.pill.attending,.pill.received{background:#E3EBDD;color:#24483D}
+.pill.urgent,.pill.unpaid{background:#F2E0DC;color:#8B3445}
+.preview-banner{background:#F2E7D9;border-color:#E4D3C4;color:#713744}
+.category-progress-icon{color:#24483D}
+.category-progress-track{background:#EEE4D2}
+.category-progress-track>span{background:#C49A42}
+.vendor-card-photo,.hantaran-item-image{background:#F1E8D7}
+.vendor-shortcuts a,.vendor-shortcuts button{background:#FFF8E8;border-color:#E4D8C3;color:#24483D}
+.vendor-expense-toggle{color:#24483D}
+.timeline-view-tabs{background:#F0E7D7}
+.timeline-view-tabs button.active{color:#24483D;background:#FFFCF4}
+.timeline-state-upcoming,.timeline-state-unscheduled,.timeline-event.timeline-state-upcoming,.timeline-event.timeline-state-unscheduled{background:#FFF8E8!important;border-color:#E5D7BC!important}
+.hantaran-side-actions button{color:#24483D}
+.hantaran-side-actions button.danger-text,.hantaran-manage-item .danger-text{color:#8B3445}
+.hantaran-manage-item{background:#FFF8E8}
