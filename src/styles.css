@@ -2526,3 +2526,37 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
 #wj-dashboard-v3 .dashboard-budget-pair>div{background:#DEC4A4!important;border-radius:12px!important}
 #wj-dashboard-v3 .dashboard-budget-pair small{color:#78665C!important}
 #wj-dashboard-v3 .dashboard-budget-pair b{color:#382C28!important}
+
+/* Final Expense colour correction approved on 1 Jan 2027. */
+.budget-summary-primary{
+  background:#382C28!important;
+  border-color:#382C28!important;
+}
+.budget-summary-primary small,
+.budget-summary-primary b,
+.budget-summary-primary span{
+  color:#FFF8E8!important;
+}
+.budget-summary-paid{
+  background:#24483D!important;
+  border-color:#24483D!important;
+}
+.budget-summary-paid small,
+.budget-summary-paid b,
+.budget-summary-paid span{
+  color:#FFF8E8!important;
+}
+.budget-summary-accent{
+  background:#C49A42!important;
+  border-color:#C49A42!important;
+}
+.budget-summary-accent small,
+.budget-summary-accent b,
+.budget-summary-accent span{
+  color:#382C28!important;
+}
+/* Keep one clean divider below the category heading, not a doubled rule. */
+.budget-category-row{border-top:0!important;}
+.budget-category-row+.budget-category-row{border-top:1px solid #FFF8E8!important;}
+/* Add Expense uses the same shared primary button sizing as other tabs. */
+.budget-overview .budget-summary-card{box-shadow:none!important;}
