@@ -2330,32 +2330,30 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
 }
 
 
-/* Checklist: compact category headers and completion states */
-.checklist-filter{display:flex;align-items:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}
-.checklist-filter span{font-size:13px;color:#75675b;margin-right:3px}
-.checklist-filter button{border:1px solid #c49a42;border-radius:999px;padding:7px 15px;background:#fff8e8;color:#382c28;font:inherit;font-size:13px}
+/* Checklist and Budget refinement - Jan 2027 */
+.checklist-filter{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.checklist-filter>span{font-size:13px;color:#75675b;margin-right:3px}
+.checklist-filter button{border:1px solid #c49a42;border-radius:999px;padding:7px 14px;background:#fff8e8;color:#382c28;font:inherit;font-size:13px;cursor:pointer}
 .checklist-filter button.active{background:#382c28;color:#fff8e8;border-color:#382c28}
 .checklist-category-heading{background:#382c28!important;color:#fff8e8!important;border:1px solid #c49a42!important;border-radius:12px;padding:12px 16px!important;margin:18px 0 10px!important}
 .checklist-category-heading h3,.checklist-category-heading span{color:#fff8e8!important}
 .checklist-task-card{padding:15px 17px!important;margin:9px 0!important;box-shadow:none!important;border-radius:15px!important}
-.checklist-task-card.is-open{background:#eadcc4!important;border-color:#c49a42!important}
-.checklist-task-card.is-done{background:#f4eadb!important;border-color:#dfd1b9!important}
+.checklist-task-card.is-open{background:#eadcc4!important;border:1px solid #c49a42!important}
+.checklist-task-card.is-done{background:#f4eadb!important;border:1px solid #dfd1b9!important}
 .checklist-task-card.is-done .record-copy>b{color:#91877d!important}
 .checklist-task-card.is-done .checklist-person-row{color:#9a9086!important}
 .checklist-task-card .record-meta{margin-left:auto;display:flex;justify-content:flex-end;gap:7px}
-
-/* Budget: compact overview and matching expense cards */
 .budget-summary-grid{gap:12px!important}
-.budget-summary-card{padding:17px 18px!important;min-height:unset!important}
+.budget-summary-card{padding:16px 18px!important;min-height:unset!important}
 .budget-summary-accent{background:#713744!important;color:#fff8e8!important}
 .budget-summary-accent small,.budget-summary-accent b,.budget-summary-accent span{color:#fff8e8!important}
-.budget-category-panel{padding:16px 18px!important;margin-top:14px!important}
-.budget-category-panel .panel-heading{margin:0 0 10px!important}
+.budget-category-panel{padding:15px 18px!important;margin-top:13px!important}
+.budget-category-panel .panel-heading{margin:0 0 9px!important}
 .budget-category-panel .panel-heading h3{margin:0!important}
-.budget-category-row{display:grid;grid-template-columns:minmax(125px,1.1fr) minmax(50px,1fr) auto;align-items:center;gap:12px;padding:8px 0!important}
-.budget-category-name{display:flex;align-items:center;gap:9px;min-width:0}
-.budget-category-icon{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;color:#713744;background:#e9dcc7}
+.budget-category-row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(55px,1fr) auto;align-items:center;gap:11px;padding:7px 0!important}
+.budget-category-name{display:flex;align-items:center;gap:8px;min-width:0}
+.budget-category-icon{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;color:#713744;background:#e9dcc7}
 .budget-category-row>strong{white-space:nowrap}
 .budget-record-card{padding:15px 17px!important;margin:10px 0!important;min-height:unset!important;background:#eadcc4!important;border:1px solid #c49a42!important;box-shadow:none!important;border-radius:15px!important}
-.budget-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(56,44,40,.13)}
-@media(max-width:600px){.budget-summary-grid{grid-template-columns:1fr 1fr!important}.budget-summary-primary{grid-column:1/-1}.budget-category-panel{padding:14px!important}.budget-category-row{grid-template-columns:minmax(105px,1fr) minmax(35px,.8fr) auto;gap:7px}.budget-category-row>strong{font-size:13px}.budget-record-card{padding:14px!important}}
+.budget-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(56,44,40,.13)}
+@media(max-width:600px){.budget-summary-grid{grid-template-columns:1fr 1fr!important}.budget-summary-primary{grid-column:1/-1}.budget-category-panel{padding:14px!important}.budget-category-row{grid-template-columns:minmax(105px,1fr) minmax(34px,.8fr) auto;gap:7px}.budget-category-row>strong{font-size:13px}.budget-record-card{padding:14px!important}}
