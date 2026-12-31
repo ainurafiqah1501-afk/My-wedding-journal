@@ -266,7 +266,7 @@ function App(){
       <div className="content">
         {notice&&<div className="toast">{notice}<button onClick={()=>setNotice('')}><X size={14}/></button></div>}
         {demo&&<div className="preview-banner"><Sparkles size={15}/> You're viewing a preview. Connect Supabase to enable secure shared cloud saving across devices.</div>}
-        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} checklistCategories={checklistCategories} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} onGo={navTo} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense}/>:null}
+        {page==='Overview'?<Dashboard wedding={wedding} days={days} progress={progress} tasks={tasks} checklistCategories={checklistCategories} expenses={expenses} payments={payments} actual={actual} deposits={deposits} balance={balance} guests={guests} attending={attending} pending={pending} bannerImage={bannerImage} bannerZoom={bannerZoom} bannerX={bannerX} bannerY={bannerY} onGo={navTo} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense}/>:null}
         {configs[page]?<ModulePage page={page} config={configs[page]} rows={filtered} allBudgetRows={expenses} budgetLimit={Number(wedding.budget||0)} query={query} setQuery={setQuery} onAdd={openAdd} onEdit={openEdit} onDelete={removeRecord} hantaranSide={hantaranSide} setHantaranSide={setHantaranSide} onToggleTask={toggleTask} onToggleVendorExpense={toggleVendorExpense} onDeleteVendor={vendor=>setPendingVendorDelete(vendor)}/>:null}
         {page==='Settings'?<section><PageHeading kicker="THE DETAILS" title="Wedding settings" desc="The little details that make this celebration yours."/><form className="settings-card" onSubmit={saveSettings}><div className="form-grid">{[['title','Wedding title'],['bride_name',"Bride's name"],['groom_name',"Groom's name"],['wedding_date','Wedding date','date'],['akad_date','Akad nikah date','date'],['reception_date','Reception date','date'],['venue','Venue'],['venue_address','Venue address'],['theme','Wedding theme']].map(([k,l,t])=><label key={k}>{l}<input type={t||'text'} value={wedding[k]??''} onChange={e=>setWedding(p=>({...p,[k]:e.target.value}))}/></label>)}</div><div className="banner-image-settings">
           <div><span className="eyebrow">DASHBOARD BANNER</span><h3>Balairung Kasih background</h3><p>Upload a photo and adjust its zoom and position. The banner frame stays fixed. Image is saved in this browser only.</p></div>
@@ -335,7 +335,7 @@ function dashboardDateTile(value){
   if(Number.isNaN(date.getTime())) return null;
   return {month:date.toLocaleDateString('en-MY',{month:'short'}).toUpperCase(),day:date.getDate()};
 }
-function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
+function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,payments,actual,deposits,balance,guests,attending,pending,bannerImage='',bannerZoom=100,bannerX=50,bannerY=50,onGo,onToggleTask}){
   const nextTasks=tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due_date||'9999-12-31').localeCompare(b.due_date||'9999-12-31')).slice(0,3);
   const completed=tasks.filter(t=>t.status==='Completed').length;
   const remaining=Math.max(0,tasks.length-completed);
