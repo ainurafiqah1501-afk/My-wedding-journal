@@ -573,3 +573,66 @@ body,.app-shell{background:var(--ivory)!important;color:var(--ink)!important}
 .guest-card,.gift-wishlist-card,.budget-record-card{background:var(--surface)!important}.record-card:nth-child(4n+1),.record-card:nth-child(4n+2),.record-card:nth-child(4n+3),.record-card:nth-child(4n){background:var(--surface)!important}
 .timeline-event,.timeline-state-upcoming,.timeline-state-unscheduled{background:var(--surface)!important;border-color:var(--line)!important}.timeline-state-ongoing{background:#EDF1E9!important;border-color:#C9D5C2!important}.timeline-state-next-upcoming{background:#F0E4D0!important;border-color:#DDC69B!important}.timeline-state-completed{background:#F8F5EE!important;border-color:#E8E0D2!important}.timeline-event-body b{color:var(--ink)!important}
 @media(max-width:600px){.budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.budget-summary-primary{grid-column:1/-1}.checklist-person-row{width:100%!important}.checklist-person-row .record-meta{margin-left:auto!important}.checklist-person-row .icon-btn,.timeline-event-person-row .icon-btn{width:27px!important;height:27px!important;min-width:27px!important}}
+
+
+/* FINAL PALETTE: Royal Songket only. Applied consistently across all tabs. */
+:root{
+  --ivory:#FFF8E8;
+  --paper:#FFF8E8;
+  --surface:#FFF8E8;
+  --ink:#382C28;
+  --muted:#382C28;
+  --forest:#24483D;
+  --gold:#C49A42;
+  --burgundy:#713744;
+  --terracotta:#A85B50;
+  --line:#E9DCC7;
+  --champagne:#E9DCC7;
+}
+html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!important}
+.topbar{background:#FFF8E8!important;border-color:#E9DCC7!important}
+.sidebar{background:#713744!important;border-color:#382C28!important}
+.brand-mark,.brand b,.brand small,.nav-caption,.couple-note,.couple-note b{color:#FFF8E8!important}
+.nav-item{color:#FFF8E8!important}.nav-item:hover{background:#382C28!important;color:#FFF8E8!important}.nav-item.active{background:#C49A42!important;color:#382C28!important}
+.nav-dot{background:#C49A42!important}.avatar{background:#FFF8E8!important;color:#382C28!important;border-color:#C49A42!important}
+.welcome h1,.page-heading h1,.panel h3,.card-top h3,.section-label{color:#382C28!important}
+.welcome p,.page-heading p,.crumb,.saved,.footer{color:#382C28!important}
+.welcome-flower{background:#E9DCC7!important;color:#713744!important}
+/* Dashboard hero and summary */
+.wedding-banner{background:#382C28!important;border:1px solid #C49A42!important;color:#FFF8E8!important;box-shadow:0 7px 20px rgba(56,44,40,.12)!important}
+.wedding-banner .eyebrow,.wedding-banner-copy .eyebrow,.banner-flower{color:#C49A42!important}.wedding-banner h2{color:#FFF8E8!important}.wedding-banner p{color:#E9DCC7!important}
+.dashboard-stat.stat-total{background:#713744!important;border-color:#713744!important}.dashboard-stat.stat-complete{background:#24483D!important;border-color:#24483D!important}.dashboard-stat.stat-todo{background:#C49A42!important;border-color:#C49A42!important}
+.dashboard-stat .dashboard-stat-icon{background:transparent!important;color:#C49A42!important}.dashboard-stat.stat-todo .dashboard-stat-icon{color:#382C28!important}
+.dashboard-stat b,.dashboard-stat small{color:#FFF8E8!important}.dashboard-stat.stat-todo b,.dashboard-stat.stat-todo small{color:#382C28!important}
+.dashboard-upcoming{background:#E9DCC7!important;border-color:#C49A42!important}.dashboard-checklist-progress{background:#24483D!important;border-color:#24483D!important}.dashboard-checklist-progress .panel-heading h3,.dashboard-checklist-progress .subtle-link{color:#FFF8E8!important}
+.dashboard-upcoming .panel-heading h3{color:#713744!important}.dashboard-task-copy b{color:#382C28!important}.dashboard-task-copy small{color:#382C28!important}.dashboard-task-date{background:#C49A42!important;color:#382C28!important}
+.category-progress-row{border-color:#C49A42!important}.category-progress-row>b,.category-progress-row>small{color:#FFF8E8!important}.category-progress-icon{color:#C49A42!important}.category-progress-track{background:#E9DCC7!important}.category-progress-track>span{background:#C49A42!important}
+.dashboard-quick,.dashboard-quote,.note-panel{background:#E9DCC7!important;border-color:#C49A42!important}.dashboard-quick .panel-heading h3,.dashboard-quote h3{color:#713744!important}.quick-access-grid button{background:#FFF8E8!important;color:#24483D!important;border-color:#C49A42!important}
+.dashboard-countdown,.countdown-card{background:#24483D!important;color:#FFF8E8!important}.dashboard-countdown .eyebrow,.countdown-card .eyebrow{color:#C49A42!important}.count-bottom{border-color:#C49A42!important;color:#FFF8E8!important}
+/* Shared panels, controls and forms */
+.panel,.progress-card,.settings-card,.record-card,.guest-card,.budget-record-card,.hantaran-simple-side,.vendor-card,.gift-wishlist-card,.budget-category-panel{background:#FFF8E8!important;border-color:#E9DCC7!important}
+.primary{background:#713744!important;color:#FFF8E8!important;border:1px solid #C49A42!important}.primary:hover{background:#382C28!important}.secondary{background:#E9DCC7!important;color:#382C28!important;border-color:#C49A42!important}
+.searchbox,.form-grid input,.form-grid select,.form-grid textarea,.wide-label textarea,.password-wrap input{background:#FFF8E8!important;color:#382C28!important;border-color:#C49A42!important}
+.text-link,.subtle-link{color:#24483D!important}.icon-btn{color:#713744!important}.icon-btn:hover{background:#E9DCC7!important;color:#382C28!important}.icon-btn.danger:hover{background:#C49A42!important;color:#382C28!important}
+.preview-banner{background:#E9DCC7!important;border-color:#C49A42!important;color:#382C28!important}
+/* Checklist: clean ivory cards, burgundy category headings, gold/emerald accents */
+.checklist-category-heading h3{color:#713744!important}.checklist-category-heading{border-color:#C49A42!important}.record-card{background:#FFF8E8!important;border-color:#E9DCC7!important}.record-task-check span{border-color:#24483D!important}.record-task-check input:checked+span{background:#24483D!important;border-color:#24483D!important}.record-copy b{color:#382C28!important}.record-copy span,.record-remark{color:#382C28!important}.checklist-person-row .icon-btn{color:#713744!important}
+/* Timeline uses only the approved palette */
+.timeline-view-tabs{background:#E9DCC7!important;border:1px solid #C49A42!important}.timeline-view-tabs button{color:#382C28!important}.timeline-view-tabs button.active{background:#713744!important;color:#FFF8E8!important}
+.timeline-event{background:#FFF8E8!important;border-color:#E9DCC7!important}.timeline-state-completed{background:#E9DCC7!important;border-color:#E9DCC7!important}.timeline-state-ongoing{background:#24483D!important;border-color:#24483D!important}.timeline-state-next-upcoming{background:#C49A42!important;border-color:#C49A42!important}.timeline-state-upcoming,.timeline-state-unscheduled{background:#FFF8E8!important;border-color:#E9DCC7!important}
+.timeline-event-date,.timeline-event-body b{color:#382C28!important}.timeline-state-ongoing .timeline-event-date,.timeline-state-ongoing .timeline-event-body b,.timeline-state-ongoing .timeline-event-body span,.timeline-state-ongoing .timeline-event-body small{color:#FFF8E8!important}.timeline-state-next-upcoming .timeline-event-date,.timeline-state-next-upcoming .timeline-event-body b,.timeline-state-next-upcoming .timeline-event-body span,.timeline-state-next-upcoming .timeline-event-body small{color:#382C28!important}
+.timeline-state-completed .timeline-event-date,.timeline-state-completed .timeline-event-body b,.timeline-state-completed .timeline-event-body span,.timeline-state-completed .timeline-event-body small{color:#382C28!important}.timeline-state-pill{background:#E9DCC7!important;color:#382C28!important;border:1px solid #C49A42!important}.timeline-state-pill.ongoing{background:#C49A42!important;color:#382C28!important}.timeline-state-pill.next-upcoming{background:#713744!important;color:#FFF8E8!important}.timeline-state-pill.completed{background:#E9DCC7!important;color:#382C28!important}
+.timeline-dot{background:#C49A42!important;box-shadow:0 0 0 1px #713744!important}.timeline-event-person-row>span{color:#382C28!important}.timeline-event-person-row .icon-btn{color:#713744!important}
+/* Budget summary: agreed brown, emerald and gold layout */
+.budget-summary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.budget-summary-primary{grid-column:1/-1;background:#382C28!important;border-color:#C49A42!important}.budget-summary-card:not(.budget-summary-primary){background:#24483D!important;border-color:#24483D!important}.budget-summary-card:nth-child(3){background:#C49A42!important;border-color:#C49A42!important}
+.budget-summary-card small,.budget-summary-card b,.budget-summary-card span{color:#FFF8E8!important}.budget-summary-card:nth-child(3) small,.budget-summary-card:nth-child(3) b,.budget-summary-card:nth-child(3) span{color:#382C28!important}
+.budget-category-panel{background:#E9DCC7!important;border-color:#C49A42!important}.budget-category-panel h3{color:#713744!important}.budget-category-panel span,.budget-empty-note{color:#382C28!important}.budget-category-bar{background:#FFF8E8!important}.budget-category-bar>span{background:#C49A42!important}
+.budget-record-card{background:#FFF8E8!important;border-color:#E9DCC7!important}.budget-category-label{background:#E9DCC7!important;color:#382C28!important}.budget-record-top h3,.budget-record-values b{color:#382C28!important}.budget-record-top p,.budget-record-values small{color:#382C28!important}.budget-record-note{display:none!important}.budget-record-actions{justify-content:flex-end!important;border-top:1px solid #E9DCC7!important;margin-top:12px!important;padding-top:10px!important}.budget-record-actions .icon-btn{color:#713744!important}
+/* Vendors, guests, hantaran and wishlist: neutral cards with palette accents */
+.vendor-card{background:#FFF8E8!important;border-color:#E9DCC7!important}.vendor-card-photo{background:#E9DCC7!important}.vendor-card-title h3{color:#382C28!important}.vendor-card-title>span{color:#24483D!important}.vendor-card-footer{border-color:#C49A42!important}.vendor-shortcuts a,.vendor-shortcuts button{background:#E9DCC7!important;border-color:#C49A42!important;color:#24483D!important}.vendor-expense-toggle{color:#24483D!important}
+.guest-summary-card,.guest-card{background:#FFF8E8!important;border-color:#E9DCC7!important}.guest-summary-card b,.guest-card-name h3,.guest-category-heading h3{color:#713744!important}.guest-attending{background:#24483D!important;border-color:#24483D!important}.guest-attending small,.guest-attending b,.guest-attending span{color:#FFF8E8!important}.guest-category-heading{border-color:#C49A42!important}.guest-avatar{background:#E9DCC7!important;color:#713744!important}
+.hantaran-simple-side{background:#FFF8E8!important;border-color:#E9DCC7!important}.hantaran-simple-heading h3,.hantaran-simple-heading strong,.hantaran-simple-row b,.hantaran-simple-row strong{color:#382C28!important}.hantaran-side-actions{border-color:#C49A42!important}.hantaran-side-actions button{color:#24483D!important}.hantaran-side-actions button.danger-text{color:#713744!important}.hantaran-summary,.hantaran-totals{background:#E9DCC7!important;border-color:#C49A42!important}
+.gift-wishlist-card{background:#FFF8E8!important;border-color:#E9DCC7!important}.gift-wishlist-image{background:#E9DCC7!important}.gift-wishlist-body h3,.gift-wishlist-body strong{color:#382C28!important}.gift-wishlist-actions .primary{background:#713744!important}
+/* Dialogs, alerts and badges stay within palette */
+.edit-modal,.confirm-modal,.hantaran-manage-modal{background:#FFF8E8!important;border-color:#C49A42!important;color:#382C28!important}.confirm-warning{background:#E9DCC7!important;border-color:#C49A42!important;color:#382C28!important}.pill{background:#E9DCC7!important;color:#382C28!important}.pill.completed,.pill.fully-paid,.pill.attending,.pill.received{background:#24483D!important;color:#FFF8E8!important}.pill.urgent,.pill.unpaid,.pill.not-attending{background:#713744!important;color:#FFF8E8!important}
+@media(max-width:600px){.budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.budget-summary-primary{grid-column:1/-1}.dashboard-stat{min-height:78px}.dashboard-stat b{font-size:22px}}

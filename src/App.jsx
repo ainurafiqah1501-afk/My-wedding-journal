@@ -168,7 +168,7 @@ function App(){
       return;
     }
     const amount=Number(vendor.agreed_price||0);
-    const expensePayload={name:vendor.name,category:vendor.category||'Other',vendor:vendor.name,actual_amount:amount,deposit_paid:0,notes:'Added from Vendors. Edit actual cost and deposit in Budget.',vendor_id:vendor.id};
+    const expensePayload={name:vendor.name,category:vendor.category||'Other',vendor:vendor.name,actual_amount:amount,deposit_paid:0,notes:'',vendor_id:vendor.id};
     if(demo){
       const expenseId=crypto.randomUUID();
       setRecords(p=>({...p,expenses:[{...expensePayload,id:expenseId,created_at:new Date().toISOString()},...(p.expenses||[])],vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:expenseId}:x)}));
