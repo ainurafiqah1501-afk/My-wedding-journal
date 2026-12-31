@@ -295,3 +295,54 @@ body,.main{color:#3f302c}
 .timeline-day small.calendar-next-upcoming{background:#e7ddf1;color:#79569b}
 .timeline-day small.calendar-upcoming{background:#e8eaf3;color:#596a9b}
 @media(max-width:760px){.vendor-card-grid{grid-template-columns:1fr}.vendor-card{grid-template-columns:100px minmax(0,1fr)}.vendor-card-photo,.vendor-card-photo img{width:100px;height:100px;min-height:0}.vendor-card-body{padding:9px 10px}.vendor-card-title h3{font-size:16px}.vendor-icon-actions{gap:5px}.vendor-icon-actions a,.vendor-icon-actions button{width:30px;height:30px;min-width:30px}.timeline-event{align-items:flex-start;flex-wrap:wrap}.timeline-state-pill{order:3}.timeline-event-actions{order:4}}
+
+/* Refined vendor footer: actions left, expense selection right */
+.vendor-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #e9e3d9;min-width:0}
+.vendor-card-footer .vendor-icon-actions{margin:0;flex:1;min-width:0}
+.vendor-card-footer .vendor-expense-toggle{display:flex;flex:none;align-items:center;gap:7px;margin:0;padding:0;border:0;color:#65745d;font-size:10px;font-weight:650;white-space:nowrap}
+.vendor-card-footer .vendor-expense-toggle input{order:2;margin:0;width:16px;height:16px;flex:none}
+.vendor-card-footer .vendor-expense-toggle span{order:1}
+@media(max-width:560px){.vendor-card-footer{align-items:center;gap:6px}.vendor-card-footer .vendor-icon-actions{gap:4px}.vendor-card-footer .vendor-icon-actions a,.vendor-card-footer .vendor-icon-actions button{width:29px;height:29px;min-width:29px}.vendor-card-footer .vendor-expense-toggle{font-size:9px;gap:5px}}
+
+/* Editorial wedding timeline: vertical journey, garden palette, clear filters */
+.timeline-filter-bar{display:flex;gap:7px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:thin}
+.timeline-filter{display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid #e6ded3;background:#fbf8f2;color:#75675d;border-radius:999px;padding:8px 11px;font:600 10px Inter,sans-serif}
+.timeline-filter span{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:rgba(255,255,255,.72);font-size:9px}
+.timeline-filter.active{border-color:#9ba78f;background:#e8eee4;color:#4e654b}
+.timeline-filter.filter-next-upcoming.active{background:#eadbdc;border-color:#d8bfc1;color:#805c61}
+.timeline-filter.filter-ongoing.active{background:#e8e4d2;border-color:#d8d0ae;color:#756b43}
+.timeline-filter.filter-completed.active{background:#eeeae2;border-color:#dcd5c9;color:#746b60}
+.timeline-phase{gap:13px}
+.timeline-phase-head{margin-bottom:2px;padding-bottom:10px}
+.timeline-track{position:relative;display:grid;gap:0;padding-left:23px}
+.timeline-track:before{content:'';position:absolute;left:7px;top:13px;bottom:25px;width:1px;background:linear-gradient(to bottom,#c9cdbd,#e5ddd2)}
+.timeline-event{position:relative;display:block;margin:0 0 13px;padding:0;border:1px solid #e8e0d5!important;border-radius:13px;background:#fffdf8!important;box-shadow:0 2px 9px rgba(73,55,47,.035);overflow:visible}
+.timeline-spine{position:absolute;left:-23px;top:18px;width:15px;height:15px;display:grid;place-items:center}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:#aeb69f;border:2px solid #f8f4ec;box-shadow:0 0 0 1px #cbd0c1}
+.timeline-event-content{padding:13px 15px}
+.timeline-event-date{width:auto;margin:0 0 7px;color:#7b806c;font-size:10px;font-weight:650;letter-spacing:.02em}
+.timeline-event-body{display:grid;gap:5px}
+.timeline-event-body b{font-size:14px;line-height:1.35;color:#49372f}
+.timeline-event-body span{font-size:10px;color:#796d63;line-height:1.5}
+.timeline-event-body small{font-size:10px;color:#76685e;line-height:1.5;margin-top:2px}
+.timeline-event-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.timeline-event-actions{display:flex;gap:3px}
+.timeline-state-pill{font-size:9px;padding:5px 9px}
+/* Completed is intentionally quieter, not washed out */
+.timeline-event.timeline-state-completed{background:#f5f2eb!important;border-color:#e7e0d5!important;box-shadow:none}
+.timeline-state-completed .timeline-event-body b{color:#756b61}
+.timeline-state-completed .timeline-event-date,.timeline-state-completed .timeline-event-body span{color:#8b8177}
+.timeline-state-completed .timeline-dot{background:#a7a99a;box-shadow:0 0 0 1px #d3d0c5}
+.timeline-state-completed .timeline-state-pill.completed{background:#e8e5dd;color:#756b61}
+/* Current and next actions use warm, muted wedding colours */
+.timeline-event.timeline-state-ongoing{background:#f1f3eb!important;border-color:#d9dfcf!important}
+.timeline-state-ongoing .timeline-dot{background:#7f9275;box-shadow:0 0 0 1px #c4d0bb}
+.timeline-state-pill.ongoing{background:#dfe7d8;color:#536b4e}
+.timeline-event.timeline-state-next-upcoming{background:#f7eeee!important;border-color:#e8d4d2!important}
+.timeline-state-next-upcoming .timeline-dot{background:#b98283;box-shadow:0 0 0 1px #e1c5c4}
+.timeline-state-pill.next-upcoming{background:#ead8d8;color:#805b5d}
+.timeline-event.timeline-state-upcoming{background:#f5f5ef!important;border-color:#e2e5d9!important}
+.timeline-state-upcoming .timeline-dot{background:#aab69c;box-shadow:0 0 0 1px #d5ddcb}
+.timeline-state-pill.upcoming{background:#e6eadf;color:#627256}
+.timeline-state-pill.unscheduled{background:#eeeae3;color:#81776d}
+@media(max-width:760px){.timeline-event{flex-wrap:nowrap;align-items:stretch;gap:0}.timeline-event-content{width:100%;padding:12px}.timeline-event-date{width:auto;font-size:10px}.timeline-event-bottom{margin-top:9px}.timeline-event-actions{margin-left:auto}.timeline-track{padding-left:21px}.timeline-track:before{left:6px}.timeline-spine{left:-21px}}
