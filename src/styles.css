@@ -636,3 +636,74 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
 /* Dialogs, alerts and badges stay within palette */
 .edit-modal,.confirm-modal,.hantaran-manage-modal{background:#FFF8E8!important;border-color:#C49A42!important;color:#382C28!important}.confirm-warning{background:#E9DCC7!important;border-color:#C49A42!important;color:#382C28!important}.pill{background:#E9DCC7!important;color:#382C28!important}.pill.completed,.pill.fully-paid,.pill.attending,.pill.received{background:#24483D!important;color:#FFF8E8!important}.pill.urgent,.pill.unpaid,.pill.not-attending{background:#713744!important;color:#FFF8E8!important}
 @media(max-width:600px){.budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.budget-summary-primary{grid-column:1/-1}.dashboard-stat{min-height:78px}.dashboard-stat b{font-size:22px}}
+
+/* FINAL FIX: restore readable Dashboard Checklist Progress and give each tab
+   a clear identity using ONLY the six approved Royal Songket palette colours. */
+.journal-dashboard .dashboard-checklist-progress{background:#24483D!important;border:1px solid #C49A42!important;color:#FFF8E8!important}
+.journal-dashboard .dashboard-checklist-progress .panel-heading{border-bottom:1px solid #C49A42!important;padding-bottom:10px!important}
+.journal-dashboard .dashboard-checklist-progress .panel-heading h3,.journal-dashboard .dashboard-checklist-progress .panel-heading .subtle-link{color:#FFF8E8!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-row{display:grid!important;grid-template-columns:28px minmax(105px,1fr) minmax(75px,1.2fr) 42px!important;align-items:center!important;gap:9px!important;min-height:48px!important;border-top:1px solid #C49A42!important;padding:11px 1px!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-icon{color:#C49A42!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-row>b{display:block!important;visibility:visible!important;opacity:1!important;color:#FFF8E8!important;font:600 15px 'Cormorant Garamond',serif!important;line-height:1.25!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-row>small{display:block!important;visibility:visible!important;opacity:1!important;color:#FFF8E8!important;font:13px 'Cormorant Garamond',serif!important;white-space:nowrap!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-track{display:block!important;height:9px!important;background:#E9DCC7!important;border-radius:20px!important;overflow:hidden!important}
+.journal-dashboard .dashboard-checklist-progress .category-progress-track>span{display:block!important;height:100%!important;background:#C49A42!important;border-radius:20px!important}
+
+/* Checklist: champagne surfaces, burgundy category titles, emerald checks. */
+.checklist-category-group .checklist-category-heading{border-bottom:1px solid #C49A42!important}
+.checklist-category-group .checklist-category-heading h3{color:#713744!important}
+.checklist-category-group .record-card{background:#E9DCC7!important;border:1px solid #C49A42!important}
+.checklist-category-group .record-card:nth-child(even){background:#FFF8E8!important}
+.checklist-category-group .record-copy b,.checklist-category-group .record-copy span,.checklist-category-group .record-remark{color:#382C28!important}
+.record-task-check span{border-color:#24483D!important}
+.record-task-check input:checked+span{background:#24483D!important;border-color:#24483D!important}
+
+/* Timeline: brown phase accents, gold timeline spine, palette-only states. */
+.timeline-phase-heading,.timeline-section-heading,.timeline-group-heading{color:#713744!important;border-color:#C49A42!important}
+.timeline-event{background:#E9DCC7!important;border-color:#C49A42!important}
+.timeline-state-completed{background:#FFF8E8!important;border-color:#E9DCC7!important}
+.timeline-state-ongoing{background:#24483D!important;border-color:#24483D!important}
+.timeline-state-next-upcoming{background:#C49A42!important;border-color:#C49A42!important}
+.timeline-state-upcoming,.timeline-state-unscheduled{background:#E9DCC7!important;border-color:#E9DCC7!important}
+
+/* Vendors: champagne cards with emerald action accents. */
+.vendor-card{background:#E9DCC7!important;border-color:#C49A42!important}
+.vendor-card:nth-child(even){background:#FFF8E8!important}
+.vendor-card-title h3{color:#382C28!important}
+.vendor-card-title>span{color:#24483D!important}
+.vendor-card-footer{border-color:#C49A42!important}
+.vendor-shortcuts a,.vendor-shortcuts button{background:#24483D!important;border-color:#24483D!important;color:#FFF8E8!important}
+
+/* Budget: approved brown / emerald / gold summary treatment. */
+.budget-summary-primary{background:#382C28!important;border-color:#C49A42!important}
+.budget-summary-card:not(.budget-summary-primary){background:#24483D!important;border-color:#24483D!important}
+.budget-summary-card:nth-child(3){background:#C49A42!important;border-color:#C49A42!important}
+.budget-category-panel{background:#E9DCC7!important;border-color:#C49A42!important}
+
+/* Guest List: emerald summary accents, champagne guest cards, burgundy headings. */
+.guest-summary-card{background:#24483D!important;border-color:#24483D!important}
+.guest-summary-card b,.guest-summary-card strong,.guest-summary-card span{color:#FFF8E8!important}
+.guest-card{background:#E9DCC7!important;border-color:#C49A42!important}
+.guest-card:nth-child(even){background:#FFF8E8!important}
+.guest-category-heading h3,.guest-card-name h3{color:#713744!important}
+.guest-avatar{background:#713744!important;color:#FFF8E8!important}
+
+/* Hantaran: restrained ivory and champagne, with emerald side controls. */
+.hantaran-summary,.hantaran-totals{background:#E9DCC7!important;border-color:#C49A42!important}
+.hantaran-simple-side{background:#FFF8E8!important;border-color:#C49A42!important}
+.hantaran-simple-side:nth-child(even){background:#E9DCC7!important}
+.hantaran-simple-heading h3,.hantaran-simple-heading strong,.hantaran-simple-row b,.hantaran-simple-row strong{color:#382C28!important}
+.hantaran-side-actions{border-color:#C49A42!important}
+.hantaran-side-actions button{color:#24483D!important}
+
+/* Gift Wishlist: ivory/champagne catalogue cards with burgundy titles. */
+.gift-wishlist-card{background:#E9DCC7!important;border-color:#C49A42!important}
+.gift-wishlist-card:nth-child(even){background:#FFF8E8!important}
+.gift-wishlist-body h3,.gift-wishlist-body strong{color:#713744!important}
+.gift-wishlist-actions .primary{background:#713744!important;color:#FFF8E8!important}
+
+@media(max-width:600px){
+ .journal-dashboard .dashboard-checklist-progress .category-progress-row{grid-template-columns:24px minmax(88px,1fr) minmax(48px,.85fr) 36px!important;gap:6px!important}
+ .journal-dashboard .dashboard-checklist-progress .category-progress-row>b{font-size:13px!important}
+ .journal-dashboard .dashboard-checklist-progress .category-progress-row>small{font-size:11px!important}
+}
