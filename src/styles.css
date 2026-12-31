@@ -2618,3 +2618,31 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
   font: 600 17px/1.2 'Cormorant Garamond', Georgia, serif !important;
   font-variant-numeric: tabular-nums !important;
 }
+
+/* GLOBAL TYPOGRAPHY SYSTEM: consistent hierarchy across all tabs */
+:root{--font-display:'Cormorant Garamond',Georgia,serif;--font-ui:'Manrope',Arial,sans-serif;--type-page:clamp(2rem,3.2vw,2.45rem);--type-section:clamp(1.35rem,2.2vw,1.65rem);--type-body:.875rem;--type-meta:.75rem;--type-label:.6875rem;--type-number:clamp(1.55rem,2.5vw,1.9rem)}
+html,body,button,input,textarea,select{font-family:var(--font-ui)}
+.page-heading h1,.welcome h1{font-family:var(--font-display);font-size:var(--type-page);line-height:1.08;font-weight:400}
+.page-heading p,.welcome p{font-size:var(--type-body);line-height:1.55}
+.content h2{font-family:var(--font-display);font-size:var(--type-section);line-height:1.18;font-weight:400}
+.section-label,.eyebrow,.nav-caption{font-size:var(--type-label);line-height:1.35}
+.primary,.secondary,.text-link,.subtle-link,.nav-item,.searchbox input,.record-count{font-size:var(--type-meta);line-height:1.4}
+.stat-label,.stat-hint,.progress-stats,.record-copy span,.record-meta,.pill{font-size:var(--type-label);line-height:1.4}
+.stat-value,.count-number,.progress-pct{font-family:var(--font-display);font-weight:500;line-height:1.08}
+.panel-heading h3,.card-top h3{font-family:var(--font-display);font-size:var(--type-section);line-height:1.2}
+.record-copy b,.task-row b{font-family:var(--font-ui);font-size:var(--type-body);line-height:1.4;font-weight:600}
+.form-grid label,.wide-label,.wide-field,.form-grid input,.form-grid select,.form-grid textarea,.wide-label textarea,.password-wrap input{font-size:var(--type-meta);line-height:1.45}
+button{line-height:1.35}
+/* Budget / expense */
+.budget-summary-card small,.budget-record-values small,.budget-record-note,.budget-category-row,.budget-record-top h3{line-height:1.4}
+.budget-summary-card b{font-family:var(--font-display);font-size:var(--type-number);line-height:1.1}
+.budget-record-values b{font-family:var(--font-ui);font-size:var(--type-body);line-height:1.35}
+.budget-category-row,.budget-record-values,.budget-record-top{font-family:var(--font-ui)}
+/* Guests */
+.guest-list-heading h2,.guest-card-name h3{font-family:var(--font-display);line-height:1.2}
+.guest-list-heading p,.guest-card-name span,.guest-card-meta,.guest-notes{font-family:var(--font-ui);line-height:1.45}
+.guest-card-name h3{font-size:1.1rem}.guest-card-name span{font-size:var(--type-meta)}
+/* Vendors, timeline, checklist and data-heavy tabs */
+.vendor-card-title h3,.confirm-modal h2,.empty-state h3,.modal-head h2{font-family:var(--font-display);line-height:1.2}
+.vendor-phone,.vendor-notes,.vendor-shortcuts a,.vendor-shortcuts button,.vendor-expense-toggle,.task-row small{font-family:var(--font-ui);line-height:1.45}
+@media(max-width:600px){:root{--type-body:.84rem;--type-meta:.75rem;--type-label:.6875rem}.page-heading{margin-bottom:22px}.content{line-height:1.45}}
