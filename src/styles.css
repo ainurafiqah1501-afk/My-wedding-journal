@@ -394,3 +394,31 @@ body,.main{color:#3f302c}
 .timeline-filter.filter-next-upcoming.active{background:#E4D8C2!important;border-color:#D5C5A8!important;color:#574936!important}
 .timeline-filter.filter-ongoing.active{background:#C7D0BD!important;border-color:#B4C0A9!important;color:#40513F!important}
 .timeline-filter.filter-completed.active{background:#E9E2D8!important;border-color:#DCD3C7!important;color:#51463D!important}
+
+
+/* Final English Garden Romance timeline palette */
+.timeline-state-completed{background:#F8F5EF!important;border-color:#EEEAE2!important;box-shadow:none!important}
+.timeline-state-completed .timeline-event-date,
+.timeline-state-completed .timeline-event-body b{color:#89847C!important}
+.timeline-state-completed .timeline-event-body span,
+.timeline-state-completed .timeline-event-body small{color:#969087!important}
+.timeline-state-completed .timeline-dot{background:#B8B1A6!important;box-shadow:0 0 0 1px #E7E1D7!important}
+.timeline-state-ongoing{background:#C7D0BD!important;border-color:#B4C0A9!important}
+.timeline-state-ongoing .timeline-event-body b{color:#40513F!important}
+.timeline-state-ongoing .timeline-event-body span,
+.timeline-state-ongoing .timeline-event-body small{color:#52634E!important}
+.timeline-state-ongoing .timeline-dot{background:#788B70!important;box-shadow:0 0 0 1px #AAB9A0!important}
+.timeline-state-next-upcoming{background:#E4D8C2!important;border-color:#D5C5A8!important}
+.timeline-state-next-upcoming .timeline-event-body b{color:#574936!important}
+.timeline-state-next-upcoming .timeline-event-body span,
+.timeline-state-next-upcoming .timeline-event-body small{color:#75634B!important}
+.timeline-state-next-upcoming .timeline-dot{background:#A58E69!important;box-shadow:0 0 0 1px #D0BE9F!important}
+.timeline-state-upcoming,.timeline-state-unscheduled{background:#FBF8F1!important;border-color:#E9E2D6!important}
+.timeline-state-upcoming .timeline-event-body b,
+.timeline-state-unscheduled .timeline-event-body b{color:#514A40!important}
+.timeline-state-upcoming .timeline-event-body span,
+.timeline-state-upcoming .timeline-event-body small,
+.timeline-state-unscheduled .timeline-event-body span,
+.timeline-state-unscheduled .timeline-event-body small{color:#81786C!important}
+.timeline-state-upcoming .timeline-dot,
+.timeline-state-unscheduled .timeline-dot{background:#B9B1A2!important;box-shadow:0 0 0 1px #DED6C9!important}
