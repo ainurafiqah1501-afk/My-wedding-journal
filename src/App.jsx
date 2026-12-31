@@ -309,11 +309,39 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
   return <section id="wj-dashboard-v3" className="journal-dashboard dashboard-v2">
     <div className="welcome dashboard-welcome"><div><div className="eyebrow">THE WEDDING JOURNAL</div><h1>Dashboard</h1><p>Ainur & Afiq · Our wedding journey ♡</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
     <div className="wedding-banner dashboard-wedding-banner"><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
-    <div className="dashboard-section"><div className="dashboard-section-heading"><h2>Our Progress</h2><span>{pct}% complete</span></div>
-      <div className="dashboard-stats dashboard-stats-editorial">
-        <div className="dashboard-stat stat-total"><span className="dashboard-stat-icon"><CheckSquare size={22}/></span><div><b>{tasks.length}</b><small>Total Tasks</small><em>Across all categories</em></div><span className="dashboard-stat-index">01</span></div>
-        <div className="dashboard-stat stat-complete"><span className="dashboard-stat-icon"><Check size={22}/></span><div><b>{completed}</b><small>Completed</small><em>Tasks finished</em></div><span className="dashboard-stat-index">02</span></div>
-        <div className="dashboard-stat stat-todo"><div className="dashboard-todo-top"><span className="dashboard-stat-icon"><Clock3 size={22}/></span><span className="dashboard-stat-index">03</span></div><div className="dashboard-todo-summary"><div><b>{remaining}</b><small>Tasks To Do</small></div><span>Remaining</span></div><div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div><div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div></div>
+    <div className="dashboard-section dashboard-progress-section">
+      <div className="dashboard-progress-shell">
+        <div className="dashboard-progress-heading">
+          <h2>Our Progress</h2>
+          <span>{pct}% complete</span>
+        </div>
+        <div className="dashboard-stats dashboard-stats-editorial">
+          <div className="dashboard-stat stat-total">
+            <span className="dashboard-stat-icon"><CheckSquare size={22}/></span>
+            <div className="dashboard-stat-copy">
+              <b>{tasks.length}</b>
+              <small>Total Tasks</small>
+              <em>Across all categories</em>
+            </div>
+          </div>
+          <div className="dashboard-stat stat-complete">
+            <span className="dashboard-stat-icon"><Check size={22}/></span>
+            <div className="dashboard-stat-copy">
+              <b>{completed}</b>
+              <small>Completed</small>
+              <em>Tasks finished</em>
+            </div>
+          </div>
+          <div className="dashboard-stat stat-todo">
+            <div className="dashboard-todo-top">
+              <div className="dashboard-todo-title"><Clock3 size={20}/><b>Tasks To Do</b></div>
+              <div className="dashboard-todo-percent"><strong>{100-pct}%</strong><small>Remaining</small></div>
+            </div>
+            <div className="dashboard-todo-number">{remaining}</div>
+            <div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div>
+            <div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div>
+          </div>
+        </div>
       </div>
     </div>
     <div className="dashboard-content-grid">
