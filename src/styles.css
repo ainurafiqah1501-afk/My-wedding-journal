@@ -504,3 +504,43 @@ body{background:#FFF8E8;color:#382C28}
 .hantaran-side-actions button{color:#24483D}
 .hantaran-side-actions button.danger-text,.hantaran-manage-item .danger-text{color:#8B3445}
 .hantaran-manage-item{background:#FFF8E8}
+
+/* Royal Songket colour pass: richer accents across every module */
+:root{--ivory:#FFF8E8;--paper:#FFF9EE;--surface:#FFFDF7;--ink:#382C28;--muted:#75665D;--forest:#24483D;--gold:#C49A42;--burgundy:#713744;--terracotta:#A85B50;--line:#E4D4B7}
+body,.app-shell{background:#FFF8E8!important;color:#382C28}
+.sidebar{background:#713744!important;border-color:#5D2937!important;color:#FFF8E8}
+.brand-mark,.brand b,.brand small,.nav-caption,.couple-note,.couple-note b{color:#F8E8C5!important}
+.nav-item{color:#F3E4D0!important}
+.nav-item:hover{background:#854858!important;color:#FFF8E8!important}
+.nav-item.active{background:#C49A42!important;color:#382C28!important;font-weight:700}
+.nav-dot{background:#F4D98E!important}
+.topbar{background:#FFF8E8!important;border-color:#DCC99F!important}
+.wedding-banner{background:linear-gradient(115deg,#713744 0%,#853D4C 62%,#A85B50 100%)!important;color:#FFF8E8!important;border:1px solid #C49A42!important;box-shadow:0 8px 22px #71374420}
+.wedding-banner .eyebrow,.wedding-banner-copy .eyebrow{color:#E7C779!important}
+.wedding-banner h2{color:#FFF4D8!important}
+.wedding-banner p{color:#F2DFC6!important}
+.banner-flower{color:#D7B45F!important;opacity:.8}
+.stat-grid .stat-card:nth-child(1){background:linear-gradient(145deg,#FFF0D2,#EBD3A5)!important;border-color:#D5AC59!important}
+.stat-grid .stat-card:nth-child(2){background:linear-gradient(145deg,#E4EBDD,#C8D9C6)!important;border-color:#A9C09F!important}
+.stat-grid .stat-card:nth-child(3){background:linear-gradient(145deg,#F5E0DC,#E8C3BE)!important;border-color:#D9A7A0!important}
+.stat-grid .stat-card:nth-child(4){background:linear-gradient(145deg,#E8DCEB,#D6C2DE)!important;border-color:#BCA4C7!important}
+.stat-card:nth-child(1) .stat-icon{background:#C49A42!important;color:#713744!important}.stat-card:nth-child(2) .stat-icon{background:#24483D!important;color:#FFF8E8!important}.stat-card:nth-child(3) .stat-icon{background:#A85B50!important;color:#FFF8E8!important}.stat-card:nth-child(4) .stat-icon{background:#713744!important;color:#FFF8E8!important}
+.stat-value,.stat-label{color:#382C28!important}
+.panel,.progress-card,.settings-card,.record-card,.guest-card,.budget-record-card,.hantaran-simple-side,.vendor-card,.gift-wishlist-card{background:#FFFDF7!important;border-color:#E1D1B4!important}
+.lower-grid .panel:nth-child(1){background:linear-gradient(145deg,#FFFDF7,#F5E6CD)!important}
+.lower-grid .panel:nth-child(2),.note-panel{background:linear-gradient(145deg,#E7EEE2,#D0DDCB)!important;border-color:#B6C9AE!important}
+.panel-heading h3,.panel h3,.card-top h3{color:#713744!important}
+.primary{background:#713744!important;color:#FFF8E8!important;border:1px solid #C49A42!important}.primary:hover{background:#5D2937!important}
+.secondary{background:#E8D7B2!important;color:#713744!important;border-color:#C49A42!important}
+.text-link,.subtle-link{color:#24483D!important}
+.progress-track,.category-progress-track{background:#EAD9B9!important}.progress-track div,.category-progress-track>span{background:linear-gradient(90deg,#C49A42,#A85B50)!important}
+.record-symbol{background:#E8D7B2!important;color:#713744!important}
+.record-card:nth-child(4n+1){background:#FFF9EE!important}.record-card:nth-child(4n+2){background:#F1F3E9!important}.record-card:nth-child(4n+3){background:#F8E9E5!important}.record-card:nth-child(4n){background:#F4EBD8!important}
+.vendor-card{background:#F1F3E9!important;border-color:#B9C9B1!important}.vendor-card-photo{background:#E7D8B8!important}.vendor-card-footer{border-color:#D8C69F!important}
+.budget-record-card:nth-child(3n+1){background:#F8EBD5!important}.budget-record-card:nth-child(3n+2){background:#E8EFE5!important}.budget-record-card:nth-child(3n){background:#F4E3E1!important}
+.guest-card:nth-child(3n+1){background:#F8E8E3!important}.guest-card:nth-child(3n+2){background:#EEF1E7!important}.guest-card:nth-child(3n){background:#F5EBD6!important}
+.hantaran-simple-side:nth-child(odd){background:#F7E9E5!important}.hantaran-simple-side:nth-child(even){background:#F0F2E9!important}.hantaran-summary,.hantaran-totals{background:#F2E4C8!important;border-color:#D8B96E!important}
+.gift-wishlist-card:nth-child(3n+1){background:#F7E9E5!important}.gift-wishlist-card:nth-child(3n+2){background:#EEF1E7!important}.gift-wishlist-card:nth-child(3n){background:#F5EBD6!important}
+.timeline-view-tabs{background:#E8D9BD!important;border:1px solid #D5B66F!important}.timeline-view-tabs button.active{background:#713744!important;color:#FFF8E8!important}
+.checklist-category-group:nth-child(3n+1) .checklist-category-heading h3{color:#713744!important}.checklist-category-group:nth-child(3n+2) .checklist-category-heading h3{color:#24483D!important}.checklist-category-group:nth-child(3n) .checklist-category-heading h3{color:#A85B50!important}
+.preview-banner{background:#F3E1D6!important;border-color:#D9B8A4!important;color:#713744!important}
