@@ -294,6 +294,12 @@ function ChecklistCategoryField({label,value,onChange,options,onAdd}){
 }
 
 function PageHeading({kicker,title,desc,action}){return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
+function dashboardDateTile(value){
+  if(!value) return null;
+  const date=new Date(`${value}T00:00:00`);
+  if(Number.isNaN(date.getTime())) return null;
+  return {month:date.toLocaleDateString('en-MY',{month:'short'}).toUpperCase(),day:date.getDate()};
+}
 function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
   const nextTasks=tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due_date||'9999-12-31').localeCompare(b.due_date||'9999-12-31')).slice(0,3);
   const completed=tasks.filter(t=>t.status==='Completed').length;
@@ -310,42 +316,44 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
     <div className="welcome dashboard-welcome"><div><div className="eyebrow">THE WEDDING JOURNAL</div><h1>Dashboard</h1><p>Ainur & Afiq · Our wedding journey ♡</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
     <div className="wedding-banner dashboard-wedding-banner"><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
     <div className="dashboard-section dashboard-progress-section">
-      <div className="dashboard-progress-shell">
-        <div className="dashboard-progress-heading">
-          <h2>Our Progress</h2>
-          <span>{pct}% complete</span>
-        </div>
-        <div className="dashboard-stats dashboard-stats-editorial">
-          <div className="dashboard-stat stat-total">
+      <div className="dashboard-section-heading">
+        <h2>Our Progress</h2>
+        <span>{pct}% complete</span>
+      </div>
+      <div className="dashboard-stats dashboard-stats-editorial">
+        <div className="dashboard-stat stat-total">
+          <div className="dashboard-stat-top">
             <span className="dashboard-stat-icon"><CheckSquare size={22}/></span>
-            <div className="dashboard-stat-copy">
-              <b>{tasks.length}</b>
-              <small>Total Tasks</small>
-              <em>Across all categories</em>
-            </div>
+            <b>{tasks.length}</b>
           </div>
-          <div className="dashboard-stat stat-complete">
+          <div className="dashboard-stat-copy">
+            <small>Total Tasks</small>
+            <em>Across all categories</em>
+          </div>
+        </div>
+        <div className="dashboard-stat stat-complete">
+          <div className="dashboard-stat-top">
             <span className="dashboard-stat-icon"><Check size={22}/></span>
-            <div className="dashboard-stat-copy">
-              <b>{completed}</b>
-              <small>Completed</small>
-              <em>Tasks finished</em>
-            </div>
+            <b>{completed}</b>
           </div>
-          <div className="dashboard-stat stat-todo">
-            <div className="dashboard-todo-top">
-              <div className="dashboard-todo-title"><Clock3 size={20}/><b>Tasks To Do</b></div>
-              <strong className="dashboard-todo-count">{remaining}</strong>
-            </div>
-            <div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div>
-            <div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div>
+          <div className="dashboard-stat-copy">
+            <small>Completed</small>
+            <em>Tasks finished</em>
           </div>
+        </div>
+        <div className="dashboard-stat stat-todo">
+          <div className="dashboard-todo-top">
+            <div className="dashboard-todo-title"><Clock3 size={20}/><b>Tasks To Do</b></div>
+            <strong className="dashboard-todo-count">{remaining}</strong>
+          </div>
+          <div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div>
+          <div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div>
         </div>
       </div>
     </div>
     <div className="dashboard-content-grid">
       <div className="panel dashboard-upcoming"><div className="panel-heading"><h3>Upcoming Tasks</h3><button className="subtle-link" onClick={()=>onGo('Checklist')}>View All <ArrowUpRight size={15}/></button></div>
-        {nextTasks.length?nextTasks.map(t=><div className="dashboard-task-row" key={t.id}><label className="task-check"><input type="checkbox" checked={t.status==='Completed'} onChange={()=>onToggleTask(t)} aria-label={`Mark ${t.title} complete`}/><span className="task-checkmark"><Check size={13}/></span></label><div className="dashboard-task-copy"><b>{t.title}</b><small>{t.category||'Uncategorised'}{t.assigned_to?` · ${t.assigned_to}`:''}</small></div><span className="dashboard-task-date">{t.due_date?dateLabel(t.due_date):'No date'}</span></div>):<EmptyMini text="Your next little steps will appear here."/>}
+        {nextTasks.length?nextTasks.map(t=>{const date=dashboardDateTile(t.due_date);return <div className="dashboard-task-row" key={t.id}><div className="dashboard-task-date-tile">{date?<><span>{date.month}</span><b>{date.day}</b></>:<><span>NO</span><b>DATE</b></>}</div><div className="dashboard-task-copy"><b>{t.title}</b><small>{t.category||'Uncategorised'}{t.assigned_to?` · ${t.assigned_to}`:''}</small></div><label className="task-check"><input type="checkbox" checked={t.status==='Completed'} onChange={()=>onToggleTask(t)} aria-label={`Mark ${t.title} complete`}/><span className="task-checkmark"><Check size={13}/></span></label></div>}):<EmptyMini text="Your next little steps will appear here."/>}
       </div>
       <div className="panel dashboard-checklist-progress"><div className="panel-heading"><h3>Checklist Progress</h3><button className="subtle-link" onClick={()=>onGo('Checklist')}>View Checklist <ArrowUpRight size={15}/></button></div>
         {rows.map(item=><div className={`category-progress-row ${item.color}`} key={item.category}><div className="category-progress-heading"><span className="category-progress-icon"><item.Icon size={20}/></span><b>{item.category}</b><small>{item.done} / {item.total}</small></div><div className="category-progress-track"><span style={{width:`${item.total?item.done/item.total*100:0}%`}}/></div></div>)}
