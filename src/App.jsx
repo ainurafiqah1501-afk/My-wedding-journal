@@ -41,9 +41,8 @@ const configs = {
     ['name','Nama','text',true],['amount','Amount (RM)','number'],['side','Side','select',['Pihak Lelaki','Pihak Perempuan']],['product_url','Link','url']
   ], title:'name', subtitle:r=>`${r.side||''} · ${money(r.amount??(Number(r.quantity||1)*Number(r.unit_price||0)))}` },
   Timeline: { table:'timeline_events', singular:'event', fields:[
-    ['title','Event title','text',true],['phase','Phase','select',['Pre-Wedding','Wedding Day','Post-Wedding','Milestones & Important Dates']],['category','Category','text'],['event_date','Date','date'],['start_time','Start time','time'],['end_time','End time','time'],
-    ['location','Location','text'],['person_in_charge','Person in charge','select',['Ainur','Afiq','Both','Others']],['pic_other','Other PIC','text'],
-    ['status','Status','select',['Planned','Confirmed','Completed']],['description','Description','textarea'],['notes','Notes','textarea']
+    ['title','Event','text',true],['phase','Phase','select',['Pre-Wedding','Wedding Day','Post-Wedding','Milestones & Important Dates']],['event_date','Date','date'],['start_time','Time','time'],
+    ['person_in_charge','Person in charge','select',['Ainur','Afiq','Both','Others']],['description','Description','textarea']
   ], title:'title', subtitle:r=>`${r.phase||'Pre-Wedding'} · ${r.event_date||'Date not set'}` },
   Inspiration: { table:'inspirations', singular:'inspiration', fields:[
     ['title','Title','text',true],['category','Category','text'],['image_url','Image URL','url'],
@@ -358,7 +357,9 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
 function eventTiming(row){
   if(!row.event_date)return null;
   const start=new Date(`${row.event_date}T${row.start_time||'00:00'}:00`);
-  const end=row.end_time?new Date(`${row.event_date}T${row.end_time}:00`):(row.start_time?new Date(start.getTime()+60*60*1000):new Date(`${row.event_date}T23:59:59`));
+  // A single entered time is used for the live marker; the event is treated as
+  // ongoing for one hour after its scheduled start, without asking for an end time.
+  const end=row.start_time?new Date(start.getTime()+60*60*1000):new Date(`${row.event_date}T23:59:59`);
   return {start,end};
 }
 function getTimelineState(row,now){
@@ -398,7 +399,7 @@ function TimelinePlanner({rows,onEdit,onDelete}){
     <p className="timeline-tip">Live status uses Malaysia date and time. Completed events stay visible but are shown more quietly. Use the filters to focus on what needs attention.</p>
   </div>
 }
-function TimelineEvent({row,state,onEdit,onDelete}){const labels={'completed':'Completed','ongoing':'Ongoing','next-upcoming':'Next upcoming','upcoming':'Upcoming','unscheduled':'Date to be set'};return <article className={`timeline-event timeline-state-${state}`}><div className="timeline-spine"><span className="timeline-dot"/></div><div className="timeline-event-content"><div className="timeline-event-date">{row.event_date?dateLabel(row.event_date):'Date to be set'}{row.start_time?` · ${row.start_time}`:''}{row.end_time?`–${row.end_time}`:''}</div><div className="timeline-event-body"><b>{row.title}</b><span>{row.category||row.phase||'Wedding event'}{row.location?` · ${row.location}`:''} · PIC: {row.person_in_charge||'Both'}</span>{row.notes&&<small>{row.notes}</small>}</div><div className="timeline-event-bottom"><span className={`timeline-state-pill ${state}`}>{labels[state]}</span><div className="timeline-event-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={14}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={14}/></button></div></div></div></article>}
+function TimelineEvent({row,state,onEdit,onDelete}){const labels={'completed':'Completed','ongoing':'Ongoing','next-upcoming':'Next upcoming','upcoming':'Upcoming','unscheduled':'Date to be set'};return <article className={`timeline-event timeline-state-${state}`}><div className="timeline-spine"><span className="timeline-dot"/></div><div className="timeline-event-content"><div className="timeline-event-date-row"><div className="timeline-event-date">{row.event_date?dateLabel(row.event_date):'Date to be set'}{row.start_time&&<span className="timeline-event-time">{row.start_time}</span>}</div><span className={`timeline-state-pill ${state}`}>{labels[state]}</span></div><div className="timeline-event-body"><b>{row.title}</b><span>Person in charge: {row.person_in_charge||'Both'}</span>{row.description&&<small>{row.description}</small>}</div><div className="timeline-event-bottom"><span className="timeline-phase-chip">{row.phase||'Pre-Wedding'}</span><div className="timeline-event-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={14}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={14}/></button></div></div></div></article>}
 
 function GuestList({rows,onEdit,onDelete}){
   const estimatedTotal=rows.reduce((sum,row)=>sum+Math.max(0,Number(row.estimated_pax||0)),0);

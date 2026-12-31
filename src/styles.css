@@ -346,3 +346,22 @@ body,.main{color:#3f302c}
 .timeline-state-pill.upcoming{background:#e6eadf;color:#627256}
 .timeline-state-pill.unscheduled{background:#eeeae3;color:#81776d}
 @media(max-width:760px){.timeline-event{flex-wrap:nowrap;align-items:stretch;gap:0}.timeline-event-content{width:100%;padding:12px}.timeline-event-date{width:auto;font-size:10px}.timeline-event-bottom{margin-top:9px}.timeline-event-actions{margin-left:auto}.timeline-track{padding-left:21px}.timeline-track:before{left:6px}.timeline-spine{left:-21px}}
+
+/* Timeline event details: date is the visual anchor, status sits opposite. */
+.timeline-event-date-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:11px}
+.timeline-event-date{display:flex;flex-direction:column;gap:3px;width:auto;margin:0;color:#55463e;font-size:15px;font-weight:750;letter-spacing:.01em;line-height:1.25}
+.timeline-event-time{font-size:12px;font-weight:600;color:#7b806c}
+.timeline-event-date-row .timeline-state-pill{margin:0;align-self:flex-start}
+.timeline-event-body{display:grid;gap:5px}
+.timeline-event-body b{font-size:16px;line-height:1.35;color:#49372f}
+.timeline-event-body span{font-size:11px;color:#796d63;line-height:1.5}
+.timeline-event-body small{font-size:11px;color:#76685e;line-height:1.5;margin-top:2px}
+.timeline-event-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(130,116,99,.13)}
+.timeline-phase-chip{font-size:10px;font-weight:650;color:#6f7966;background:#edf0e8;border:1px solid #e0e6da;border-radius:999px;padding:5px 9px}
+.timeline-event.timeline-state-completed .timeline-event-date{color:#6d655d}
+.timeline-event.timeline-state-completed .timeline-event-body b{color:#5f554e}
+.timeline-event.timeline-state-completed .timeline-event-body span,.timeline-event.timeline-state-completed .timeline-event-body small{color:#7b7168}
+.timeline-event.timeline-state-upcoming{background:#fffdf8!important;border-color:#e8e0d5!important}
+.timeline-state-pill.upcoming,.timeline-state-pill.unscheduled{background:#eeeae3;color:#81776d}
+.timeline-state-upcoming .timeline-dot,.timeline-state-unscheduled .timeline-dot{background:#b9b3a5;box-shadow:0 0 0 1px #ded8cd}
+@media(max-width:760px){.timeline-event-date-row{align-items:flex-start;gap:8px}.timeline-event-date{font-size:16px}.timeline-event-date-row .timeline-state-pill{font-size:9px;white-space:nowrap}.timeline-event-body b{font-size:16px}.timeline-event-content{padding:13px 14px}}
