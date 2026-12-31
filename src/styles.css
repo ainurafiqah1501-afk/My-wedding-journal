@@ -2358,31 +2358,171 @@ html,body,.app-shell,.main,.content{background:#FFF8E8!important;color:#382C28!i
 .budget-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(56,44,40,.13)}
 @media(max-width:600px){.budget-summary-grid{grid-template-columns:1fr 1fr!important}.budget-summary-primary{grid-column:1/-1}.budget-category-panel{padding:14px!important}.budget-category-row{grid-template-columns:minmax(105px,1fr) minmax(34px,.8fr) auto;gap:7px}.budget-category-row>strong{font-size:13px}.budget-record-card{padding:14px!important}}
 
-/* Reference-matched Budget + Checklist layout */
-.budget-reference-layout{background:#fff8e8;border-radius:24px;padding:22px 24px 28px;color:#382c28}
-.budget-add-expense{width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;background:#713744!important;color:#fff8e8!important;border:0!important;border-radius:18px!important;font-size:17px!important;font-weight:600}
-.budget-summary-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0!important}
-.budget-summary-card{min-height:145px!important;padding:19px 20px!important;border:0!important;border-radius:22px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
-.budget-summary-primary{grid-column:1/-1;background:#382c28!important;color:#fff8e8!important}
-.budget-summary-primary small,.budget-summary-primary b,.budget-summary-primary span{color:#fff8e8!important}
-.budget-summary-paid{background:#164f43!important;color:#fff8e8!important}
-.budget-summary-paid small,.budget-summary-paid b,.budget-summary-paid span{color:#fff8e8!important}
-.budget-summary-accent{background:#713744!important;color:#fff8e8!important}
-.budget-summary-accent small,.budget-summary-accent b,.budget-summary-accent span{color:#fff8e8!important}
-.budget-summary-card small{font-size:15px!important}.budget-summary-card b{font:36px 'Cormorant Garamond',serif!important;line-height:1.1}.budget-summary-card span{font-size:13px!important;line-height:1.4}
-.budget-category-panel{background:#eadcc4!important;border:0!important;border-radius:22px!important;padding:20px!important;margin-top:14px!important;box-shadow:none!important}
-.budget-category-panel .panel-heading{display:flex;justify-content:space-between;align-items:center;padding:0 0 14px!important;margin:0 0 5px!important;border-bottom:1px solid rgba(255,248,232,.8)}
-.budget-category-panel .panel-heading h3{font:27px 'Cormorant Garamond',serif!important;color:#713744!important}.budget-category-panel .panel-heading>span{font-size:13px;color:#78665c}
-.budget-category-row{display:block!important;padding:17px 0!important;border-bottom:1px solid rgba(255,248,232,.8)}.budget-category-row:last-child{border-bottom:0;padding-bottom:2px!important}
-.budget-category-title{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px}.budget-category-icon{background:transparent!important;color:#382c28!important;width:30px!important;height:30px!important}.budget-category-title>b{font-size:16px;font-weight:500}.budget-category-title>strong{font-size:15px;font-weight:500}
-.budget-category-bar{height:8px!important;margin:12px 0 10px!important;background:#fff8e8!important;border-radius:99px!important;overflow:hidden}.budget-category-bar>span{height:100%;display:block;background:#c49a42!important;border-radius:99px}
-.budget-category-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.budget-category-metrics>div{display:flex;flex-direction:column;gap:2px}.budget-category-metrics small{font-size:12px;color:#78665c}.budget-category-metrics b{font-size:14px;font-weight:500;color:#382c28}.budget-category-metrics .paid-value{color:#164f43}.budget-category-metrics .balance-value{color:#713744}
-.budget-reference-layout+.module-toolbar{margin-top:18px}.budget-reference-layout~.module-toolbar .searchbox{background:#fff8e8;border:1px solid #c49a42;border-radius:14px}.budget-record-list{display:block!important}.budget-record-card{background:transparent!important;border:0!important;border-radius:0!important;border-bottom:1px solid #dfcdb0!important;padding:15px 2px!important;margin:0!important;box-shadow:none!important}.budget-record-top{align-items:flex-start!important}.budget-record-top>div>h3{font-size:17px!important;color:#382c28!important}.budget-category-label{display:none!important}.budget-record-top>div>p{display:none!important}.budget-record-values-three{margin-top:9px!important}.budget-record-values-three>div{display:flex;flex-direction:column;gap:2px}.budget-record-values-three small{font-size:12px!important;color:#78665c!important}.budget-record-values-three b{font-size:15px!important;font-weight:500!important;color:#382c28!important}.budget-record-values-three>div:nth-child(2) b{color:#164f43!important}.budget-record-values-three>div:nth-child(3) b{color:#713744!important}.budget-record-actions{border:0!important;margin:0!important;padding:0!important;position:absolute;right:2px;top:13px}.budget-record-card{position:relative;padding-right:70px!important}.budget-record-top .pill{display:none!important}
-.checklist-snapshot{display:grid;gap:13px;margin:0 0 22px}.checklist-snapshot-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checklist-snapshot-stats>div{border-radius:20px;padding:18px 20px;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:6px}.checklist-snapshot-stats small{font-size:14px;color:#fff8e8}.checklist-snapshot-stats b{font:38px 'Cormorant Garamond',serif;color:#fff8e8}.snapshot-total{background:#713744}.snapshot-completed{background:#164f43}
-.snapshot-todo,.snapshot-panel{background:#eadcc4;border-radius:20px;padding:18px 20px}.snapshot-todo>div:first-child{display:flex;align-items:center;justify-content:space-between}.snapshot-todo>div:first-child span{font-size:17px}.snapshot-todo>div:first-child b{font:34px 'Cormorant Garamond',serif}.snapshot-track{height:9px;border-radius:99px;background:#d4bfa0;overflow:hidden;margin:12px 0 8px}.snapshot-track span{display:block;height:100%;background:#164f43;border-radius:99px}.snapshot-labels{display:flex;justify-content:space-between;color:#78665c;font-size:12px}
-.snapshot-panel h3{font:26px 'Cormorant Garamond',serif;color:#382c28;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #c49a42}.snapshot-task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(120,102,92,.18)}.snapshot-task:last-child{border-bottom:0}.snapshot-date,.checklist-date-tile{width:58px;min-width:58px;min-height:62px;border-radius:11px;background:#fff8e8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#713744}.snapshot-date span,.checklist-date-tile span{font-size:12px}.snapshot-date b,.checklist-date-tile b{font:23px 'Cormorant Garamond',serif;color:#382c28}.snapshot-task-copy{flex:1;min-width:0}.snapshot-task-copy b{font-size:15px;line-height:1.35;display:block}.snapshot-task-copy small{font-size:12px;color:#78665c}.snapshot-task .task-check{flex:none}
-.snapshot-category{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 0;color:#713744}.snapshot-category:nth-of-type(even){color:#164f43}.snapshot-category span{font-size:14px;color:#382c28}.snapshot-category small{font-size:13px;color:#78665c}.snapshot-category-track{grid-column:1/-1;height:7px;border-radius:99px;background:#d4bfa0;overflow:hidden}.snapshot-category-track i{height:100%;display:block;background:#713744;border-radius:99px}.snapshot-category:nth-of-type(even) .snapshot-category-track i{background:#164f43}
-.checklist-filter{margin:0 0 14px!important}.checklist-groups{display:grid;gap:16px}.checklist-category-group .checklist-category-heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:12px;background:transparent!important;color:#382c28!important;border:0!important;border-radius:0!important;border-bottom:2px solid #c49a42!important;padding:10px 2px 13px!important;margin:18px 0 5px!important}.checklist-category-title{display:flex;align-items:center;gap:10px;min-width:0}.checklist-category-title h3{font:22px 'Cormorant Garamond',serif!important;color:#382c28!important;margin:0}.checklist-category-icon{color:#713744;display:grid;place-items:center}.checklist-category-heading>span{color:#78665c!important;font-size:13px}.category-more{color:#713744!important;padding:0!important;min-width:22px}.category-more span{font-size:22px;line-height:1}
-.checklist-category-group .record-list{display:block!important}.checklist-category-group .checklist-task-card{display:grid!important;grid-template-columns:58px minmax(0,1fr) 24px;align-items:center;gap:12px;background:transparent!important;border:0!important;border-bottom:1px solid #e4d8c5!important;border-radius:0!important;padding:13px 2px!important;margin:0!important;box-shadow:none!important}.checklist-task-copy{min-width:0}.checklist-task-copy>b{display:block;font-size:16px;line-height:1.35;color:#382c28}.checklist-task-copy>small{display:block;font-size:13px;color:#78665c;margin-top:3px}.checklist-task-card.is-done .checklist-task-copy>b{color:#9a9086!important;text-decoration:line-through}.checklist-task-card.is-done .checklist-task-copy>small{color:#aaa096!important}.checklist-task-card .record-task-check{margin:0;justify-self:end}.checklist-row-actions{display:flex;gap:4px;margin-top:4px;opacity:.55}.checklist-row-actions .icon-btn{width:24px;height:22px;min-height:22px;padding:2px}.checklist-task-card.is-done .record-task-check span{background:#164f43!important;border-color:#164f43!important}
-@media(max-width:600px){.budget-reference-layout{padding:16px 14px 20px;border-radius:20px}.budget-summary-card{min-height:124px!important;padding:15px!important;border-radius:18px!important}.budget-summary-card b{font-size:30px!important}.budget-summary-card small{font-size:13px!important}.budget-category-panel{padding:16px 13px!important}.budget-category-panel .panel-heading h3{font-size:23px!important}.budget-category-title{grid-template-columns:27px minmax(0,1fr) auto;gap:7px}.budget-category-title>b{font-size:14px}.budget-category-title>strong{font-size:13px}.budget-category-metrics{gap:4px}.budget-category-metrics small{font-size:11px}.budget-category-metrics b{font-size:13px}.checklist-snapshot-stats>div{min-height:100px;padding:15px}.snapshot-panel,.snapshot-todo{padding:15px}.snapshot-panel h3{font-size:23px}.snapshot-task{gap:9px}.snapshot-date,.checklist-date-tile{width:52px;min-width:52px;min-height:58px}.snapshot-task-copy b{font-size:14px}.checklist-category-group .checklist-task-card{grid-template-columns:52px minmax(0,1fr) 23px;gap:9px}.checklist-task-copy>b{font-size:15px}.checklist-category-title h3{font-size:20px!important}}
-.checklist-all-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.checklist-all-heading h2{font:27px 'Cormorant Garamond',serif;color:#382c28;margin:0}.checklist-all-heading span{font-size:13px;color:#78665c;background:#eadcc4;border-radius:999px;padding:6px 11px}.checklist-search-toolbar{margin-top:0!important;margin-bottom:10px!important}.checklist-search-toolbar .searchbox{width:100%;max-width:100%;background:#fff8e8;border:1px solid #d4c3a6;border-radius:14px}.checklist-search-toolbar .searchbox input{font-size:15px}
+/* Final approved Wedding Journal dashboard, checklist and budget refinements. */
+#wj-dashboard-v3 .stat-total{background:#382C28!important;border-color:#382C28!important}
+#wj-dashboard-v3 .stat-total b,#wj-dashboard-v3 .stat-total small{color:#FFF8E8!important}
+#wj-dashboard-v3 .dashboard-stat{justify-content:flex-start!important;gap:12px!important}
+#wj-dashboard-v3 .dashboard-stat-copy{width:100%!important}
+#wj-dashboard-v3 .dashboard-stat-number-row{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:52px!important}
+#wj-dashboard-v3 .dashboard-stat-number-row>b{margin:0!important;font:42px/.98 'Cormorant Garamond',Georgia,serif!important}
+#wj-dashboard-v3 .dashboard-stat-number-row .dashboard-stat-icon{width:38px!important;height:38px!important;border-radius:0!important;background:transparent!important;color:#C49A42!important;display:grid!important;place-items:center!important}
+#wj-dashboard-v3 .stat-total .dashboard-stat-number-row>b{color:#FFF8E8!important}
+#wj-dashboard-v3 .stat-complete .dashboard-stat-number-row>b{color:#FFF8E8!important}
+#wj-dashboard-v3 .dashboard-upcoming .subtle-link{color:#713744!important;font-weight:600!important}
+#wj-dashboard-v3 .dashboard-checklist-progress .panel-heading .subtle-link{display:none!important}
+
+/* Budget: soft, light summary palette with the same dimensions as the other tab actions. */
+.budget-summary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.budget-summary-card{border:0!important;border-radius:17px!important;box-shadow:none!important;padding:16px 18px!important;min-height:118px!important}
+.budget-summary-primary{grid-column:1/-1!important;background:#E9DCC7!important}
+.budget-summary-paid{background:#E4EDE5!important}
+.budget-summary-accent{background:#F0E0E1!important}
+.budget-summary-card small,.budget-summary-card span{color:#78665C!important}
+.budget-summary-card b{color:#382C28!important;font:600 27px/1.15 'Cormorant Garamond',Georgia,serif!important}
+.budget-summary-paid b{color:#24483D!important}
+.budget-summary-accent b{color:#713744!important}
+.budget-category-panel{background:#E9DCC7!important;border:0!important;border-radius:18px!important;box-shadow:none!important;padding:18px!important;margin-top:14px!important}
+.budget-category-panel .panel-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 12px!important;padding-bottom:12px!important;border-bottom:1px solid #FFF8E8!important}
+.budget-category-panel .panel-heading h3{margin:0!important;color:#713744!important;font:500 25px/1.15 'Cormorant Garamond',Georgia,serif!important}
+.budget-category-panel .panel-heading>span{color:#78665C!important;font-size:12px!important;white-space:nowrap!important}
+.budget-category-row{display:block!important;padding:14px 0!important;border-top:1px solid #FFF8E8!important}
+.budget-category-row:first-of-type{border-top:0!important}
+.budget-category-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.budget-category-name{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important}
+.budget-category-name b{color:#382C28!important;font-size:15px!important;font-weight:600!important}
+.budget-category-icon{width:28px!important;height:28px!important;flex:0 0 28px!important;background:transparent!important;color:#382C28!important;border-radius:0!important}
+.budget-category-top>strong{color:#382C28!important;font-size:14px!important;white-space:nowrap!important}
+.budget-category-bar{height:7px!important;margin:10px 0 9px!important;background:#FFF8E8!important;border-radius:20px!important;overflow:hidden!important}
+.budget-category-bar>span{display:block!important;height:100%!important;background:#C49A42!important;border-radius:20px!important}
+.budget-category-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.budget-category-metrics>div{display:grid!important;gap:3px!important;min-width:0!important}
+.budget-category-metrics small,.budget-record-values small{color:#78665C!important;font-size:11px!important}
+.budget-category-metrics b{color:#382C28!important;font-size:13px!important;font-weight:600!important;overflow-wrap:anywhere!important}
+.budget-category-metrics .paid-value,.budget-record-values .paid-value{color:#24483D!important}
+.budget-category-metrics .balance-value,.budget-record-values .balance-value{color:#713744!important}
+.budget-record-list{display:grid!important;gap:15px!important}
+.budget-expense-group{display:grid!important;gap:0!important}
+.budget-expense-group-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;background:#DEC4A4!important;border:0!important;border-radius:12px!important;padding:12px 15px!important;margin:0 0 2px!important;color:#382C28!important}
+.budget-expense-group-heading>b{font:600 16px/1.2 Manrope,Arial,sans-serif!important}
+.budget-expense-group-heading>span{background:#D5B995!important;border-radius:20px!important;padding:5px 10px!important;color:#382C28!important;font-size:11px!important;white-space:nowrap!important}
+.budget-expense-row{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:13px 10px!important;margin:0!important;border-bottom:1px solid #D6C5A8!important}
+.budget-expense-row:last-child{border-bottom:0!important}
+.budget-expense-row-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:7px!important}
+.budget-expense-row-heading h3{margin:0!important;color:#382C28!important;font:500 18px/1.2 Manrope,Arial,sans-serif!important}
+.budget-expense-actions{display:flex!important;align-items:center!important;gap:7px!important;flex:none!important}
+.budget-expense-actions .icon-btn{width:27px!important;height:27px!important;min-width:27px!important;padding:5px!important;color:#713744!important}
+.budget-expense-row .budget-record-values{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+.budget-expense-row .budget-record-values>div{display:grid!important;gap:3px!important;min-width:0!important}
+.budget-expense-row .budget-record-values b{font-size:14px!important;color:#382C28!important;font-weight:500!important;overflow-wrap:anywhere!important}
+.budget-expense-row .budget-record-values .paid-value{color:#24483D!important}
+.budget-expense-row .budget-record-values .balance-value{color:#713744!important}
+
+/* Checklist dashboard: one shared task source drives this summary and the main dashboard. */
+.checklist-dashboard-overview{display:grid!important;gap:13px!important;margin-bottom:25px!important}
+.checklist-dashboard-heading{margin:0 0 2px!important}
+.checklist-dashboard-heading h1{margin:0 0 7px!important;color:#382C28!important;font:400 34px/1.1 'Cormorant Garamond',Georgia,serif!important}
+.checklist-dashboard-heading p{margin:0!important;color:#78665C!important;font-size:14px!important}
+.checklist-dashboard-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.checklist-dashboard-stat{min-width:0!important;min-height:126px!important;padding:17px 18px!important;border-radius:18px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:10px!important}
+.checklist-dashboard-stat.total{background:#382C28!important;color:#FFF8E8!important}
+.checklist-dashboard-stat.completed{background:#24483D!important;color:#FFF8E8!important}
+.checklist-dashboard-stat>small{font-size:14px!important;color:#FFF8E8!important}
+.checklist-dashboard-stat-number{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.checklist-dashboard-stat-number>b{font:400 40px/.95 'Cormorant Garamond',Georgia,serif!important;color:#FFF8E8!important}
+.checklist-dashboard-stat-number>svg{color:#C49A42!important;flex:none!important}
+.checklist-dashboard-todo{background:#E9DCC7!important;border-radius:18px!important;padding:18px!important;display:grid!important;gap:11px!important}
+.checklist-dashboard-todo-top,.checklist-dashboard-labels{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.checklist-dashboard-todo-top>b{font-size:16px!important;color:#382C28!important;font-weight:500!important}
+.checklist-dashboard-todo-top>strong{font:400 36px/1 'Cormorant Garamond',Georgia,serif!important;color:#382C28!important}
+.checklist-dashboard-track,.checklist-dashboard-category-track{height:8px!important;background:#D6BE9D!important;border-radius:20px!important;overflow:hidden!important}
+.checklist-dashboard-track>span,.checklist-dashboard-category-track>span{display:block!important;height:100%!important;background:#24483D!important;border-radius:20px!important}
+.checklist-dashboard-labels{font-size:12px!important;color:#78665C!important}
+.checklist-dashboard-panel{background:#E9DCC7!important;border-radius:18px!important;padding:18px!important;min-width:0!important}
+.checklist-dashboard-panel h2{margin:0!important;color:#382C28!important;font:400 27px/1.15 'Cormorant Garamond',Georgia,serif!important}
+.checklist-dashboard-divider{height:1px!important;background:#C49A42!important;margin:13px 0 4px!important}
+.checklist-dashboard-task{display:grid!important;grid-template-columns:56px minmax(0,1fr) 25px!important;align-items:center!important;gap:11px!important;padding:13px 0!important;border-bottom:1px solid #D6BE9D!important}
+.checklist-dashboard-task:last-child{border-bottom:0!important}
+.checklist-dashboard-date,.checklist-task-date{width:56px!important;min-height:57px!important;background:#FFF8E8!important;border-radius:11px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;color:#382C28!important}
+.checklist-dashboard-date>span,.checklist-task-date>span{font-size:11px!important;color:#713744!important;line-height:1.2!important}
+.checklist-dashboard-date>b,.checklist-task-date>b{font:500 20px/1.1 'Cormorant Garamond',Georgia,serif!important;color:#382C28!important}
+.checklist-dashboard-task-copy{min-width:0!important;display:grid!important;gap:3px!important}
+.checklist-dashboard-task-copy>b{font-size:14px!important;line-height:1.35!important;color:#382C28!important;overflow-wrap:anywhere!important}
+.checklist-dashboard-task-copy>small{font-size:11px!important;color:#78665C!important}
+.checklist-dashboard-task .task-check{width:24px!important;height:24px!important;margin:0!important}
+.checklist-dashboard-task .task-checkmark{width:23px!important;height:23px!important;border:2px solid #713744!important;background:transparent!important;border-radius:6px!important}
+.checklist-dashboard-category{padding:12px 0!important;border-bottom:0!important}
+.checklist-dashboard-category-top{display:grid!important;grid-template-columns:27px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;margin-bottom:8px!important;color:#713744!important}
+.checklist-dashboard-category:nth-of-type(even) .checklist-dashboard-category-top>svg{color:#24483D!important}
+.checklist-dashboard-category-top>b{font-size:14px!important;font-weight:500!important;color:#382C28!important}
+.checklist-dashboard-category-top>span{font-size:12px!important;color:#78665C!important;white-space:nowrap!important}
+.checklist-dashboard-category-track{height:7px!important}
+.checklist-dashboard-category-track>span{background:#713744!important}
+.checklist-full-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:25px 0 14px!important}
+.checklist-full-heading>div{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.checklist-full-heading h2{margin:0!important;color:#382C28!important;font:400 29px/1.1 'Cormorant Garamond',Georgia,serif!important}
+.checklist-full-heading>div>span{background:#F0E4CD!important;border-radius:20px!important;padding:5px 10px!important;color:#382C28!important;font-size:11px!important;white-space:nowrap!important}
+.checklist-full-heading .primary{min-height:40px!important;padding:9px 13px!important;white-space:nowrap!important}
+.checklist-toolbar{margin-bottom:10px!important}
+.checklist-filter{margin-bottom:15px!important}
+.checklist-filter button{border:0!important;background:#F0E4CD!important;color:#382C28!important;padding:7px 13px!important}
+.checklist-filter button.active{background:#E2F0E6!important;color:#176B4F!important;border:0!important}
+.checklist-category-group{margin:0 0 18px!important}
+.checklist-category-heading{display:flex!important;align-items:center!important;gap:10px!important;background:transparent!important;color:#382C28!important;border:0!important;border-radius:0!important;padding:8px 0 11px!important;margin:0!important}
+.checklist-category-title{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:1!important;color:#713744!important}
+.checklist-category-title h3{margin:0!important;color:#382C28!important;font:600 17px/1.2 Manrope,Arial,sans-serif!important}
+.checklist-category-count{color:#78665C!important;font-size:13px!important;white-space:nowrap!important}
+.checklist-category-menu{width:28px!important;height:28px!important;min-width:28px!important;color:#713744!important}
+.checklist-category-progress{height:2px!important;background:#C49A42!important;margin-bottom:3px!important}
+.checklist-category-progress>span{display:block!important;height:100%!important;background:#713744!important}
+.checklist-task-list{display:grid!important}
+.checklist-task-row{display:grid!important;grid-template-columns:58px minmax(0,1fr) 25px!important;align-items:center!important;gap:12px!important;padding:13px 0!important;border-bottom:1px solid #E4D8C2!important}
+.checklist-task-date{width:58px!important;min-height:59px!important;background:#EEDFC3!important;border-radius:11px!important}
+.checklist-task-copy{display:grid!important;gap:3px!important;min-width:0!important}
+.checklist-task-copy>b{font-size:15px!important;line-height:1.35!important;font-weight:500!important;color:#382C28!important;overflow-wrap:anywhere!important}
+.checklist-task-copy>small{font-size:12px!important;color:#78665C!important}
+.checklist-task-row.is-done .checklist-task-copy>b{color:#9B9288!important;text-decoration:line-through!important}
+.checklist-task-row.is-done .checklist-task-copy>small{color:#AAA198!important}
+.checklist-task-row .record-task-check{margin:0!important;justify-self:end!important}
+.checklist-task-row.is-done .record-task-check span{background:#24483D!important;border-color:#24483D!important;color:#FFF8E8!important}
+@media(max-width:600px){
+ .budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .budget-summary-primary{grid-column:1/-1!important}
+ .budget-summary-card{padding:14px!important;min-height:108px!important}
+ .budget-summary-card b{font-size:24px!important}
+ .budget-category-panel{padding:14px!important}
+ .budget-category-panel .panel-heading h3{font-size:23px!important}
+ .budget-category-name b{font-size:13px!important}
+ .budget-category-metrics{gap:5px!important}
+ .budget-category-metrics small{font-size:10px!important}
+ .budget-category-metrics b{font-size:12px!important}
+ .budget-expense-row{padding:12px 8px!important}
+ .budget-expense-row-heading h3{font-size:16px!important}
+ .budget-expense-row .budget-record-values b{font-size:13px!important}
+ .checklist-dashboard-heading h1{font-size:31px!important}
+ .checklist-dashboard-stats{gap:9px!important}
+ .checklist-dashboard-stat{min-height:118px!important;padding:14px!important}
+ .checklist-dashboard-stat-number>b{font-size:36px!important}
+ .checklist-dashboard-panel{padding:15px!important}
+ .checklist-dashboard-panel h2{font-size:24px!important}
+ .checklist-dashboard-task{grid-template-columns:52px minmax(0,1fr) 23px!important;gap:8px!important}
+ .checklist-dashboard-date{width:52px!important;min-height:55px!important}
+ .checklist-dashboard-task-copy>b{font-size:13px!important}
+ .checklist-full-heading{align-items:flex-start!important}
+ .checklist-full-heading>div{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+ .checklist-full-heading h2{font-size:26px!important}
+ .checklist-full-heading .primary{padding:8px 10px!important;font-size:12px!important}
+ .checklist-task-row{grid-template-columns:54px minmax(0,1fr) 24px!important;gap:9px!important}
+ .checklist-task-date{width:54px!important;min-height:56px!important}
+ .checklist-task-copy>b{font-size:14px!important}
+}
+/* Main Dashboard Budget Snapshot follows the supplied original light card treatment. */
+#wj-dashboard-v3 .dashboard-budget-snapshot{background:#E9DCC7!important;border:0!important;border-radius:18px!important;padding:19px!important;color:#382C28!important;box-shadow:none!important}
+#wj-dashboard-v3 .dashboard-budget-snapshot .panel-heading{border-bottom:1px solid #C49A42!important;padding-bottom:12px!important}
+#wj-dashboard-v3 .dashboard-budget-snapshot .panel-heading h3{color:#382C28!important;font:500 27px/1.15 'Cormorant Garamond',Georgia,serif!important}
+#wj-dashboard-v3 .dashboard-budget-snapshot .subtle-link{color:#713744!important}
+#wj-dashboard-v3 .dashboard-budget-total span{color:#8A795B!important}
+#wj-dashboard-v3 .dashboard-budget-total b{color:#382C28!important}
+#wj-dashboard-v3 .dashboard-budget-total svg{color:#A17B32!important}
+#wj-dashboard-v3 .dashboard-budget-pair>div{background:#DEC4A4!important;border-radius:12px!important}
+#wj-dashboard-v3 .dashboard-budget-pair small{color:#78665C!important}
+#wj-dashboard-v3 .dashboard-budget-pair b{color:#382C28!important}
