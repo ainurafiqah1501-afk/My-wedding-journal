@@ -295,29 +295,25 @@ function ChecklistCategoryField({label,value,onChange,options,onAdd}){
 
 function PageHeading({kicker,title,desc,action}){return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
 function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,payments,actual,deposits,balance,guests,attending,pending,onGo,onToggleTask}){
-  const nextTasks=tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due_date||'9999').localeCompare(b.due_date||'9999')).slice(0,4);
+  const nextTasks=tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due_date||'9999-12-31').localeCompare(b.due_date||'9999-12-31')).slice(0,3);
   const completed=tasks.filter(t=>t.status==='Completed').length;
-  const defaultChecklistCategories=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];
-  const categories=[...new Set([...defaultChecklistCategories,...checklistCategories,...tasks.map(t=>t.category).filter(Boolean)])].filter(category=>category!=='Documents & Nikah').sort((a,b)=>a==='Others'?1:b==='Others'?-1:a.localeCompare(b));
-  const categoryIcons={'Planning & Admin':ClipboardList,'Venue & Setup':Landmark,'Attire & Beauty':Flower2,'Food & Catering':Utensils,'Guests & Invitations':Users,'Hantaran & Gifts':Gift,'Photography & Media':Camera,'Ceremony & Reception':HeartHandshake,'Others':Shapes};
-  const categoryRows=categories.map((category,index)=>{const rows=tasks.filter(t=>t.category===category);return {category,done:rows.filter(t=>t.status==='Completed').length,total:rows.length,Icon:categoryIcons[category]||Shapes,color:index%2===0?'burgundy':'emerald'};});
+  const remaining=Math.max(0,tasks.length-completed);
+  const defaultCategories=['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others'];
+  const categories=[...new Set([...defaultCategories,...checklistCategories,...tasks.map(t=>t.category).filter(Boolean)])].filter(x=>x!=='Documents & Nikah').sort((a,b)=>a==='Others'?1:b==='Others'?-1:defaultCategories.indexOf(a)===-1?1:defaultCategories.indexOf(b)===-1?-1:defaultCategories.indexOf(a)-defaultCategories.indexOf(b));
+  const icons={'Planning & Admin':ClipboardList,'Venue & Setup':Landmark,'Attire & Beauty':Flower2,'Food & Catering':Utensils,'Guests & Invitations':Users,'Hantaran & Gifts':Gift,'Photography & Media':Camera,'Ceremony & Reception':HeartHandshake,'Others':Shapes};
+  const rows=categories.map((category,i)=>{const aliases=category==='Venue & Setup'?['Venue & Setup','Venue & Ceremony']:[category];const items=tasks.filter(t=>aliases.includes(t.category));return {category,done:items.filter(t=>t.status==='Completed').length,total:items.length,Icon:icons[category]||Shapes,color:i%2===0?'burgundy':'emerald'};});
   const weddingDate=wedding.wedding_date?new Date(`${wedding.wedding_date}T00:00:00`).toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Add your wedding date in Settings';
-  const countdownDays=days===null?null:Math.max(0,days), months=countdownDays===null?null:Math.floor(countdownDays/30), weeks=countdownDays===null?null:Math.floor((countdownDays%30)/7), extraDays=countdownDays===null?null:countdownDays%7;
-  const overall=tasks.length?Math.round(completed/tasks.length*100):0;
-  return <section className="journal-dashboard">
+  const countdown=days===null?null:Math.max(0,days);
+  const pct=tasks.length?Math.round(completed/tasks.length*100):0;
+  const quick=[['Checklist',CheckSquare],['Budget',Wallet],['Guest List',Users],['Hantaran',Gift]];
+  return <section className="journal-dashboard dashboard-v2">
     <div className="welcome dashboard-welcome"><div><div className="eyebrow">THE WEDDING JOURNAL</div><h1>Dashboard</h1><p>Ainur & Afiq · Our wedding journey ♡</p></div><div className="welcome-flower"><Flower2 size={54}/></div></div>
-    <div className="wedding-banner dashboard-wedding-banner">
-      <div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div>
-      <div className="wedding-banner-copy"><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p></div>
-      <div className="dashboard-countdown-feature"><div className="dashboard-countdown-main"><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdownDays===null?'—':countdownDays}<small>days to go</small></div><p>Until our akad nikah</p></div>
-        <div className="dashboard-countdown-units"><div><b>{months===null?'—':String(months).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{weeks===null?'—':String(weeks).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{extraDays===null?'—':String(extraDays).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={28}/></div>
-      </div>
-    </div>
-    <div className="dashboard-section"><div className="dashboard-section-heading"><h2>Our Progress</h2><span>{overall}% complete</span></div>
+    <div className="wedding-banner dashboard-wedding-banner"><div className="dashboard-banner-top"><span className="eyebrow">✦ OUR WEDDING CELEBRATION ✦</span><Sparkles size={18}/></div><h2>{wedding.theme||'Balairung Kasih'}</h2><p>{weddingDate}</p><div className="dashboard-countdown-feature"><div><span className="eyebrow">WEDDING COUNTDOWN</span><div className="dashboard-countdown-number">{countdown===null?'—':countdown}<small>days to go</small></div><p>Until our akad nikah</p></div><div className="dashboard-countdown-units"><div><b>{countdown===null?'—':String(Math.floor(countdown/30)).padStart(2,'0')}</b><small>MONTHS</small></div><div><b>{countdown===null?'—':String(Math.floor((countdown%30)/7)).padStart(2,'0')}</b><small>WEEKS</small></div><div><b>{countdown===null?'—':String(countdown%7).padStart(2,'0')}</b><small>DAYS</small></div></div><div className="dashboard-countdown-emblem"><Heart size={27}/></div></div></div>
+    <div className="dashboard-section"><div className="dashboard-section-heading"><h2>Our Progress</h2><span>{pct}% complete</span></div>
       <div className="dashboard-stats dashboard-stats-editorial">
         <div className="dashboard-stat stat-total"><span className="dashboard-stat-icon"><CheckSquare size={22}/></span><div><b>{tasks.length}</b><small>Total Tasks</small><em>Across all categories</em></div><span className="dashboard-stat-index">01</span></div>
         <div className="dashboard-stat stat-complete"><span className="dashboard-stat-icon"><Check size={22}/></span><div><b>{completed}</b><small>Completed</small><em>Tasks finished</em></div><span className="dashboard-stat-index">02</span></div>
-        <div className="dashboard-stat stat-todo"><div className="dashboard-todo-top"><span className="dashboard-stat-icon"><Clock3 size={22}/></span><span className="dashboard-stat-index">03</span></div><div className="dashboard-todo-summary"><div><b>{tasks.length-completed}</b><small>Tasks To Do</small></div><span>Remaining</span></div><div className="dashboard-overall-track"><span style={{width:`${overall}%`}}/></div><div className="dashboard-overall-labels"><small>{overall}% completed</small><small>{100-overall}% remaining</small></div></div>
+        <div className="dashboard-stat stat-todo"><div className="dashboard-todo-top"><span className="dashboard-stat-icon"><Clock3 size={22}/></span><span className="dashboard-stat-index">03</span></div><div className="dashboard-todo-summary"><div><b>{remaining}</b><small>Tasks To Do</small></div><span>Remaining</span></div><div className="dashboard-overall-track"><span style={{width:`${pct}%`}}/></div><div className="dashboard-overall-labels"><small>{pct}% completed</small><small>{100-pct}% remaining</small></div></div>
       </div>
     </div>
     <div className="dashboard-content-grid">
@@ -325,13 +321,10 @@ function Dashboard({wedding,days,progress,tasks,checklistCategories=[],expenses,
         {nextTasks.length?nextTasks.map(t=><div className="dashboard-task-row" key={t.id}><label className="task-check"><input type="checkbox" checked={t.status==='Completed'} onChange={()=>onToggleTask(t)} aria-label={`Mark ${t.title} complete`}/><span className="task-checkmark"><Check size={13}/></span></label><div className="dashboard-task-copy"><b>{t.title}</b><small>{t.category||'Uncategorised'}{t.assigned_to?` · ${t.assigned_to}`:''}</small></div><span className="dashboard-task-date">{t.due_date?dateLabel(t.due_date):'No date'}</span></div>):<EmptyMini text="Your next little steps will appear here."/>}
       </div>
       <div className="panel dashboard-checklist-progress"><div className="panel-heading"><h3>Checklist Progress</h3><button className="subtle-link" onClick={()=>onGo('Checklist')}>View Checklist <ArrowUpRight size={15}/></button></div>
-        {categoryRows.map(item=><div className={`category-progress-row ${item.color}`} key={item.category}><span className="category-progress-icon"><item.Icon size={20}/></span><b>{item.category}</b><div className="category-progress-track"><span style={{width:`${item.total?item.done/item.total*100:0}%`}}/></div><small>{item.done} / {item.total}</small></div>)}
+        {rows.map(item=><div className={`category-progress-row ${item.color}`} key={item.category}><span className="category-progress-icon"><item.Icon size={20}/></span><b>{item.category}</b><div className="category-progress-track"><span style={{width:`${item.total?item.done/item.total*100:0}%`}}/></div><small>{item.done} / {item.total}</small></div>)}
       </div>
     </div>
-    <div className="panel dashboard-budget-snapshot"><div className="panel-heading"><h3>Budget Snapshot</h3><button className="subtle-link" onClick={()=>onGo('Budget')}>View Budget <ArrowUpRight size={15}/></button></div>
-      <div className="dashboard-budget-total"><span>ACTUAL SPENDING</span><b>{money(actual)}</b><Wallet size={25}/></div>
-      <div className="dashboard-budget-pair"><div><small>Paid So Far</small><b>{money(deposits)}</b></div><div><small>Outstanding</small><b>{money(balance)}</b></div></div>
-    </div>
+    <div className="panel dashboard-budget-snapshot"><div className="panel-heading"><h3>Budget Snapshot</h3><button className="subtle-link" onClick={()=>onGo('Budget')}>View Budget <ArrowUpRight size={15}/></button></div><div className="dashboard-budget-total"><span>ACTUAL SPENDING</span><b>{money(actual)}</b><Wallet size={25}/></div><div className="dashboard-budget-pair"><div><small>Paid So Far</small><b>{money(deposits)}</b></div><div><small>Outstanding</small><b>{money(balance)}</b></div></div></div>
   </section>
 }
 function eventTiming(row){
