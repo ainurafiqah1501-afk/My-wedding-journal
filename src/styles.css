@@ -3120,46 +3120,59 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
 }
 
 
-/* Budget page refinement: applied to the stylesheet imported by src/main.jsx */
-.budget-summary-card > b {
-  font-size: clamp(1.55rem, 5vw, 2rem) !important;
-  line-height: 1.12 !important;
-  letter-spacing: 0 !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-  white-space: normal !important;
+/* Vendor card polish: consistent colour, compact action buttons, 3:2 photos, clearer category headings. */
+.vendor-card,
+.vendor-card:nth-child(odd),
+.vendor-card:nth-child(even) {
+  background: #FFF8E8 !important;
 }
-.budget-expense-group-heading {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-bottom: 1px solid #C49A42 !important;
-  border-radius: 0 !important;
-  padding: 0 2px 8px !important;
-  margin: 0 0 8px !important;
-  color: #713744 !important;
+.vendor-card-photo {
+  width: 100px !important;
+  height: 66.67px !important;
+  min-height: 66.67px !important;
+  aspect-ratio: 3 / 2 !important;
+  align-self: center !important;
+  overflow: hidden !important;
+  background: #FFF8E8 !important;
 }
-.budget-expense-group-heading > b {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 23px !important;
-  font-weight: 600 !important;
-  line-height: 1.15 !important;
-  color: #713744 !important;
+.vendor-card-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 2 !important;
+  object-fit: cover !important;
 }
-.budget-expense-group-heading > span {
-  background: transparent !important;
-  border-radius: 0 !important;
+.vendor-photo-placeholder {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 2 !important;
+}
+.vendor-card-footer .vendor-icon-actions a,
+.vendor-card-footer .vendor-icon-actions button {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
   padding: 0 !important;
-  color: #806B55 !important;
-  font-family: Manrope, Arial, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
 }
-@media (max-width: 600px) {
-  .budget-summary-card > b { font-size: 23px !important; }
-  .budget-expense-group-heading > b { font-size: 22px !important; }
+.vendor-card-footer .vendor-icon-actions a svg,
+.vendor-card-footer .vendor-icon-actions button svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+.vendor-category-group .checklist-category-heading {
+  color: #713744 !important;
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  margin: 12px 0 8px !important;
+  padding: 0 0 7px !important;
+  border-bottom: 1px solid #C49A42 !important;
+}
+@media (max-width: 560px) {
+  .vendor-card { grid-template-columns: 100px minmax(0,1fr) !important; }
+  .vendor-card-photo { width: 100px !important; height: 66.67px !important; min-height: 66.67px !important; }
+  .vendor-card-photo img { height: 66.67px !important; min-height: 0 !important; }
 }
