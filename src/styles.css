@@ -2781,3 +2781,185 @@ input::placeholder, textarea::placeholder {
     --wj-size-number: 29px;
   }
 }
+
+/* ==========================================================
+   THE WEDDING JOURNAL | GLOBAL COMPACT SPACING
+   Applies consistently to every module without changing
+   approved colours, typography, content, or interactions.
+   ========================================================== */
+:root {
+  --wj-space-section: 16px;
+  --wj-space-card: 14px;
+  --wj-space-row: 8px;
+}
+
+.content {
+  gap: var(--wj-space-section) !important;
+  padding-top: 18px !important;
+  padding-bottom: 24px !important;
+}
+.page-heading,
+.page-intro,
+.content > .page-intro,
+.guest-list-heading {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+.page-heading p,
+.page-description,
+.content > .page-intro,
+.guest-list-heading p {
+  margin-top: 5px !important;
+  margin-bottom: 0 !important;
+  line-height: 1.45 !important;
+}
+.content section,
+.content .panel,
+.content .card,
+.content .dashboard-section,
+.content .budget-category-panel,
+.content .checklist-dashboard-panel {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.panel,
+.card,
+.dashboard-section,
+.budget-category-panel,
+.checklist-dashboard-panel {
+  padding: var(--wj-space-card) !important;
+}
+.panel-heading,
+.card-top,
+.section-heading,
+.dashboard-section-heading {
+  margin-bottom: 9px !important;
+  gap: 8px !important;
+}
+.content h2,
+.content h3 {
+  margin-top: 0 !important;
+  margin-bottom: 7px !important;
+}
+.content p {
+  margin-top: 4px !important;
+  margin-bottom: 7px !important;
+}
+.content .grid,
+.content .summary-grid,
+.content .stats-grid,
+.content .budget-summary-grid {
+  gap: 10px !important;
+}
+.content .list,
+.content .record-list,
+.content .task-list {
+  gap: 7px !important;
+}
+.content button,
+.content .primary,
+.content .secondary {
+  min-height: 38px;
+}
+
+/* Checklist and dashboard task rows */
+.checklist-full-heading { margin: 15px 0 9px !important; }
+.checklist-toolbar { margin-bottom: 7px !important; }
+.checklist-filter { margin-bottom: 9px !important; }
+.checklist-category-group { margin-bottom: 12px !important; }
+.checklist-category-heading { padding: 6px 0 8px !important; }
+.checklist-task-row { padding: 9px 0 !important; gap: 9px !important; }
+.checklist-task-date { min-height: 52px !important; }
+.checklist-dashboard-task { padding: 9px 0 !important; gap: 9px !important; }
+.checklist-dashboard-category { padding: 8px 0 !important; }
+.checklist-dashboard-panel { padding: 14px !important; }
+.checklist-dashboard-todo { padding: 14px !important; gap: 8px !important; }
+.checklist-dashboard-divider { margin: 9px 0 2px !important; }
+
+/* Budget and expense records */
+.budget-summary-grid { gap: 9px !important; }
+.budget-summary-card { padding: 14px !important; }
+.budget-category-row { padding: 12px 0 !important; }
+.budget-record-group,
+.budget-expense-group { margin-bottom: 12px !important; }
+.budget-expense-group-heading { margin-bottom: 7px !important; }
+.budget-record-top { margin-bottom: 5px !important; }
+.budget-record-values { gap: 8px !important; }
+
+/* Guest list */
+.guest-module-refined { gap: 13px !important; }
+.guest-module-refined .guest-category-groups { gap: 15px !important; }
+.guest-module-refined .guest-category-heading { padding-bottom: 6px !important; margin-bottom: 4px !important; }
+.guest-module-refined .guest-card-simple { padding: 6px 2px !important; }
+.guest-module-refined .guest-card-top { gap: 8px !important; }
+
+/* Vendors, payments, registry, timeline, hantaran and other modules */
+.vendor-card,
+.payment-card,
+.timeline-card,
+.gift-card,
+.hantaran-card,
+.inspiration-card,
+.document-card,
+.gallery-card {
+  margin-bottom: 10px !important;
+  padding: 13px !important;
+}
+.vendor-card-title,
+.payment-card-heading,
+.timeline-card-heading,
+.gift-card-heading,
+.hantaran-card-heading {
+  margin-bottom: 7px !important;
+}
+.form-grid,
+.form-row,
+.search-toolbar,
+.filter-toolbar {
+  gap: 9px !important;
+}
+.empty-state { padding: 18px 12px !important; }
+
+@media (max-width: 600px) {
+  .content { gap: 13px !important; padding: 14px 12px 20px !important; }
+  .page-heading, .page-intro, .content > .page-intro, .guest-list-heading { margin-bottom: 9px !important; }
+  .panel, .card, .dashboard-section, .budget-category-panel, .checklist-dashboard-panel { padding: 12px !important; }
+  .content .grid, .content .summary-grid, .content .stats-grid, .content .budget-summary-grid { gap: 8px !important; }
+  .checklist-task-row { grid-template-columns: 52px minmax(0,1fr) 24px !important; gap: 8px !important; padding: 8px 0 !important; }
+  .checklist-task-date { width: 52px !important; min-height: 49px !important; }
+  .checklist-dashboard-task { grid-template-columns: 52px minmax(0,1fr) 24px !important; gap: 8px !important; padding: 8px 0 !important; }
+  .checklist-dashboard-date { width: 52px !important; min-height: 50px !important; }
+  .guest-module-refined .guest-category-groups { gap: 13px !important; }
+  .vendor-card, .payment-card, .timeline-card, .gift-card, .hantaran-card, .inspiration-card, .document-card, .gallery-card { padding: 11px !important; margin-bottom: 8px !important; }
+}
+
+/* Vendor list: tighten vertical rhythm between cards and category groups. */
+.vendor-groups{gap:8px!important}
+.vendor-category-group{margin:0!important;padding:0!important}
+.vendor-card-grid{gap:8px!important}
+.vendor-category-group .checklist-category-heading{margin:0 0 6px!important;padding:4px 0 6px!important}
+
+/* Hantaran editorial refresh: warm brown summary, burgundy action, paired beige lists. */
+.hantaran-add-button{background:#783B4A!important;border-color:#C49A42!important;color:#FFF8E8!important}
+.hantaran-editorial-summary{background:#3B2B23!important;border:1px solid #C49A42!important;border-radius:18px!important;padding:20px!important;color:#FFF5E7!important;margin:14px 0 12px!important}
+.hantaran-summary-kicker{display:flex;align-items:center;justify-content:space-between;color:#C49A42;font-size:10px;font-weight:700;letter-spacing:1.5px}
+.hantaran-editorial-summary h2{font-family:var(--font-heading,'Cormorant Garamond',Georgia,serif);font-size:clamp(27px,6vw,36px);font-weight:500;line-height:1.08;margin:12px 0 4px;color:#FFF5E7}
+.hantaran-editorial-summary>p{margin:0;color:#E8D6C1;font-size:14px}
+.hantaran-summary-sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:17px 0 14px;margin-top:14px;border-top:1px solid #80634B}
+.hantaran-summary-sides>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.hantaran-summary-sides small{font-size:10px;letter-spacing:1px;color:#D7C5AE}
+.hantaran-summary-sides b{font-family:var(--font-heading,'Cormorant Garamond',Georgia,serif);font-size:clamp(22px,5vw,29px);font-weight:500;color:#FFF5E7;white-space:nowrap}
+.hantaran-combined-total{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #80634B;padding-top:12px;color:#E8D6C1;font-size:13px}
+.hantaran-combined-total b{font-family:var(--font-heading,'Cormorant Garamond',Georgia,serif);font-size:clamp(25px,6vw,32px);font-weight:500;color:#C49A42;white-space:nowrap}
+.hantaran-browse-panel{background:#EEDFC8!important;border:1px solid #D8C19A;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.hantaran-browse-label{display:block;color:#827365;font-size:10px;font-weight:700;letter-spacing:1.2px;margin:0 0 9px}
+.hantaran-browse-panel .hantaran-tabs{margin:0;display:grid;grid-template-columns:.7fr 1fr 1.2fr;gap:8px}
+.hantaran-browse-panel .hantaran-tabs button{padding:10px 8px;font-size:12px;border:0;background:#FFF8E8;color:#49352C;border-radius:999px}
+.hantaran-browse-panel .hantaran-tabs button.selected{background:#174F43;color:#FFF8E8}
+.hantaran-simple-list{gap:12px!important}
+.hantaran-simple-side{background:#F2DFCB!important;border-color:#D9C2A8!important}
+.hantaran-simple-side:nth-child(odd),.hantaran-simple-side:nth-child(even){background:#F2DFCB!important}
+.hantaran-simple-row{border-top:0!important;border-bottom:1px solid rgba(73,53,44,.10);padding:10px 0!important;gap:8px!important}
+.hantaran-simple-row:last-of-type{border-bottom:0}
+.hantaran-simple-heading{margin-bottom:7px!important}
+@media(max-width:560px){.hantaran-editorial-summary{padding:16px!important}.hantaran-summary-sides{gap:8px}.hantaran-summary-sides b{font-size:22px}.hantaran-browse-panel{padding:10px}.hantaran-browse-panel .hantaran-tabs{gap:6px}.hantaran-browse-panel .hantaran-tabs button{font-size:11px;padding:9px 5px}}
