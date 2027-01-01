@@ -470,7 +470,7 @@ function getTimelineState(row,now){
 }
 function TimelinePlanner({rows,onEdit,onDelete}){
   const [view,setView]=useState('Timeline');
-  const [filter,setFilter]=useState('All');
+  const [filtersSelected,setFiltersSelected]=useState(['All']);
   const [now,setNow]=useState(()=>new Date());
   const phases=['Pre-Wedding','Wedding Day','Post-Wedding','Milestones & Important Dates'];
   useEffect(()=>{const timer=setInterval(()=>setNow(new Date()),15000);return ()=>clearInterval(timer);},[]);
@@ -479,7 +479,8 @@ function TimelinePlanner({rows,onEdit,onDelete}){
   const nextId=future[0]?.id;
   const stateFor=row=>{const state=getTimelineState(row,now);return state==='upcoming'&&row.id===nextId?'next-upcoming':state;};
   const filters=[['All','All'],['Next upcoming','next-upcoming'],['Ongoing','ongoing'],['Upcoming','upcoming'],['Completed','completed'],['Unscheduled','unscheduled']];
-  const visible=sorted.filter(row=>filter==='All'||stateFor(row)===filter);
+  const visible=sorted.filter(row=>filtersSelected.includes('All')||filtersSelected.includes(stateFor(row)));
+  const toggleTimelineFilter=key=>setFiltersSelected(current=>key==='All'?['All']:(current.includes(key)?(current.filter(x=>x!==key).length?current.filter(x=>x!==key):['All']):[...current.filter(x=>x!=='All'),key]));
   const grouped=phases.map(phase=>({phase,items:visible.filter(x=>(x.phase||'Pre-Wedding')===phase)}));
   const [month,setMonth]=useState(()=>new Date());
   const first=new Date(month.getFullYear(),month.getMonth(),1), offset=(first.getDay()+6)%7, daysInMonth=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
@@ -487,7 +488,7 @@ function TimelinePlanner({rows,onEdit,onDelete}){
   const counts=Object.fromEntries(filters.map(([label,key])=>[key,key==='All'?rows.length:rows.filter(r=>stateFor(r)===key).length]));
   return <div className="timeline-planner">
     <div className="timeline-view-tabs">{['Timeline','Calendar','List'].map(v=><button key={v} className={view===v?'active':''} onClick={()=>setView(v)}>{v}</button>)}</div>
-    <div className="timeline-filter-bar" aria-label="Filter timeline events">{filters.map(([label,key])=><button key={key} type="button" className={`timeline-filter ${filter===key?'active':''} filter-${key}`} onClick={()=>setFilter(key)}>{label}<span>{counts[key]}</span></button>)}</div>
+    <div className="timeline-filter-bar" aria-label="Filter timeline events">{filters.map(([label,key])=><button key={key} type="button" className={`timeline-filter ${filtersSelected.includes(key)?'active':''} filter-${key}`} onClick={()=>toggleTimelineFilter(key)} aria-pressed={filtersSelected.includes(key)}>{label}<span>{counts[key]}</span></button>)}</div>
     {view==='Calendar'?<div className="timeline-calendar"><div className="timeline-calendar-head"><button onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}>‹</button><h3>{month.toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</h3><button onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))}>›</button></div><div className="timeline-calendar-grid">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=><b key={d}>{d}</b>)}{Array.from({length:offset},(_,i)=><span key={'blank'+i}/>)}{Array.from({length:daysInMonth},(_,i)=>{const d=i+1,items=visible.filter(x=>x.event_date===dateKey(d));return <div className={`timeline-day ${items.length?'has-event':''}`} key={d}><b>{d}</b>{items.slice(0,3).map(x=><small className={`calendar-${stateFor(x)}`} key={x.id} title={x.title}>{x.title}</small>)}</div>})}</div></div>:null}
     {view==='Timeline'?grouped.map(g=><section className="timeline-phase" key={g.phase}><div className="timeline-phase-head"><h3>{g.phase}</h3><span>{g.items.length} events</span></div>{g.items.length?<div className="timeline-track">{g.items.map(row=><TimelineEvent key={row.id} row={row} state={stateFor(row)} onEdit={onEdit} onDelete={onDelete}/>)}</div>:<p className="timeline-empty">No events match this filter.</p>}</section>):null}
     {view==='List'?<div className="timeline-event-list">{visible.map(row=><TimelineEvent key={row.id} row={row} state={stateFor(row)} onEdit={onEdit} onDelete={onDelete}/>)}</div>:null}
