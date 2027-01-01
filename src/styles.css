@@ -3176,3 +3176,68 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
   .vendor-card-photo { width: 100px !important; height: 66.67px !important; min-height: 66.67px !important; }
   .vendor-card-photo img { height: 66.67px !important; min-height: 0 !important; }
 }
+
+
+/* Final vendor action + title sizing override. Equalise ALL shortcut controls. */
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a,
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  line-height: 1 !important;
+}
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a svg,
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button svg {
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+}
+.vendor-card-title h3 {
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+.vendor-card-title {
+  gap: 5px 10px !important;
+}
+@media (max-width: 560px) {
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions { gap: 6px !important; }
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a,
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button {
+    flex-basis: 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+  }
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a svg,
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+  .vendor-card-title h3 {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+}
