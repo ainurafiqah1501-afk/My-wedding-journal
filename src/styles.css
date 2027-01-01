@@ -3098,3 +3098,23 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
 .record-copy span,.record-meta,.pill,.timeline-phase-head span,.timeline-empty,.timeline-tip{
   font-family:var(--font-body)!important;
 }
+
+/* Vendor tab refinement: category headings, compact card typography and matched action buttons. */
+.vendor-category-group .checklist-category-heading h3{color:#713744!important}
+.vendor-card-title h3{font-size:14px!important;line-height:1.2!important}
+.vendor-notes{font-size:10px!important;line-height:1.35!important}
+.vendor-photo-placeholder{font-size:8px!important}
+.vendor-card-footer .vendor-expense-toggle{font-size:9px!important}
+.vendor-card-footer .vendor-icon-actions a,
+.vendor-card-footer .vendor-icon-actions button{width:29px!important;height:29px!important;min-width:29px!important;padding:0!important}
+.vendor-card-footer .vendor-icon-actions svg{width:14px!important;height:14px!important}
+@media(max-width:560px){
+ .vendor-card-title h3{font-size:13px!important}
+ .vendor-card-title>span{font-size:11px!important}
+ .vendor-notes{font-size:9px!important}
+ .vendor-photo-placeholder{font-size:8px!important}
+ .vendor-card-footer .vendor-expense-toggle{font-size:9px!important}
+ .vendor-card-footer .vendor-icon-actions a,
+ .vendor-card-footer .vendor-icon-actions button{width:27px!important;height:27px!important;min-width:27px!important}
+ .vendor-card-footer .vendor-icon-actions svg{width:13px!important;height:13px!important}
+}
