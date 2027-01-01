@@ -3038,3 +3038,63 @@ input::placeholder, textarea::placeholder {
  .gift-wishlist-grid{gap:9px!important}
  .gift-wishlist-body{padding:9px!important}
 }
+
+
+/* Dashboard final micro-adjustment: align stat cards with the other full-width panels. */
+#wj-dashboard-v3 .dashboard-progress-section{width:100%!important;max-width:none!important;margin:14px 0!important;padding:0!important;box-sizing:border-box!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stats-editorial{width:100%!important;max-width:none!important;box-sizing:border-box!important;gap:9px!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat{width:100%!important;min-height:118px!important;height:auto!important;box-sizing:border-box!important;padding:12px 15px!important;gap:6px!important;border-radius:16px!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-copy{margin:0!important;padding:0!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row{min-height:42px!important;margin:0!important;padding:0!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row .dashboard-stat-icon{width:42px!important;height:42px!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row .dashboard-stat-icon svg{width:28px!important;height:28px!important}
+#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row>b{font-size:40px!important}
+@media(max-width:600px){#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat{min-height:108px!important;padding:11px 12px!important}#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row .dashboard-stat-icon{width:40px!important;height:40px!important}#wj-dashboard-v3 .dashboard-progress-section .dashboard-stat-number-row .dashboard-stat-icon svg{width:27px!important;height:27px!important}}
+
+
+/* FINAL TYPOGRAPHY SYSTEM: clear serif/sans hierarchy across every module */
+:root{
+  --font-heading:'Cormorant Garamond', Georgia, serif;
+  --font-body:'Manrope', Arial, sans-serif;
+}
+html,body,#root{font-family:var(--font-body)!important}
+body,button,input,textarea,select{font-family:var(--font-body)!important}
+/* Page titles: unmistakably larger than supporting copy */
+.welcome h1,.page-heading h1,.checklist-dashboard-heading h1{
+  font-family:var(--font-heading)!important;font-size:42px!important;font-weight:500!important;line-height:1.04!important;letter-spacing:-.45px!important;
+}
+/* Section titles */
+.panel-heading h3,.card-top h3,.checklist-dashboard-panel h2,.checklist-full-heading h2,
+.budget-category-panel .panel-heading h3,.guest-category-summary>h3,
+.hantaran-category-head h3,.timeline-phase-head h3,.timeline-calendar-head h3{
+  font-family:var(--font-heading)!important;font-size:27px!important;font-weight:600!important;line-height:1.12!important;
+}
+/* Card and item names: serif accent, but still subordinate to section titles */
+.vendor-card-title h3,.guest-category-heading h3,.hantaran-simple-heading h3,
+.empty-state h3,.modal-head h2,.record-copy b,.hantaran-item-top h4{
+  font-family:var(--font-heading)!important;font-size:21px!important;font-weight:600!important;line-height:1.18!important;
+}
+/* Elegant figures and key totals */
+.count-number{font-family:var(--font-heading)!important;font-size:72px!important;line-height:1!important}
+.stat-value,.progress-pct,.budget-summary-card b,.guest-estimated-card b,
+.hantaran-summary-sides b,.hantaran-combined-total b{
+  font-family:var(--font-heading)!important;font-size:36px!important;font-weight:600!important;line-height:1.05!important;
+}
+#wj-dashboard-v3 .dashboard-stat-number-row>b,
+.checklist-dashboard-stat-number>b,.checklist-dashboard-todo-top>strong{
+  font-family:var(--font-heading)!important;font-size:44px!important;font-weight:600!important;line-height:1!important;
+}
+/* Body and controls remain consistently smaller and quieter */
+.welcome p,.page-heading p,.record-copy span,.record-meta,.task-row b,.task-row small,
+.timeline-event-body b,.timeline-event-body span,.timeline-event-body small,
+.hantaran-item-content>p,.hantaran-item-math,.guest-category-heading span,
+.vendor-notes,.stat-label,.stat-hint,.progress-stats,.nav-item,.primary,.secondary,
+.searchbox input,.form-grid label,.wide-label,.wide-field{
+  font-family:var(--font-body)!important;
+}
+.welcome p,.page-heading p{font-size:14px!important;line-height:1.55!important}
+/* Keep compact labels readable without competing with serif headings */
+.eyebrow,.nav-caption,.section-label,.stat-label,.stat-hint,.count-label,
+.record-copy span,.record-meta,.pill,.timeline-phase-head span,.timeline-empty,.timeline-tip{
+  font-family:var(--font-body)!important;
+}
