@@ -3349,3 +3349,49 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
     flex-basis: 32px !important;
   }
 }
+
+
+/* Vendor title row: keep price on one line; let long vendor names wrap below. */
+.vendor-card-title {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content !important;
+  align-items: start !important;
+  column-gap: 10px !important;
+  row-gap: 3px !important;
+  flex-wrap: initial !important;
+}
+.vendor-card-title h3 {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+.vendor-card-title > span {
+  white-space: nowrap !important;
+  justify-self: end !important;
+  align-self: start !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+.vendor-category-group .checklist-category-heading,
+.vendor-category-group .checklist-category-heading h3 {
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  font-weight: 500 !important;
+  color: #713744 !important;
+}
+@media (max-width: 760px) {
+  .vendor-card-title {
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    align-items: start !important;
+  }
+  .vendor-card-title h3 {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+  .vendor-card-title > span {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+}
