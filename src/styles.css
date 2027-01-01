@@ -3118,3 +3118,48 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
  .vendor-card-footer .vendor-icon-actions button{width:27px!important;height:27px!important;min-width:27px!important}
  .vendor-card-footer .vendor-icon-actions svg{width:13px!important;height:13px!important}
 }
+
+
+/* Budget page refinement: applied to the stylesheet imported by src/main.jsx */
+.budget-summary-card > b {
+  font-size: clamp(1.55rem, 5vw, 2rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  white-space: normal !important;
+}
+.budget-expense-group-heading {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #C49A42 !important;
+  border-radius: 0 !important;
+  padding: 0 2px 8px !important;
+  margin: 0 0 8px !important;
+  color: #713744 !important;
+}
+.budget-expense-group-heading > b {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 23px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: #713744 !important;
+}
+.budget-expense-group-heading > span {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #806B55 !important;
+  font-family: Manrope, Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  .budget-summary-card > b { font-size: 23px !important; }
+  .budget-expense-group-heading > b { font-size: 22px !important; }
+}
