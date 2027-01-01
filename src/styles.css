@@ -3241,3 +3241,111 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
     line-height: 1.25 !important;
   }
 }
+
+
+/* Vendor photo portrait ratio: 2:3 */
+.vendor-card-photo {
+  width: 100px !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  aspect-ratio: 2 / 3 !important;
+  overflow: hidden !important;
+}
+.vendor-card-photo img,
+.vendor-photo-placeholder {
+  width: 100% !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+}
+@media (max-width: 560px) {
+  .vendor-card { grid-template-columns: 100px minmax(0,1fr) !important; }
+  .vendor-card-photo,
+  .vendor-card-photo img,
+  .vendor-photo-placeholder {
+    width: 100px !important;
+    height: 150px !important;
+    min-height: 150px !important;
+    aspect-ratio: 2 / 3 !important;
+    object-fit: cover !important;
+  }
+}
+
+
+/* Vendor directory: portrait 2:3 image and compact uniform action buttons. */
+.vendor-card {
+  grid-template-columns: 104px minmax(0, 1fr) !important;
+}
+.vendor-card-photo {
+  width: 104px !important;
+  min-height: 156px !important;
+  aspect-ratio: 2 / 3 !important;
+  overflow: hidden !important;
+}
+.vendor-card-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 156px !important;
+  min-height: 156px !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+}
+.vendor-photo-placeholder {
+  width: 100% !important;
+  min-height: 156px !important;
+  aspect-ratio: 2 / 3 !important;
+}
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a,
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  flex: 0 0 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+}
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a svg,
+.vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
+@media (max-width: 760px) {
+  .vendor-card {
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+  }
+  .vendor-card-photo {
+    width: 104px !important;
+    min-height: 156px !important;
+  }
+  .vendor-card-photo img,
+  .vendor-photo-placeholder {
+    height: 156px !important;
+    min-height: 156px !important;
+  }
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > a,
+  .vendor-card-footer .vendor-shortcuts.vendor-icon-actions > button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+    flex-basis: 32px !important;
+  }
+}
