@@ -3458,3 +3458,54 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
     font-size: 19px !important;
   }
 }
+
+
+/* Budget tab final pass: larger category totals and elegant plain group headings. */
+.budget-category-top > strong {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: #382C28 !important;
+  white-space: nowrap !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+.budget-expense-group-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid #C49A42 !important;
+  border-radius: 0 !important;
+  padding: 0 0 8px !important;
+  margin: 0 0 10px !important;
+  color: #713744 !important;
+}
+.budget-expense-group-heading > b {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 23px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: #713744 !important;
+}
+.budget-expense-group-heading > span {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #806B55 !important;
+  font-family: 'Manrope', Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  .budget-category-top > strong {
+    font-size: 20px !important;
+  }
+  .budget-expense-group-heading > b {
+    font-size: 22px !important;
+  }
+}
