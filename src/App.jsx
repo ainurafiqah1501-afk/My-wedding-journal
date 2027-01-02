@@ -47,7 +47,7 @@ const today = new Date();
 const dateLabel = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : 'Date not set';
 
 function App(){
-  const [authenticated,setAuthenticated] = useState(true);
+  const [authenticated,setAuthenticated] = useState(true); // Public-link access: no password gate.
   const [password,setPassword] = useState('');
   const [authError,setAuthError] = useState('');
   const [page,setPage] = useState('Overview');
@@ -66,15 +66,14 @@ function App(){
   const [pendingVendorRemoval,setPendingVendorRemoval] = useState(null);
   const [pendingVendorDelete,setPendingVendorDelete] = useState(null);
   const [mobileNav,setMobileNav] = useState(false);
-  const [demo,setDemo] = useState(true);
+  const [demo,setDemo] = useState(!isConfigured);
   const [hantaranSide,setHantaranSide] = useState('All');
   const [customCategories,setCustomCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_hantaran_categories')||'[]')}catch{return []}});
   const [checklistCategories,setChecklistCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_checklist_categories')||'[]')}catch{return []}});
   const [vendorCategories,setVendorCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_vendor_categories')||'[]')}catch{return []}});
   const [guestCategories,setGuestCategories] = useState(()=>{try{return JSON.parse(localStorage.getItem('twj_guest_categories')||'[]')}catch{return []}});
 
-  // Temporary preview access: login will be restored after the dashboard is verified.
-  useEffect(()=>{ setAuthenticated(true); },[]);
+  // Public-link access: open the journal immediately; use Supabase when configured.
   useEffect(()=>{ if(authenticated && isConfigured && !demo) loadAll(); },[authenticated,demo]);
   useEffect(()=>{ if(authenticated && isConfigured && !demo){const timer=setInterval(()=>loadAll(),25000);return ()=>clearInterval(timer);} },[authenticated,demo]);
   useEffect(()=>{ if(demo){localStorage.setItem('twj_demo_records',JSON.stringify(records));localStorage.setItem('twj_demo_wedding',JSON.stringify(wedding));} },[records,wedding,demo]);
@@ -84,6 +83,7 @@ function App(){
   useEffect(()=>{localStorage.setItem('twj_guest_categories',JSON.stringify(guestCategories));},[guestCategories]);
 
   useEffect(()=>{
+    if(!demo) return;
     if(localStorage.getItem('twj_starter_pack_v1')) return;
     const starterTasks=[
       ['Planning & Admin','Decide wedding concept and overall theme'],['Planning & Admin','Confirm akad nikah and reception dates'],['Planning & Admin','Set overall wedding budget'],['Planning & Admin','Agree how costs will be divided'],['Planning & Admin','Create vendor shortlist'],['Planning & Admin','Save quotations, receipts and contracts'],['Planning & Admin','Prepare a wedding-day contact list'],
@@ -106,6 +106,7 @@ function App(){
   // Rich, realistic-looking sample content for the design review. All entries are
   // clearly marked as preview data and stored only in this browser's demo state.
   useEffect(()=>{
+    if(!demo) return;
     if(localStorage.getItem('twj_realistic_preview_v1')) return;
     const id=(prefix,n)=>`${prefix}-demo-${n}`;
     const demoGuests=[
@@ -173,25 +174,16 @@ function App(){
 
   async function loadAll(){
     const tables=Object.values(configs).map(c=>c.table);
-    const token=sessionStorage.getItem('twj_token');
-    const results=await Promise.all(tables.map(table=>supabase.functions.invoke('wedding-data',{body:{token,action:'list',table}})));
+    const results=await Promise.all(tables.map(table=>supabase.functions.invoke('wedding-data',{body:{action:'list',table}})));
     const failed=results.find(r=>r.error||r.data?.error);
     if(failed){setNotice(failed.data?.error||failed.error?.message||'Unable to load wedding data.');return;}
     const next={}; results.forEach((r,i)=>{next[tables[i]]=r.data?.data||[];});
-    const w=await supabase.functions.invoke('wedding-data',{body:{token,action:'get-settings'}});
+    const w=await supabase.functions.invoke('wedding-data',{body:{action:'get-settings'}});
     if(w.data?.data) setWedding(w.data.data);
     setRecords(next);
   }
-  async function login(e){
-    e.preventDefault(); setAuthError('');
-    if(!isConfigured){ if(password.trim()){setAuthenticated(true);setDemo(true);sessionStorage.setItem('twj_access','yes');}else setAuthError('Enter any text to preview the interface. Preview access is not secure.'); return; }
-    setBusy(true);
-    const {data,error}=await supabase.functions.invoke('wedding-access',{body:{password}});
-    setBusy(false);
-    if(error||!data?.token){setAuthError('Unable to verify access. Check your password and try again.');return;}
-    sessionStorage.setItem('twj_access','yes'); sessionStorage.setItem('twj_token',data.token); setAuthenticated(true);
-  }
-  function logout(){sessionStorage.removeItem('twj_access');sessionStorage.removeItem('twj_token');setAuthenticated(false);setPassword('');}
+  async function login(e){ e?.preventDefault?.(); setAuthenticated(true); }
+  function logout(){ /* Public-link journal stays accessible without a login gate. */ }
   function openAdd(){setEditing('new');setForm({});}
   function openEdit(row){setEditing(row.id);setForm({...row});}
   async function saveRecord(e){
@@ -203,7 +195,7 @@ function App(){
       setRecords(p=>({...p,[c.table]:editing==='new'?[item,...list]:list.map(x=>x.id===editing?item:x)}));
     } else {
       setBusy(true);
-      const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:editing==='new'?'insert':'update',table:c.table,id:editing==='new'?undefined:editing,payload}});
+      const result=await supabase.functions.invoke('wedding-data',{body:{action:editing==='new'?'insert':'update',table:c.table,id:editing==='new'?undefined:editing,payload}});
       setBusy(false); if(result.error||result.data?.error){setNotice(result.data?.error||result.error?.message||'Unable to save.');return;}
       await loadAll();
     }
@@ -213,7 +205,7 @@ function App(){
     if(!confirm('Delete this record? This cannot be undone.'))return;
     const c=configs[page];
     if(demo)setRecords(p=>({...p,[c.table]:(p[c.table]||[]).filter(x=>x.id!==id)}));
-    else {const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:'delete',table:c.table,id}});if(result.error||result.data?.error){setNotice(result.data?.error||result.error?.message||'Unable to delete.');return;}await loadAll();}
+    else {const result=await supabase.functions.invoke('wedding-data',{body:{action:'delete',table:c.table,id}});if(result.error||result.data?.error){setNotice(result.data?.error||result.error?.message||'Unable to delete.');return;}await loadAll();}
   }
   async function confirmVendorDelete(){
     const vendor=pendingVendorDelete;
@@ -222,8 +214,7 @@ function App(){
     if(demo){
       setRecords(p=>({...p,vendors:(p.vendors||[]).filter(x=>x.id!==vendor.id),expenses:(p.expenses||[]).map(x=>x.vendor_id===vendor.id?{...x,vendor_id:null}:x)}));
     } else {
-      const token=sessionStorage.getItem('twj_token');
-      const del=await supabase.functions.invoke('wedding-data',{body:{token,action:'delete',table:'vendors',id:vendor.id}});
+      const del=await supabase.functions.invoke('wedding-data',{body:{action:'delete',table:'vendors',id:vendor.id}});
       if(del.error||del.data?.error){setBusy(false);setNotice(del.data?.error||del.error?.message||'Unable to delete vendor.');return;}
       await loadAll();
     }
@@ -250,7 +241,7 @@ function App(){
   async function saveSettings(e){
     e.preventDefault();
     if(demo){setNotice('Settings updated in this preview.');return;}
-    const result=await supabase.functions.invoke('wedding-data',{body:{token:sessionStorage.getItem('twj_token'),action:'save-settings',payload:wedding}});
+    const result=await supabase.functions.invoke('wedding-data',{body:{action:'save-settings',payload:wedding}});
     if(result.error||result.data?.error)setNotice(result.data?.error||result.error?.message||'Unable to save details.');else{setWedding(result.data.data);setNotice('Wedding details saved.');}
   }
   async function toggleVendorExpense(vendor){
@@ -264,11 +255,10 @@ function App(){
       const expenseId=crypto.randomUUID();
       setRecords(p=>({...p,expenses:[{...expensePayload,id:expenseId,created_at:new Date().toISOString()},...(p.expenses||[])],vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:expenseId}:x)}));
     } else {
-      const token=sessionStorage.getItem('twj_token');
-      const ins=await supabase.functions.invoke('wedding-data',{body:{token,action:'insert',table:'expenses',payload:expensePayload}});
+      const ins=await supabase.functions.invoke('wedding-data',{body:{action:'insert',table:'expenses',payload:expensePayload}});
       const created=ins.data?.data;
       if(ins.error||ins.data?.error||!created?.id){setNotice(ins.data?.error||ins.error?.message||'Unable to add vendor expense.');return;}
-      const upd=await supabase.functions.invoke('wedding-data',{body:{token,action:'update',table:'vendors',id:vendor.id,payload:{expense_id:created.id}}});
+      const upd=await supabase.functions.invoke('wedding-data',{body:{action:'update',table:'vendors',id:vendor.id,payload:{expense_id:created.id}}});
       if(upd.error||upd.data?.error){setNotice(upd.data?.error||upd.error?.message||'Expense added, but vendor link could not be saved.');return;}
       await loadAll();
     }
@@ -281,10 +271,9 @@ function App(){
     if(demo){
       setRecords(p=>({...p,expenses:(p.expenses||[]).filter(x=>x.id!==vendor.expense_id),vendors:(p.vendors||[]).map(x=>x.id===vendor.id?{...x,expense_id:null}:x)}));
     } else {
-      const token=sessionStorage.getItem('twj_token');
-      const del=await supabase.functions.invoke('wedding-data',{body:{token,action:'delete',table:'expenses',id:vendor.expense_id}});
+      const del=await supabase.functions.invoke('wedding-data',{body:{action:'delete',table:'expenses',id:vendor.expense_id}});
       if(del.error||del.data?.error){setBusy(false);setNotice(del.data?.error||del.error?.message||'Unable to remove expense.');return;}
-      const upd=await supabase.functions.invoke('wedding-data',{body:{token,action:'update',table:'vendors',id:vendor.id,payload:{expense_id:null}}});
+      const upd=await supabase.functions.invoke('wedding-data',{body:{action:'update',table:'vendors',id:vendor.id,payload:{expense_id:null}}});
       if(upd.error||upd.data?.error){setBusy(false);setNotice(upd.data?.error||upd.error?.message||'Unable to update vendor.');return;}
       await loadAll();
     }
@@ -297,7 +286,7 @@ function App(){
       return;
     }
     const result = await supabase.functions.invoke('wedding-data',{body:{
-      token:sessionStorage.getItem('twj_token'),action:'update',table:'tasks',id:task.id,
+      action:'update',table:'tasks',id:task.id,
       payload:{status:nextStatus}
     }});
     if(result.error||result.data?.error){
@@ -599,7 +588,7 @@ function ModulePage({page,config,rows,allChecklistRows=[],allBudgetRows=[],budge
     {page==='Budget'&&<BudgetOverview rows={allBudgetRows}/>}
     {page==='Hantaran'&&<><div className="hantaran-summary hantaran-editorial-summary"><div className="hantaran-summary-kicker"><span>✦ THE EXCHANGE OF GIFTS ✦</span><Sparkles size={17}/></div><h2>A Gift of Love</h2><p>Thoughtfully prepared for both sides.</p><div className="hantaran-summary-sides"><div><small>PIHAK LELAKI</small><b>{money(sideTotal('Pihak Lelaki'))}</b></div><div><small>PIHAK PEREMPUAN</small><b>{money(sideTotal('Pihak Perempuan'))}</b></div></div><div className="hantaran-combined-total"><span>Combined Total</span><b>{money(sideTotal('Pihak Lelaki')+sideTotal('Pihak Perempuan'))}</b></div></div><div className="hantaran-browse-panel"><span className="hantaran-browse-label">HANTARAN COLLECTION</span><div className="hantaran-tabs">{['All','Pihak Lelaki','Pihak Perempuan'].map(side=><button key={side} className={hantaranSide===side?'selected':''} onClick={()=>setHantaranSide(side)}>{side==='Pihak Lelaki'?'Lelaki':side==='Pihak Perempuan'?'Perempuan':side}</button>)}</div></div></>}{page!=='Checklist'&&<div className="module-toolbar"><div className="searchbox"><Search size={16}/><input placeholder={`Search ${page.toLowerCase()}…`} value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{total} {total===1?'record':'records'}</span></div>}
     {displayedRows.length===0&&page!=='Guests'?<div className="empty-state"><div className="empty-icon"><Flower2 size={28}/></div><h3>Nothing here just yet</h3><p>Your {config.singular} details will live here. Start with one small step.</p><button className="secondary" onClick={onAdd}><Plus size={16}/> Add your first {config.singular}</button></div>:
-    page==='Timeline'?<TimelinePlanner rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Hantaran'?<HantaranBoard rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Checklist'?<><div className="module-toolbar checklist-toolbar"><div className="searchbox"><Search size={16}/><input placeholder="Search tasks..." value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{allChecklistRows.length} tasks</span></div><div className="checklist-filter">{['All','Not Done','Done'].map(option=><button type="button" key={option} className={checklistFilter===option?'active':''} onClick={()=>setChecklistFilter(option)}>{option}</button>)}</div><div className="checklist-groups">{[...new Set(['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others',...allChecklistRows.map(r=>r.category||'Uncategorised')])].sort((a,b)=>a==='Others'?1:b==='Others'?-1:0).map(category=>{const allCategoryRows=allChecklistRows.filter(r=>(r.category||'Uncategorised')===category);const categoryRows=displayedRows.filter(r=>(r.category||'Uncategorised')===category);const visibleRows=categoryRows.filter(r=>checklistFilter==='All'||(checklistFilter==='Done'?r.status==='Completed':r.status!=='Completed'));const CategoryIcon=({'Planning & Admin':ClipboardList,'Venue & Setup':Landmark,'Attire & Beauty':Flower2,'Food & Catering':Utensils,'Guests & Invitations':Users,'Hantaran & Gifts':Gift,'Photography & Media':Camera,'Ceremony & Reception':HeartHandshake})[category]||Shapes;return <section className="checklist-category-group" key={category}><div className="checklist-category-heading"><span className="checklist-category-title"><CategoryIcon size={20}/><h3>{category}</h3></span><span className="checklist-category-count">{allCategoryRows.filter(r=>r.status==='Completed').length} / {allCategoryRows.length}</span><button className="icon-btn checklist-category-menu" type="button" aria-label={`${collapsedCategories[category]?'Expand':'Collapse'} ${category}`} title={collapsedCategories[category]?'Expand category':'Collapse category'} onClick={()=>setCollapsedCategories(current=>({...current,[category]:!current[category]}))}><MoreVertical size={17}/></button></div><div className="checklist-category-progress"><span style={{width:`${allCategoryRows.length?allCategoryRows.filter(r=>r.status==='Completed').length/allCategoryRows.length*100:0}%`}}/></div>{!collapsedCategories[category]&&<div className="checklist-task-list">{visibleRows.map(row=>{const date=dashboardDateTile(row.due_date);return <article className={`checklist-task-row ${row.status==='Completed'?'is-done':''}`} key={row.id}><div className="checklist-task-date">{date?<><span>{date.month}</span><b>{date.day}</b></>:<><span>NO</span><b>DATE</b></>}</div><div className="checklist-task-copy"><b>{row.title||'Untitled'}</b><small>{row.assigned_to||'Both'}</small></div><label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label></article>})}</div>}</section>})}</div></>:page==='Guests'?<GuestList rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Vendors'?<div className="vendor-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="vendor-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} vendors</span></div><div className="vendor-card-grid">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="vendor-card" key={row.id}><div className="vendor-card-photo">{row.image_url?<img src={row.image_url} alt={row.name} loading="lazy" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('image-failed')}}/>:<div className="vendor-photo-placeholder"><Store size={25}/><span>Vendor photo</span></div>}</div><div className="vendor-card-body"><div className="vendor-card-title"><h3>{row.name}</h3><span>{money(row.agreed_price||0)}</span></div>{row.notes&&<p className="vendor-notes">{row.notes}</p>}</div><div className="vendor-card-footer"><div className="vendor-shortcuts vendor-icon-actions">{row.phone&&<><a href={`tel:${String(row.phone).replace(/[^+0-9]/g,'')}`} title={`Call ${row.phone}`} aria-label="Call vendor"><Phone size={16}/></a><a href={`https://wa.me/${String(row.phone).replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer" title="WhatsApp" aria-label="WhatsApp vendor"><MessageCircle size={16}/></a></>}{row.website&&<a href={/^https?:\/\//i.test(row.website)?row.website:`https://${row.website}`} target="_blank" rel="noreferrer" title="Visit vendor website" aria-label="Visit vendor"><ExternalLink size={16}/></a>}<button type="button" onClick={()=>onEdit(row)} title="Edit vendor" aria-label="Edit vendor"><Pencil size={16}/></button><button type="button" className="vendor-delete-shortcut" onClick={()=>onDeleteVendor(row)} title="Delete vendor" aria-label="Delete vendor"><Trash2 size={16}/></button></div><label className="vendor-expense-toggle"><span>{row.expense_id?'Selected for expenses':'Choose for expenses'}</span><input type="checkbox" checked={Boolean(row.expense_id)} onChange={()=>onToggleVendorExpense(row)} aria-label="Choose vendor for expenses"/></label></div></article>)}</div></section>)}</div>:page==='Gift wishlist'?<GiftWishlistBoard rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Budget'?<div className="budget-record-list">{[...new Set(displayedRows.map(r=>r.category||'Other'))].map(category=>{const categoryRows=displayedRows.filter(r=>(r.category||'Other')===category);return <section className="budget-expense-group" key={category}><div className="budget-expense-group-heading"><b>{category}</b><span>{categoryRows.length} {categoryRows.length===1?'ITEM':'ITEMS'}</span></div>{categoryRows.map(row=>{const actual=Number(row.actual_amount||0),paid=Number(row.deposit_paid||0),remaining=Math.max(0,actual-paid);return <article className="budget-expense-row" key={row.id}><div className="budget-expense-row-heading"><h3>{row.name||'Untitled expense'}</h3><div className="budget-expense-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></div><div className="budget-record-values budget-record-values-three"><div><small>Actual Cost</small><b>{money(actual)}</b></div><div><small>Paid</small><b className="paid-value">{money(paid)}</b></div><div><small>Balance</small><b className="balance-value">{money(remaining)}</b></div></div></article>})}</section>})}</div>:<div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
+    page==='Timeline'?<TimelinePlanner rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Hantaran'?<HantaranBoard rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Checklist'?<><div className="module-toolbar checklist-toolbar"><div className="searchbox"><Search size={16}/><input placeholder="Search tasks..." value={query} onChange={e=>setQuery(e.target.value)}/></div><span className="record-count">{allChecklistRows.length} tasks</span></div><div className="checklist-filter">{['All','Not Done','Done'].map(option=><button type="button" key={option} className={checklistFilter===option?'active':''} onClick={()=>setChecklistFilter(option)}>{option}</button>)}</div><div className="checklist-groups">{[...new Set(['Planning & Admin','Venue & Setup','Attire & Beauty','Food & Catering','Guests & Invitations','Hantaran & Gifts','Photography & Media','Ceremony & Reception','Others',...allChecklistRows.map(r=>r.category||'Uncategorised')])].sort((a,b)=>a==='Others'?1:b==='Others'?-1:0).map(category=>{const allCategoryRows=allChecklistRows.filter(r=>(r.category||'Uncategorised')===category);const categoryRows=displayedRows.filter(r=>(r.category||'Uncategorised')===category);const visibleRows=categoryRows.filter(r=>checklistFilter==='All'||(checklistFilter==='Done'?r.status==='Completed':r.status!=='Completed'));const CategoryIcon=({'Planning & Admin':ClipboardList,'Venue & Setup':Landmark,'Attire & Beauty':Flower2,'Food & Catering':Utensils,'Guests & Invitations':Users,'Hantaran & Gifts':Gift,'Photography & Media':Camera,'Ceremony & Reception':HeartHandshake})[category]||Shapes;return <section className="checklist-category-group" key={category}><div className="checklist-category-heading"><span className="checklist-category-title"><CategoryIcon size={20}/><h3>{category}</h3></span><span className="checklist-category-count">{allCategoryRows.filter(r=>r.status==='Completed').length} / {allCategoryRows.length}</span><button className="icon-btn checklist-category-menu" type="button" aria-label={`${collapsedCategories[category]?'Expand':'Collapse'} ${category}`} title={collapsedCategories[category]?'Expand category':'Collapse category'} onClick={()=>setCollapsedCategories(current=>({...current,[category]:!current[category]}))}><MoreVertical size={17}/></button></div><div className="checklist-category-progress"><span style={{width:`${allCategoryRows.length?allCategoryRows.filter(r=>r.status==='Completed').length/allCategoryRows.length*100:0}%`}}/></div>{!collapsedCategories[category]&&<div className="checklist-task-list">{visibleRows.map(row=>{const date=dashboardDateTile(row.due_date);return <article className={`checklist-task-row ${row.status==='Completed'?'is-done':''}`} key={row.id}><div className="checklist-task-date">{date?<><span>{date.month}</span><b>{date.day}</b></>:<><span>NO</span><b>DATE</b></>}</div><div className="checklist-task-copy"><b>{row.title||'Untitled'}</b><small>{row.assigned_to||'Both'}</small></div><div className="checklist-task-actions"><button type="button" className="icon-btn" onClick={()=>onEdit(row)} title="Edit task" aria-label={`Edit ${row.title}`}><Pencil size={15}/></button><button type="button" className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete task" aria-label={`Delete ${row.title}`}><Trash2 size={15}/></button><label className="record-task-check"><input type="checkbox" checked={row.status==='Completed'} onChange={()=>onToggleTask(row)} aria-label={`Mark ${row.title} complete`}/><span><Check size={13}/></span></label></div></article>})}</div>}</section>})}</div></>:page==='Guests'?<GuestList rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Vendors'?<div className="vendor-groups">{[...new Set(displayedRows.map(r=>r.category||'Uncategorised'))].sort((a,b)=>a.localeCompare(b)).map(category=><section className="vendor-category-group" key={category}><div className="checklist-category-heading"><h3>{category}</h3><span>{displayedRows.filter(r=>(r.category||'Uncategorised')===category).length} vendors</span></div><div className="vendor-card-grid">{displayedRows.filter(r=>(r.category||'Uncategorised')===category).map(row=><article className="vendor-card" key={row.id}><div className="vendor-card-photo">{row.image_url?<img src={row.image_url} alt={row.name} loading="lazy" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('image-failed')}}/>:<div className="vendor-photo-placeholder"><Store size={25}/><span>Vendor photo</span></div>}</div><div className="vendor-card-body"><div className="vendor-card-title"><h3>{row.name}</h3><span>{money(row.agreed_price||0)}</span></div>{row.notes&&<p className="vendor-notes">{row.notes}</p>}</div><div className="vendor-card-footer"><div className="vendor-shortcuts vendor-icon-actions">{row.phone&&<><a href={`tel:${String(row.phone).replace(/[^+0-9]/g,'')}`} title={`Call ${row.phone}`} aria-label="Call vendor"><Phone size={16}/></a><a href={`https://wa.me/${String(row.phone).replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer" title="WhatsApp" aria-label="WhatsApp vendor"><MessageCircle size={16}/></a></>}{row.website&&<a href={/^https?:\/\//i.test(row.website)?row.website:`https://${row.website}`} target="_blank" rel="noreferrer" title="Visit vendor website" aria-label="Visit vendor"><ExternalLink size={16}/></a>}<button type="button" onClick={()=>onEdit(row)} title="Edit vendor" aria-label="Edit vendor"><Pencil size={16}/></button><button type="button" className="vendor-delete-shortcut" onClick={()=>onDeleteVendor(row)} title="Delete vendor" aria-label="Delete vendor"><Trash2 size={16}/></button></div><label className="vendor-expense-toggle"><span>{row.expense_id?'Selected for expenses':'Choose for expenses'}</span><input type="checkbox" checked={Boolean(row.expense_id)} onChange={()=>onToggleVendorExpense(row)} aria-label="Choose vendor for expenses"/></label></div></article>)}</div></section>)}</div>:page==='Gift wishlist'?<GiftWishlistBoard rows={displayedRows} onEdit={onEdit} onDelete={onDelete}/>:page==='Budget'?<div className="budget-record-list">{[...new Set(displayedRows.map(r=>r.category||'Other'))].map(category=>{const categoryRows=displayedRows.filter(r=>(r.category||'Other')===category);return <section className="budget-expense-group" key={category}><div className="budget-expense-group-heading"><b>{category}</b><span>{categoryRows.length} {categoryRows.length===1?'ITEM':'ITEMS'}</span></div>{categoryRows.map(row=>{const actual=Number(row.actual_amount||0),paid=Number(row.deposit_paid||0),remaining=Math.max(0,actual-paid);return <article className="budget-expense-row" key={row.id}><div className="budget-expense-row-heading"><h3>{row.name||'Untitled expense'}</h3><div className="budget-expense-actions"><button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></div><div className="budget-record-values budget-record-values-three"><div><small>Actual Cost</small><b>{money(actual)}</b></div><div><small>Paid</small><b className="paid-value">{money(paid)}</b></div><div><small>Balance</small><b className="balance-value">{money(remaining)}</b></div></div></article>})}</section>})}</div>:<div className="record-list">{displayedRows.map(row=><article className="record-card" key={row.id}><div className="record-main"><div className="record-symbol">{page==='Guests'?<Users/>:page==='Budget'?<Wallet/>:page==='Hantaran'?<Gift/>:page==='Timeline'?<CalendarDays/>:page==='Vendors'?<Store/>:page==='Gift wishlist'?<Heart/>:<CheckSquare/>}</div><div className="record-copy"><b>{row[config.title]||'Untitled'}</b><span>{config.subtitle(row)}{page==='Hantaran'?` · ${money(Number(row.quantity||1)*Number(row.unit_price||0))}`:''}</span></div></div><div className="record-meta">{row.status&&<span className={`pill ${row.status.toLowerCase().replaceAll(' ','-')}`}>{row.status}</span>}{row.rsvp_status&&<span className="pill">{row.rsvp_status}</span>}{row.actual_amount!==undefined&&<b>{money(row.actual_amount)}</b>}{row.price!==undefined&&<b>{money(row.price)}</b>}{row.due_date&&<small>{dateLabel(row.due_date)}</small>}<button className="icon-btn" onClick={()=>onEdit(row)} title="Edit"><Pencil size={15}/></button><button className="icon-btn danger" onClick={()=>onDelete(row.id)} title="Delete"><Trash2 size={15}/></button></div></article>)}</div>}
   </section>
 }
 export default App;
