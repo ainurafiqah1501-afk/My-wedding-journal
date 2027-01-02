@@ -13,11 +13,6 @@ const allowedTables = new Set([
       "timeline_events", "inspirations", "documents", "gifts"
 ]);
 
-async function sha256(value: string) {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-      return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
-}
-
 function reply(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), {
           status,
@@ -32,12 +27,14 @@ Deno.serve(async req => {
         try {
               const { action, table, id, payload } = await req.json();
 
-                      const admin = createClient(
-                              Deno.env.get("SUPABASE_URL")!,
-                                    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-                      );
+                  // Public-link mode: no journal unlock/session check.
+                  // Anyone who can reach this endpoint can perform the allow-listed actions below.
+                  const admin = createClient(
+                      Deno.env.get("SUPABASE_URL")!,
+                      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+                  );
 
-                                                              if (action === "get-settings") {
+                      if (action === "get-settings") {
                                                                       const { data, error } = await admin
                                                                               .from("wedding_settings")
                                                                                       .select("*")
