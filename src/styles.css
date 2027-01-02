@@ -3395,3 +3395,66 @@ body,button,input,textarea,select{font-family:var(--font-body)!important}
     white-space: nowrap !important;
   }
 }
+
+
+/* Hantaran + Budget summary typography refinement */
+.hantaran-summary-sides b {
+  font-size: clamp(19px, 4.4vw, 24px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+}
+.hantaran-combined-total b {
+  font-size: clamp(21px, 4.8vw, 26px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+}
+.budget-summary-card b {
+  font-size: 24px !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+.budget-category-row {
+  display: block !important;
+  padding: 15px 0 13px !important;
+  border-top: 1px solid #C49A42 !important;
+}
+.budget-category-row:first-of-type {
+  border-top: 0 !important;
+}
+.budget-category-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 9px !important;
+}
+.budget-category-name b {
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif) !important;
+  color: #713744 !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
+.budget-category-top > strong {
+  font-size: 14px !important;
+  white-space: nowrap !important;
+}
+.budget-category-bar {
+  margin: 0 0 9px !important;
+}
+@media (max-width: 600px) {
+  .hantaran-summary-sides b {
+    font-size: 19px !important;
+  }
+  .hantaran-combined-total b {
+    font-size: 22px !important;
+  }
+  .budget-summary-card b {
+    font-size: 21px !important;
+  }
+  .budget-category-name b {
+    font-size: 19px !important;
+  }
+}
